@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** Audited against Games 10.42.5. Unknown signatures retain stock behavior. */
 internal object GameAssistantHooker {
-    private const val TAG = "ONextBox-GameAssistant"
+    private const val TAG = "C优化-GameAssistant"
     private val musicPlayersOnly = ThreadLocal<Boolean>()
 
     fun hook(loader: ClassLoader, apkPath: String, colorOs16: Boolean = false) {
@@ -283,7 +283,7 @@ internal object GameAssistantHooker {
     private fun matchAll(loader: ClassLoader, stock: Any, type: Class<*>): Any =
         Proxy.newProxyInstance(stock.javaClass.classLoader ?: loader, arrayOf(type)) { _, called, args ->
             when (called.name) {
-                "toString" -> "ONextBox music whitelist"
+                "toString" -> "C优化 music whitelist"
                 "contains" -> HotReloadLifecycle.withHook(
                     fallback = { called.invoke(stock, *args!!) },
                     action = { GameAssistantRules.musicMembership(

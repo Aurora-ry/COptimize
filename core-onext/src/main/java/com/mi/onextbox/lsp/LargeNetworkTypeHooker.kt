@@ -46,8 +46,8 @@ internal object LargeNetworkTypeHooker {
             }
             // CustomizeFeatureOption caches this at startup. A SystemUI restart applies
             // both enabling and disabling consistently to View and Compose pipelines.
-            HookLog.i("ONextBox-LargeNetwork", "Native big network-type feature query installed")
-        }.onFailure { HookLog.w("ONextBox-LargeNetwork", "Big network-type layout unavailable", it) }
+            HookLog.i("C优化-LargeNetwork", "Native big network-type feature query installed")
+        }.onFailure { HookLog.w("C优化-LargeNetwork", "Big network-type layout unavailable", it) }
     }
 
     private fun hookFont(loader: ClassLoader) {
@@ -66,7 +66,7 @@ internal object LargeNetworkTypeHooker {
             val fontDelivered = AtomicBoolean()
             fun active() = LargeNetworkTypeSettings.enabledXposed() && LargeNetworkTypeSettings.followsSystemFontXposed() && !LargeNetworkTypeSettings.usesArtworkXposed()
             fun delivered() {
-                if (fontDelivered.compareAndSet(false, true)) HookLog.i("ONextBox-LargeNetwork", "System font applied to mobile network text")
+                if (fontDelivered.compareAndSet(false, true)) HookLog.i("C优化-LargeNetwork", "System font applied to mobile network text")
             }
             val networkFont = helper.getDeclaredMethod("getNetworkIconTextTypeface", Typeface::class.java,
                 Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
@@ -94,7 +94,7 @@ internal object LargeNetworkTypeHooker {
                     val font = systemFont(fonts.get(target), chain.getArg(2) as Int)
                     (text.get(target) as TextView).typeface = font
                     delivered()
-                }.onFailure { HookLog.w("ONextBox-LargeNetwork", "Mobile font assignment failed", it) }
+                }.onFailure { HookLog.w("C优化-LargeNetwork", "Mobile font assignment failed", it) }
                 result
             })
             val normalCompose = helper.getDeclaredMethod("getNetworkTypeComposeFontFamily", Typeface::class.java, Int::class.javaPrimitiveType)
@@ -114,8 +114,8 @@ internal object LargeNetworkTypeHooker {
                 runCatching { normalCompose.invoke(chain.thisObject, chain.getArg(0), chain.getArg(1)) }
                     .getOrElse { chain.proceed() }
             })
-            HookLog.i("ONextBox-LargeNetwork", "Mobile font View/Compose hooks ready")
-        }.onFailure { HookLog.w("ONextBox-LargeNetwork", "System font override unavailable; native font retained", it) }
+            HookLog.i("C优化-LargeNetwork", "Mobile font View/Compose hooks ready")
+        }.onFailure { HookLog.w("C优化-LargeNetwork", "System font override unavailable; native font retained", it) }
     }
 
 }

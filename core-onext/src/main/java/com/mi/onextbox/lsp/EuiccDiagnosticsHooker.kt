@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
 
 /** Collects a passive, privacy-safe eUICC status snapshot in the privileged LPA process. */
 internal object EuiccDiagnosticsHooker {
-    private const val TAG = "ONextBox-EuiccDiag"
+    private const val TAG = "C优化-EuiccDiag"
     private const val APPLICATION_CLASS = "com.oplus.euicc.OplusEuiccApplication"
     private const val DOWNLOAD_CHECKER_CLASS = "com.oplus.euicc.DownloadChecker"
     private const val ESIM_EID_PROPERTY = "persist.sys.oplus.radio.esim.eid"

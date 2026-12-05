@@ -34,7 +34,7 @@ import java.util.WeakHashMap
 
 /** An independent view beside the clock; does not replace the native network-speed slot. */
 internal object PowerIndicatorHooker {
-    private const val TAG = "ONextBox-PowerIndicator"
+    private const val TAG = "C优化-PowerIndicator"
     private val batteryCurrent = File("/sys/class/power_supply/battery/current_now")
     private val batteryVoltage = File("/sys/class/power_supply/battery/voltage_now")
     private val owners = IdentityHashMap<ViewGroup, Owner>()
@@ -146,7 +146,7 @@ internal object PowerIndicatorHooker {
     private class Owner(val root: ViewGroup, val clock: TextView, val text: TextView) {
         val context = root.context
         val main = Handler(Looper.getMainLooper())
-        val thread = HandlerThread("ONextBox-Power")
+        val thread = HandlerThread("C优化-Power")
         lateinit var worker: Handler
         @Volatile var closed = false
         @Volatile var generation = 0

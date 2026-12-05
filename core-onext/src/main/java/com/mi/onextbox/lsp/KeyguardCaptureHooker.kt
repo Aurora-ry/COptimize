@@ -14,7 +14,7 @@ import java.util.Enumeration
 
 /** C17 opt-in capture policies, with no global keyguard, permission or FLAG_SECURE override. */
 internal object KeyguardCaptureHooker {
-    private const val TAG = "ONextBox-Capture"
+    private const val TAG = "C优化-Capture"
     private const val EVENT_PREFIX = "com.oplus.screenrecorder.common.event."
     private const val QUICK_PANEL = "com.oplus.screenrecorder.floatwindow.services.QuickPanelService"
 

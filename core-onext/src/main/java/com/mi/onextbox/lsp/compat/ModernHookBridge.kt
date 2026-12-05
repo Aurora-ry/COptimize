@@ -135,7 +135,7 @@ internal object ModernHookBridge {
                     "callback_failure", executable.toString(), "$phase: $error")
                 if (suppressed != null) ModernHookRuntime.log(
                     priority = android.util.Log.ERROR,
-                    tag = "ONextBox-LSP",
+                    tag = "C优化-LSP",
                     message = "$phase callback failed: ${executable.declaringClass.name}#${executable.name}" +
                         if (suppressed > 0) " ($suppressed repeated failures suppressed)" else "",
                     throwable = error,

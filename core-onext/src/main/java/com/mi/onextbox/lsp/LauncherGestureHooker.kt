@@ -14,7 +14,7 @@ import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
 
 internal object LauncherGestureHooker {
-    private const val TAG = "ONextBox-LauncherGesture"
+    private const val TAG = "C优化-LauncherGesture"
     private val reported = ConcurrentHashMap.newKeySet<String>()
     private fun report(stage: String) { if (reported.add(stage)) HookLog.i(TAG, "Native launcher adapter reached: $stage") }
     fun hook(loader: ClassLoader) {

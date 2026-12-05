@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object NativeFiveGaUiHooker {
-    private const val TAG = "ONextBox-Native5GA-UI"
+    private const val TAG = "C优化-Native5GA-UI"
     private const val REPO = "com.android.systemui.statusbar.pipeline.mobile.data.repository.prod.MobileConnectionRepositoryImpl"
     private const val RESOLVED = "com.android.systemui.statusbar.pipeline.mobile.data.model.ResolvedNetworkType"
     private const val TEXT = "com.android.systemui.statusbar.pipeline.mobile.domain.model.OplusNetworkTypeTextModel"

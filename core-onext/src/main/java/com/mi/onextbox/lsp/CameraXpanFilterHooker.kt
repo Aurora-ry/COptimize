@@ -72,7 +72,7 @@ internal object CameraXpanFilterHooker {
     }
 
     fun hook(loader: ClassLoader, path: String) {
-        val tag = "ONextBox-XpanFilter"
+        val tag = "C优化-XpanFilter"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val metadata = HostDexMetadata.members(loader, path, "camera-xpan-filter", "capture-eligibility-v4") { targets(it, loader) }

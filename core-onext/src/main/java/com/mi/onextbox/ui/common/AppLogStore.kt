@@ -46,13 +46,13 @@ object AppLogStore {
     private const val MAX_PERSISTED_BYTES = 512 * 1024L
     private const val PERSISTENCE_FLUSH_DELAY_MS = 100L
     private const val LOG_DIR_NAME = "logs"
-    private const val RUNTIME_LOG_FILE = "onextbox-runtime.log"
+    private const val RUNTIME_LOG_FILE = "C优化-runtime.log"
 
     private val lock = Any()
     private val persistenceLock = Any()
     private val persistenceFileLock = Any()
     private val persistenceExecutor = Executors.newSingleThreadScheduledExecutor { runnable ->
-        Thread(runnable, "ONextBox-LogWriter").apply { isDaemon = true }
+        Thread(runnable, "C优化-LogWriter").apply { isDaemon = true }
     }
     private val pendingPersistenceCommands = ArrayDeque<PersistenceCommand>()
     private var persistenceFlushScheduled = false

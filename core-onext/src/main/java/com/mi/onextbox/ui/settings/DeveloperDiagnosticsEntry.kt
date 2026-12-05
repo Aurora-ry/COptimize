@@ -66,7 +66,7 @@ import kotlinx.coroutines.withContext
             scope.launch {
                 runCatching {
                     val file = withContext(Dispatchers.IO) {
-                        DeveloperDiagnostics.save(context, IllegalStateException("ONextBox crash report preview",
+                        DeveloperDiagnostics.save(context, IllegalStateException("C优化 crash report preview",
                             IllegalArgumentException("Demonstration cause")), Thread.currentThread(), true)
                     }
                     context.startActivity(Intent(context, DiagnosticActivity::class.java).putExtra("page", "report").putExtra("report", file.name))
@@ -81,6 +81,6 @@ import kotlinx.coroutines.withContext
         negativeText = stringResource(android.R.string.cancel), positiveText = stringResource(android.R.string.ok),
         onDismissRequest = { crashConfirm = false }, onPositive = {
             crashConfirm = false
-            Handler(Looper.getMainLooper()).post { throw IllegalStateException("ONextBox developer crash test") }
+            Handler(Looper.getMainLooper()).post { throw IllegalStateException("C优化 developer crash test") }
         })
 }

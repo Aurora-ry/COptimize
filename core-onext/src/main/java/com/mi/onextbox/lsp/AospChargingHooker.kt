@@ -20,9 +20,9 @@ internal object AospChargingHooker {
 
     fun hook(loader: ClassLoader) {
         if (AospUiSettings.enabledXposed(AospUiSettings.CHARGING_EFFECT) || HotReloadLifecycle.restoredState(RIPPLE_STATE) != null) runCatching { ripple(loader) }
-            .onFailure { HookLog.w("ONextBox-AospCharging", "Native charging ripple unavailable", it) }
+            .onFailure { HookLog.w("C优化-AospCharging", "Native charging ripple unavailable", it) }
         if (AospUiSettings.enabledXposed(AospUiSettings.CHARGING_SOUND)) runCatching { sound(loader) }
-            .onFailure { HookLog.w("ONextBox-AospCharging", "Native charging sound unavailable", it) }
+            .onFailure { HookLog.w("C优化-AospCharging", "Native charging sound unavailable", it) }
     }
 
     private fun ripple(loader: ClassLoader) {
@@ -42,13 +42,13 @@ internal object AospChargingHooker {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val owner = param.thisObject ?: return
                 if (!AospUiSettings.enabledXposed(AospUiSettings.CHARGING_EFFECT) && originals[owner] != true) param.result = null
-                else HookLog.i("ONextBox-AospCharging", "Native charging ripple requested")
+                else HookLog.i("C优化-AospCharging", "Native charging ripple requested")
             }
             override fun afterHookedMethod(param: MethodHookParam) {
                 val failure = param.throwable ?: return
                 if (param.thisObject !in originals) return
                 ready.set(false)
-                HookLog.w("ONextBox-AospCharging", "Ripple failed; retaining OEM animation", failure)
+                HookLog.w("C优化-AospCharging", "Ripple failed; retaining OEM animation", failure)
                 param.result = null
             }
         })
@@ -63,11 +63,11 @@ internal object AospChargingHooker {
                     try {
                         callbacks.invoke(owner)
                         ready.set(true)
-                        HookLog.i("ONextBox-AospCharging", "Native charging ripple callbacks ready")
+                        HookLog.i("C优化-AospCharging", "Native charging ripple callbacks ready")
                     } catch (error: Exception) {
                         registered.remove(owner)
                         ModernReflect.setObjectField(owner, "rippleEnabled", originals.remove(owner) == true)
-                        HookLog.w("ONextBox-AospCharging", "Ripple callback registration failed", error)
+                        HookLog.w("C优化-AospCharging", "Ripple callback registration failed", error)
                     } finally {
                         pending.decrementAndGet()
                     }
@@ -87,7 +87,7 @@ internal object AospChargingHooker {
                     }
                 })
             }
-        }.onFailure { HookLog.w("ONextBox-AospCharging", "OEM animation adapter unavailable", it) }
+        }.onFailure { HookLog.w("C优化-AospCharging", "OEM animation adapter unavailable", it) }
         // registerCallbacks installs two SystemUI-owned listeners. Keep them attached across generations.
         HotReloadLifecycle.register(RIPPLE_STATE,
             canPrepare = { pending.get() == 0 }, canReload = { pending.get() == 0 },
@@ -117,7 +117,7 @@ internal object AospChargingHooker {
                 val uri = Uri.parse("android.resource://com.mi.onextbox/${R.raw.aosp_charging_started}")
                 val attributes = AudioAttributes.Builder().setLegacyStreamType(android.media.AudioManager.STREAM_SYSTEM).build()
                 ModernReflect.callMethod(player, "play", context, uri, false, attributes, 1f)
-                HookLog.i("ONextBox-AospCharging", "Native charging sound queued")
+                HookLog.i("C优化-AospCharging", "Native charging sound queued")
                 param.result = null
             }
         })

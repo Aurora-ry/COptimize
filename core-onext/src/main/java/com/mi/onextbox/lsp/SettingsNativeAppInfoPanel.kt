@@ -279,7 +279,7 @@ internal class SettingsNativeAppInfoPanel(
             }
         }.getOrElse {
             dividerFadeAvailable = false
-            HookLog.w("ONextBox-AppInfo", "Title divider fade unavailable; native drawing retained", it)
+            HookLog.w("C优化-AppInfo", "Title divider fade unavailable; native drawing retained", it)
             null
         } ?: return draw()
         // Draw the body separators unchanged, excluding only the header separator's pixel band.
@@ -308,7 +308,7 @@ internal class SettingsNativeAppInfoPanel(
                 // Finish with the official completion callbacks, leaving no dummy row after detach.
                 animation.end()
             }
-        }.onFailure { HookLog.w("ONextBox-AppInfo", "Native panel animation cleanup failed", it) }
+        }.onFailure { HookLog.w("C优化-AppInfo", "Native panel animation cleanup failed", it) }
     }
 
     private fun type(name: String) = ModernReflect.findClass(name, loader)
@@ -343,7 +343,7 @@ internal class SettingsNativeAppInfoPanel(
                 when (method.name) {
                     "hashCode" -> System.identityHashCode(target)
                     "equals" -> target === args?.get(0)
-                    "toString" -> "ONextBox native ${type.simpleName}"
+                    "toString" -> "C优化 native ${type.simpleName}"
                     else -> action(method.name, args)
                 }
             }

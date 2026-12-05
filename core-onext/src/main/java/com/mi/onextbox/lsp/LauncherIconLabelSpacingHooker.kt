@@ -9,7 +9,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import io.github.libxposed.api.XposedInterface
 
 internal object LauncherIconLabelSpacingHooker {
-    private const val TAG = "ONextBox-LauncherIconLabelSpacing"
+    private const val TAG = "C优化-LauncherIconLabelSpacing"
     private const val BUBBLE_TEXT_VIEW = "com.android.launcher3.BubbleTextView"
     private const val MULTIPLE_SIZE_GROUP_VIEW = "com.android.launcher3.stack.view.IMultipleSizeGroupView"
     private const val CARD_NAME_HELPER = "com.android.launcher3.card.utils.CardNameHelper"

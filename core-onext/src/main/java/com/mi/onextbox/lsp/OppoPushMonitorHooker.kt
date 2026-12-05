@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 /** Read-only MCS registration and notification-enqueue observers. */
 internal object OppoPushMonitorHooker {
-    private const val TAG = "ONextBox-PushMonitor"
+    private const val TAG = "C优化-PushMonitor"
     private val installed = AtomicBoolean()
     private val initialized = AtomicBoolean()
     private val refreshPending = AtomicBoolean()
@@ -35,7 +35,7 @@ internal object OppoPushMonitorHooker {
     private val requestId = AtomicReference("")
     private val queuedPushes = linkedSetOf<String>()
     private fun newWorker() = ScheduledThreadPoolExecutor(1) { runnable ->
-        Thread(runnable, "ONextBox-McsMonitor").apply { isDaemon = true }
+        Thread(runnable, "C优化-McsMonitor").apply { isDaemon = true }
     }.apply { removeOnCancelPolicy = true }
     private var worker = newWorker()
     private var refreshReceiver: BroadcastReceiver? = null

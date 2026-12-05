@@ -9,7 +9,7 @@ internal object CameraPaletteSupport {
     private val ready by lazy(LazyThreadSafetyMode.PUBLICATION) {
         val directory = File("/odm/etc/camera/basictone/palette")
         runCatching {
-            File(directory, "onextbox-ready-v1").readText().trim() == ENGINE &&
+            File(directory, "C优化-ready-v1").readText().trim() == ENGINE &&
                 listOf("HDR", "SDR").all { range -> (0..8).all { index ->
                     File(directory, "$range/SC16Lut$index").let { it.canRead() && it.length() == 49152L }
                 } } && listOf("libONextBoxToneOriginal.so", "libONextBoxTonePalette.so").all {

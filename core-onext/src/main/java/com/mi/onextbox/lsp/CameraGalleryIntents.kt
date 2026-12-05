@@ -16,7 +16,7 @@ internal object CameraGalleryIntents {
     private val reported = ConcurrentHashMap.newKeySet<String>()
     private fun report(source: String, decision: String) {
         val message = "$source preview: $decision"
-        if (reported.size < 16 && reported.add(message)) HookLog.i("ONextBox-Camera", message)
+        if (reported.size < 16 && reported.add(message)) HookLog.i("C优化-Camera", message)
     }
     fun customizedGallery(context: Context): String? = runCatching {
         val owner = HostClassLookup.load("android.content.pm.OplusPackageManager")
@@ -79,7 +79,7 @@ internal object CameraGalleryIntents {
             activity.startActivity(intent, options.toBundle())
             report(source, "opened in $target")
             true
-        }.onFailure { HookLog.w("ONextBox-Camera", "Default gallery unavailable; native preview retained", it) }
+        }.onFailure { HookLog.w("C优化-Camera", "Default gallery unavailable; native preview retained", it) }
             .getOrDefault(false)
     }
 }

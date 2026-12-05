@@ -23,7 +23,7 @@ internal fun fluidCloudAnimationPolicy(loader: ClassLoader): java.lang.reflect.M
 
 /** Unifies card backgrounds while preserving native layout, controls and content transitions. */
 internal object FluidCloudMaterialHooker {
-    private const val TAG = "ONextBox-FluidMaterial"
+    private const val TAG = "C优化-FluidMaterial"
     private const val STATE = "fluid-material:views"
     private val installed = ConcurrentHashMap.newKeySet<ClassLoader>()
     private val pluginLoaders = ConcurrentHashMap.newKeySet<ClassLoader>()

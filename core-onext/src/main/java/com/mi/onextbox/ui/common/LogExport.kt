@@ -7,7 +7,7 @@ import java.io.File
 /** Freeze an export before opening the document picker, without putting log text in saved state. */
 internal object LogExport {
     fun prepare(context: Context, text: String): String {
-        val file = File.createTempFile("onextbox-logs-", ".txt", context.cacheDir)
+        val file = File.createTempFile("C优化-logs-", ".txt", context.cacheDir)
         try {
             file.writeText(text, Charsets.UTF_8)
             return file.absolutePath
@@ -35,7 +35,7 @@ internal object LogExport {
     private fun ownedSnapshot(context: Context, path: String): File {
         val file = File(path).canonicalFile
         require(file.parentFile == context.cacheDir.canonicalFile &&
-            file.name.startsWith("onextbox-logs-") && file.extension == "txt") {
+            file.name.startsWith("C优化-logs-") && file.extension == "txt") {
             "Invalid log snapshot"
         }
         return file

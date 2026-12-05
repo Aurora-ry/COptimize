@@ -123,7 +123,7 @@ class A11yService : AccessibilityService() {
                 serviceInfo = info
             }
         } catch (failure: RuntimeException) {
-            Log.w("ONextBox-NotiPanel", "Unable to update accessibility subscription", failure)
+            Log.w("C优化-NotiPanel", "Unable to update accessibility subscription", failure)
             return
         }
         if (active) {

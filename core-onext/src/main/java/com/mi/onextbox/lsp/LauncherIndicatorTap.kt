@@ -16,7 +16,7 @@ internal object LauncherIndicatorTap {
     const val GOOGLE_SEARCH = 1
     val values = listOf(BREENO, GOOGLE_SEARCH)
 
-    private const val TAG = "ONextBox-Launcher"
+    private const val TAG = "C优化-Launcher"
     private const val ENTRY = "com.android.launcher3.search.IndicatorEntry"
     private const val GOOGLE_APP = "com.google.android.googlequicksearchbox"
 

@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Customize visual corners without changing native vertical padding or seek geometry. */
 internal object QsControlCenterSliderCorners {
-    private const val TAG = "ONextBox-QsSliderCorner"
+    private const val TAG = "C优化-QsSliderCorner"
     private val applied = WeakHashMap<View, Float>()
     private val reported = ConcurrentHashMap.newKeySet<String>()
     private val nativeRadius = ThreadLocal<Boolean>()

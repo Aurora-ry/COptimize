@@ -7,7 +7,7 @@ import io.github.libxposed.api.XposedInterface
 import java.lang.reflect.Method
 
 internal object ScreenTranslationHooker {
-    private const val TAG = "ONextBox-Translation"
+    private const val TAG = "C优化-Translation"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val key = "$TAG@${System.identityHashCode(loader)}"

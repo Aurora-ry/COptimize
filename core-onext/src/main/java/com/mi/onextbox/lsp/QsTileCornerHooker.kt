@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Per-tile providers only: never mutate the shared QS resource pool or global drawables. */
 internal object QsTileCornerHooker {
-    private const val TAG = "ONextBox-QsTileCorner"
+    private const val TAG = "C优化-QsTileCorner"
     private const val VIEWS = "qs:corner-views"
     private const val QS_ROOT = "com.oplus.systemui.plugins.qs.OplusQSRootView"
     private const val RESIZEABLE = "com.oplus.systemui.plugins.qs.customize.view.tile.OplusQSResizeableTileView"

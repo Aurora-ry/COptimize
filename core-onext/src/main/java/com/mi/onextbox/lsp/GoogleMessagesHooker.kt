@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Google Messages feature hooks. */
 internal object GoogleMessagesHooker {
-    private const val TAG = "ONextBox-GoogleMessages"
+    private const val TAG = "C优化-GoogleMessages"
     private val hookedLoaders = ConcurrentHashMap.newKeySet<Int>()
     private val geminiLoaders = ConcurrentHashMap.newKeySet<Int>()
     private val copyReceivers = ConcurrentHashMap.newKeySet<Class<*>>()
@@ -151,7 +151,7 @@ internal object GoogleMessagesHooker {
                         setClass(context, receiver)
                         // Unique immutable actions prevent codes from different notifications
                         // overwriting each other; the URI must not contain an OTP/fingerprint.
-                        data = Uri.parse("onextbox-otp://${UUID.randomUUID()}")
+                        data = Uri.parse("C优化-otp://${UUID.randomUUID()}")
                         putExtra("otp_code", code)
                     }
                     val pendingIntent = PendingIntent.getBroadcast(

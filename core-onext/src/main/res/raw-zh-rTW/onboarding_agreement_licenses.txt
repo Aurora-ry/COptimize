@@ -1,4 +1,4 @@
-ONextBox 依據 GPL-3.0 發布。
+C优化 依據 GPL-3.0 發布。
 
 DexKit（LuckyPray）依據 LGPL-3.0 提供，用於定位 DEX 檔案中的方法。
 
@@ -8,7 +8,7 @@ CorePatch N（LSPosed）依上游聲明採用 GNU GPL v2.0，其授權不因整�
 
 執行階段元件包括依據 Apache-2.0 提供的 AndroidX、Jetpack Compose、Kotlin 與 kotlinx、COUI、Kyant0 Shapes、AndroidLiquidGlass、libsu、HiddenApiBypass、libxposed、Material Color Utilities 與 Poko。
 
-Android、ColorOS/OPlus 軟體、Root 管理器及 LSPosed 屬於相容目標或執行平台，不因 ONextBox 而改變其授權。本頁為簡要說明，各專案附帶的著作權聲明和完整授權文字具有優先效力；原始碼與署名連結可在「關於」頁面繼續查看。
+Android、ColorOS/OPlus 軟體、Root 管理器及 LSPosed 屬於相容目標或執行平台，不因 C优化 而改變其授權。本頁為簡要說明，各專案附帶的著作權聲明和完整授權文字具有優先效力；原始碼與署名連結可在「關於」頁面繼續查看。
 
 瀏覽器淨化功能移植並改良自 Roy（fentia）的 oppo-browser-purify，採用 MIT 授權。
 https://github.com/fentia/oppo-browser-purify
@@ -39,4 +39,4 @@ SOFTWARE.
 Twemoji 國家與地區旗幟圖案的著作權屬於 Twitter, Inc. 及其他貢獻者，採用創用 CC 姓名標示 4.0 國際授權條款（CC BY 4.0）。
 https://github.com/discord/twemoji
 https://creativecommons.org/licenses/by/4.0/
-ONextBox 將 259 個國家與地區旗幟的 SVG 轉為僅含旗幟的彩色字型，保留原有圖案。
+C优化 將 259 個國家與地區旗幟的 SVG 轉為僅含旗幟的彩色字型，保留原有圖案。

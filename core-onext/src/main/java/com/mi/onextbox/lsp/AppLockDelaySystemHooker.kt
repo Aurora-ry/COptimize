@@ -17,7 +17,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect as Reflect
 
 internal object AppLockDelaySystemHooker {
     fun hook(loader: ClassLoader, colorOs16: Boolean = false) = runCatching { Session(loader, colorOs16).install() }
-        .onFailure { HookLog.w("ONextBox-AppLock", "Native delay backend unavailable", it) }.let { }
+        .onFailure { HookLog.w("C优化-AppLock", "Native delay backend unavailable", it) }.let { }
 
     private class Session(private val loader: ClassLoader, private val colorOs16: Boolean) {
         private val policy = AppLockDelayPolicy()
@@ -31,7 +31,7 @@ internal object AppLockDelaySystemHooker {
         private var observerFailed = false
         @Volatile private var retired = false
         private lateinit var nativeClear: Method
-        private val prefix = "ONextBox-AppLock:system@${System.identityHashCode(loader)}:"
+        private val prefix = "C优化-AppLock:system@${System.identityHashCode(loader)}:"
         private val secureObserver = object : ContentObserver(main) {
             override fun onChange(selfChange: Boolean, uri: Uri?) { requestDrain() }
         }
@@ -54,7 +54,7 @@ internal object AppLockDelaySystemHooker {
             }.onFailure {
                 runCatching { context.contentResolver.unregisterContentObserver(secureObserver) }
                 observerFailed = true
-                HookLog.w("ONextBox-AppLock", "Delay observer unavailable; retaining immediate relock", it)
+                HookLog.w("C优化-AppLock", "Delay observer unavailable; retaining immediate relock", it)
             }
         }
 
@@ -111,7 +111,7 @@ internal object AppLockDelaySystemHooker {
                             else if (runCatching { visible(owner, key) }.getOrDefault(false)) cancel(key)
                             else revoke(owner, key)
                         }
-                    }.onFailure { HookLog.w("ONextBox-AppLock", "Could not expire native grant; next access will require verification", it) }
+                    }.onFailure { HookLog.w("C优化-AppLock", "Could not expire native grant; next access will require verification", it) }
                 })
             }
             tasks[key] = task

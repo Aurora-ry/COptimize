@@ -12,7 +12,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect as Reflect
 
 internal object AppLockDelayMenuHooker {
     fun hook(loader: ClassLoader) = runCatching { Session(loader).install() }
-        .onFailure { HookLog.w("ONextBox-AppLock", "Native lock-time menu unavailable", it) }.let { }
+        .onFailure { HookLog.w("C优化-AppLock", "Native lock-time menu unavailable", it) }.let { }
 
     private class Session(private val loader: ClassLoader) {
         private data class Row(val entries: Array<CharSequence>, val values: Array<CharSequence>, val groups: IntArray?)
@@ -21,7 +21,7 @@ internal object AppLockDelayMenuHooker {
         private var prefs: SharedPreferences? = null
         private var updating = false
         private var retired = false
-        private val prefix = "ONextBox-AppLock:menu@${System.identityHashCode(loader)}:"
+        private val prefix = "C优化-AppLock:menu@${System.identityHashCode(loader)}:"
         private val refresh = Runnable { HotReloadLifecycle.withHook({}, { if (!retired) rows.keys.toList().forEach(::refresh) }) }
         private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == null || key in setOf(AppLockDelaySettings.ENABLED, MODERN_PREFERENCES_READY_KEY)) {
@@ -64,7 +64,7 @@ internal object AppLockDelayMenuHooker {
                     val index = values.indexOfFirst { it.toString() == value }.coerceAtLeast(0)
                     Reflect.callMethod(row, "setAssignment", entries[index])
                 } finally { updating = false }
-            }.onFailure { HookLog.w("ONextBox-AppLock", "Lock-time menu refresh failed", it) }
+            }.onFailure { HookLog.w("C优化-AppLock", "Lock-time menu refresh failed", it) }
         }
 
         fun install() {
@@ -133,7 +133,7 @@ internal object AppLockDelayMenuHooker {
                             Toast.makeText(context, AppLockDelaySettings.saveError(context), Toast.LENGTH_LONG).show()
                             refresh(param.thisObject!!)
                         } }
-                        HookLog.w("ONextBox-AppLock", "Lock-time selection was not saved", it)
+                        HookLog.w("C优化-AppLock", "Lock-time selection was not saved", it)
                     }
                 }
             })

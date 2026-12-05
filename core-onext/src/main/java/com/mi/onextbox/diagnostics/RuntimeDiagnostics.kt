@@ -8,7 +8,7 @@ import com.mi.onextbox.BuildConfig
 import org.json.JSONObject
 
 internal object RuntimeDiagnostics {
-    const val TAG = "ONextBox-Diag"
+    const val TAG = "C优化-Diag"
     const val UNTIL = "developer_trace_until"
     const val TAGS = "developer_trace_tags"
     private val generation = System.currentTimeMillis()

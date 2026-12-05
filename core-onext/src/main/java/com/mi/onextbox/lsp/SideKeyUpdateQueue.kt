@@ -12,7 +12,7 @@ internal class SideKeyUpdateQueue(
     private val read: () -> SideKeyState,
     private val write: (SideKeyState) -> SideKeyState,
     private val executor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "ONextBox-SideKeySettings").apply { isDaemon = true }
+        Thread(runnable, "C优化-SideKeySettings").apply { isDaemon = true }
     },
 ) {
     private val submissionLock = Any()

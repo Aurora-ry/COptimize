@@ -595,7 +595,7 @@ private fun HomePage(count: Int, onOpenTab: (Int) -> Unit, onOpenModule: () -> U
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "LuckyTool · ONextBox · StatusC17",
+                        "LuckyTool · C优化 · StatusC17",
                         fontSize = 12.sp, color = Color.White.copy(alpha = 0.72f),
                     )
                 }
@@ -1041,7 +1041,7 @@ private fun AboutPage(onReplayGuide: () -> Unit) {
                 )
                 SettingsCardRow(
                     title = "ONextBox",
-                    summary = "MiToverG422 · GPL-3.0 · 界面风格与 ColorOS 16/17 特性实现",
+                    summary = "GPL-3.0 · 界面风格与 ColorOS 16/17 特性实现",
                     hasDividerBelow = true,
                 )
                 SettingsCardRow(

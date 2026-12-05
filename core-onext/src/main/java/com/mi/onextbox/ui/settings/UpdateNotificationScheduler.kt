@@ -49,7 +49,7 @@ object UpdateNotificationScheduler {
     private val detectedLaunchUpdate = MutableStateFlow<AvailableUpdate?>(null)
     internal val launchUpdate = detectedLaunchUpdate.asStateFlow()
     private val immediateExecutor = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "ONextBox-UpdateCheck").apply { isDaemon = true }
+        Thread(runnable, "C优化-UpdateCheck").apply { isDaemon = true }
     }
 
     fun configure(context: Context, enabled: Boolean) {

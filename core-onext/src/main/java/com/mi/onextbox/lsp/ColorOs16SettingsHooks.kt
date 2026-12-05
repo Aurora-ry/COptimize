@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object ColorOs16SettingsHooks {
-    private const val TAG = "ONextBox-C16Settings"
+    private const val TAG = "C优化-C16Settings"
     private const val CN_FEATURE = "com.android.settings.cn_version"
     private val loaders = ConcurrentHashMap.newKeySet<ClassLoader>()
     private val internationalApplied = AtomicBoolean(false)

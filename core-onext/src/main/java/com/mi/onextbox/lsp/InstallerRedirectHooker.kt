@@ -11,7 +11,7 @@ import java.lang.reflect.Method
 import java.util.concurrent.ConcurrentHashMap
 
 internal object InstallerRedirectHooker {
-    private const val TAG = "ONextBox-Installer"
+    private const val TAG = "C优化-Installer"
     private val installed = ConcurrentHashMap.newKeySet<ClassLoader>()
     private val appHooks = ConcurrentHashMap.newKeySet<Method>()
 

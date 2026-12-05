@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.function.Consumer
 
-/** Single modern API 102 entry for all ONextBox scopes. */
+/** Single modern API 102 entry for all C优化 scopes. */
 class OosLspModuleEntry : XposedModule() {
     private val dispatchedPackages = ConcurrentHashMap.newKeySet<String>()
     private data class ReloadTarget(
@@ -240,7 +240,7 @@ class OosLspModuleEntry : XposedModule() {
         CouiDividerHooker.hook(packageName, classLoader, target.sourceDir, systemUi = hostProcess == PACKAGE_SYSTEM_UI)
         if (profile == SystemAdaptationVersion.ColorOs17) {
             runCatching { SoftLightGlassHooker.hook(packageName, processName, classLoader, target.sourceDir) }
-                .onFailure { HookLog.w("ONextBox-SoftLight", "Material hooks unavailable in $packageName", it) }
+                .onFailure { HookLog.w("C优化-SoftLight", "Material hooks unavailable in $packageName", it) }
         }
         if (!AdaptationRuntimePolicy.allowsPackage(profile, packageName)) return
         if (profile == SystemAdaptationVersion.ColorOs16) {
@@ -555,7 +555,7 @@ class OosLspModuleEntry : XposedModule() {
     }
 
     private companion object {
-        const val TAG = "ONextBox-Entry"
+        const val TAG = "C优化-Entry"
         const val RELOAD_PROTOCOL = "onextbox.reload.lifecycle.v5"
         const val PREFERENCES_GROUP = "lsp_features"
         const val PACKAGE_SYSTEM = "system"

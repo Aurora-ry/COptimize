@@ -35,7 +35,7 @@ internal object GalleryWatermarkDeviceHooker {
 
     fun hook(loader: ClassLoader, path: String) {
         if (keys.none(MediaUnlockSettings::enabledXposed)) return
-        val tag = "ONextBox-WatermarkDevice"
+        val tag = "C优化-WatermarkDevice"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val metadata = HostDexMetadata.methods(loader, path, "watermark-device", "device-capabilities-v2") { dex ->

@@ -6,7 +6,7 @@ import java.lang.reflect.Modifier
 import com.mi.onextbox.lsp.compat.ModernReflect
 
 internal object Wallpaper3DForceHooker {
-    private const val TAG = "ONextBox-3D"
+    private const val TAG = "C优化-3D"
     private const val FEATURE_UTIL = "com.oplus.wallpapers.rely.utils.AppFeatureUtil"
 
     fun hook(classLoader: ClassLoader?) {

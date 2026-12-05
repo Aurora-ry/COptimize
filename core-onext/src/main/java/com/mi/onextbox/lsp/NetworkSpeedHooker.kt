@@ -17,7 +17,7 @@ import java.util.WeakHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object NetworkSpeedHooker {
-    private const val TAG = "ONextBox-NetworkSpeed"
+    private const val TAG = "C优化-NetworkSpeed"
     private const val APPEARANCE = "network-speed:appearance"
     internal const val CONTROLLER = "com.oplus.systemui.statusbar.phone.netspeed.OplusNetworkSpeedControllerExImpl"
     internal const val VIEW = "com.oplus.systemui.statusbar.phone.netspeed.widget.NetworkSpeedView"

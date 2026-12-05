@@ -35,7 +35,7 @@ class NotiListenerService : NotificationListenerService() {
         try {
             requestUnbind()
         } catch (failure: RuntimeException) {
-            Log.w("ONextBox-NotiPanel", "Unable to unbind notification listener", failure)
+            Log.w("C优化-NotiPanel", "Unable to unbind notification listener", failure)
         }
     }
 

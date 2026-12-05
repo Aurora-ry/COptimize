@@ -22,7 +22,7 @@ internal object RefreshRateIdleHooker {
     private const val LISTENER = "android.view.WindowManagerPolicyConstants\$PointerEventListener"
     private const val OWNER = "system:165-idle"
     private const val BINDING = "$OWNER:display"
-    private const val REASON = "onextbox-165-idle"
+    private const val REASON = "C优化-165-idle"
 
     fun observe(loader: ClassLoader?) {
         val previous = ModernHotReloadSession.current

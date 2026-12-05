@@ -7,7 +7,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect as XposedHelpers
 
 /** Exposes the bundled OnePlus red-one card without changing the official red-one switch. */
 object WallpapersRedOneEntryHooker {
-    private const val TAG = "ONextBox-RedOneEntry"
+    private const val TAG = "C优化-RedOneEntry"
     private const val MORE_VIEW_MODEL =
         "com.oplus.wallpapers.business.personalize.viewmodel.MoreNewPersonalViewModel"
     private val SEARCH_PROVIDERS = arrayOf(

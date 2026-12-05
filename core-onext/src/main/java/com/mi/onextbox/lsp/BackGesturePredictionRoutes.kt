@@ -9,7 +9,7 @@ import java.lang.reflect.Method
 import java.util.WeakHashMap
 
 internal object BackGesturePredictionRoutes {
-    private const val TAG = "ONextBox-BackGesture"
+    private const val TAG = "C优化-BackGesture"
     private const val PACKAGE = "com.android.wm.shell.back."
     private data class Retained(var activity: Any? = null, var task: Any? = null,
         val activitySlot: BackGestureRouteSlot<Any> = BackGestureRouteSlot(),

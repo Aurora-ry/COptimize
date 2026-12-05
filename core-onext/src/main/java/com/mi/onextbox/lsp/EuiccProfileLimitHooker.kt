@@ -9,7 +9,7 @@ import io.github.libxposed.api.XposedInterface
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object EuiccProfileLimitHooker {
-    private const val TAG = "ONextBox-Euicc"
+    private const val TAG = "C优化-Euicc"
     private const val STATE = "euicc:add-entry:targets-v1"
     private val logged = AtomicBoolean(false)
 

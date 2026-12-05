@@ -13,7 +13,7 @@ import com.mi.onextbox.lsp.compat.ModernHookRegistry
 import io.github.libxposed.api.XposedInterface
 
 internal object SideKeyHooker {
-    private const val TAG = "ONextBox-SideKey"
+    private const val TAG = "C优化-SideKey"
     private const val TARGET = "com.android.server.policy.StrategyActionButtonKeyLaunchApp"
 
     fun hookSystemServer(loader: ClassLoader) {

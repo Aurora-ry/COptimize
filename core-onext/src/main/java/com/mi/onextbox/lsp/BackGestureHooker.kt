@@ -19,7 +19,7 @@ import java.lang.reflect.Method
 import java.util.WeakHashMap
 
 internal object BackGestureHooker {
-    private const val TAG = "ONextBox-BackGesture"
+    private const val TAG = "C优化-BackGesture"
     private const val DETECTOR = "com.oplus.systemui.navigationbar.gesture.sidegesture.SideGestureDetector"
     private const val MANAGER = "com.oplus.systemui.navigationbar.gesture.sidegesture.view.SideGestureViewManager"
     private const val CONFIG = "com.oplus.systemui.navigationbar.gesture.sidegesture.SideGestureConfiguration"

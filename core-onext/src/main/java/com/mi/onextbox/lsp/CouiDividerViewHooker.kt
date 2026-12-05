@@ -35,7 +35,7 @@ internal object CouiDividerViewHooker {
         View::class.java.declaredConstructors.filter {
             it.parameterTypes.contentEquals(arrayOf(Context::class.java, AttributeSet::class.java, Int::class.javaPrimitiveType, Int::class.javaPrimitiveType))
         }.forEach { constructor ->
-            ModernHookRegistry.installFast("ONextBox-CouiDividerViews:constructor", constructor,
+            ModernHookRegistry.installFast("C优化-CouiDividerViews:constructor", constructor,
                 XposedInterface.Hooker { chain ->
                     val result = chain.proceed()
                     runCatching {

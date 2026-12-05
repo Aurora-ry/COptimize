@@ -28,13 +28,13 @@ import java.util.concurrent.TimeUnit
 import java.util.WeakHashMap
 
 internal object BatteryCycleCountHooker {
-    private const val TAG = "ONextBox-BatteryCycles"
+    private const val TAG = "C优化-BatteryCycles"
     private const val PACKAGE = "com.oplus.battery"
     private const val HEALTH_ACTIVITY = "com.oplus.powermanager.fuelgaue.BatteryHealthActivity"
     private const val CAPACITY_PREFERENCE = "com.oplus.powermanager.fuelgaue.BatteryHealthDataPreference"
     private const val CACHE_MS = 30_000L
     private fun newReader() = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, LinkedBlockingQueue()) { job ->
-        Thread(job, "ONextBox-BatteryCycles").apply { isDaemon = true }
+        Thread(job, "C优化-BatteryCycles").apply { isDaemon = true }
     }
     private var reader = newReader()
     private val main = Handler(Looper.getMainLooper())

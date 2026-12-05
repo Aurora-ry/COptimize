@@ -19,7 +19,7 @@ import java.util.WeakHashMap
 
 /** Bottom-search compatibility for foldable and tablet layouts. */
 internal object LauncherSearchDeviceCompat {
-    private const val TAG = "ONextBox-Launcher"
+    private const val TAG = "C优化-Launcher"
     private const val APPLICATION = "com.android.common.LauncherApplication"
     private const val LAUNCHER = "com.android.launcher.Launcher"
     private const val BASE_LAUNCHER = "com.android.launcher3.Launcher"

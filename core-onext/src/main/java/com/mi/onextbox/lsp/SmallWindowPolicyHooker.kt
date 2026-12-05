@@ -25,7 +25,7 @@ import kotlin.math.min
 
 /** Opt-in C17 phone policies. Never remove tasks, fake foreground state or restart processes. */
 internal object SmallWindowPolicyHooker {
-    private const val TAG = "ONextBox-SmallWindowPolicy"
+    private const val TAG = "C优化-SmallWindowPolicy"
     private val intType = Int::class.javaPrimitiveType!!
     private val boolType = Boolean::class.javaPrimitiveType!!
     private val floatType = Float::class.javaPrimitiveType!!
@@ -471,7 +471,7 @@ internal object SmallWindowPolicyHooker {
         }
         fun startWorker() {
             if (worker?.isAlive == true) return
-            val thread = HandlerThread("ONextBox-StashedMedia").apply { start() }
+            val thread = HandlerThread("C优化-StashedMedia").apply { start() }
             worker = thread
             handler.set(Handler(thread.looper))
         }

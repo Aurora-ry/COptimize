@@ -13,7 +13,7 @@ import java.lang.reflect.Method
 /** Launcher builds with bottom-search initialization inlined into LauncherSharedPrefs. */
 internal object LauncherDockSearch17 {
     private const val PACKAGE = "com.android.launcher.bottomsearch."
-    private const val TAG = "ONextBox-Launcher"
+    private const val TAG = "C优化-Launcher"
 
     fun resolve(loader: ClassLoader): LauncherDockSearchTargets? =
         runCatching { LauncherDockSearchTargets(loader) }.getOrNull()

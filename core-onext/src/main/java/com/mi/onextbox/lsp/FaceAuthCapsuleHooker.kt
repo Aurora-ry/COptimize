@@ -20,7 +20,7 @@ import java.util.WeakHashMap
 
 /** Observes native lockscreen state and accepted results without changing authentication. */
 internal object FaceAuthCapsuleHooker {
-    private const val TAG = "ONextBox-FaceCapsule"
+    private const val TAG = "C优化-FaceCapsule"
     private const val OWNER = "face-capsule:views"
     private const val MONITOR = "com.android.keyguard.KeyguardUpdateMonitor"
     private val faceTapLifecycle = setOf("handleStartedGoingToSleep", "handleUserSwitching",

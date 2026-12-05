@@ -14,7 +14,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect as XposedHelpers
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object PermissionSystemHooker {
-    private const val TAG = "ONextBox-PermissionSystem"
+    private const val TAG = "C优化-PermissionSystem"
     private val installed = AtomicBoolean(false)
     private val observing = AtomicBoolean(false)
     private var clearObserver: ContentObserver? = null

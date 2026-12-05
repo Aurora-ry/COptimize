@@ -13,7 +13,7 @@ import java.util.WeakHashMap
 
 /** Only the native Settings home owns this preference; no global resource replacement. */
 internal object SettingsHomeEntryHooker {
-    private const val TAG = "ONextBox-SettingsEntry"
+    private const val TAG = "C优化-SettingsEntry"
     private const val MODULE = "com.mi.onextbox"
     private const val GROUP_KEY = SettingsHomeGroupSpacing.ENTRY_KEY
     private const val ROW_KEY = "onextbox_home_entry"

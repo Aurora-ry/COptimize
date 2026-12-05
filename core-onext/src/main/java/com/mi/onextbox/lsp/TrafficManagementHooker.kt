@@ -16,7 +16,7 @@ import java.lang.reflect.Modifier
 
 /** Native TrafficMonitor controls; each feature has an independent rollback boundary. */
 internal object TrafficManagementHooker {
-    private const val TAG = "ONextBox-Traffic"
+    private const val TAG = "C优化-Traffic"
     private const val MODEL = "com.oplus.trafficmonitor.model.NetworkControlDataModel"
 
     fun hook(loader: ClassLoader, apkPath: String, colorOs16: Boolean = false) {

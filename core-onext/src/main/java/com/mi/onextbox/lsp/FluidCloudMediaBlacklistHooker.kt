@@ -36,7 +36,7 @@ internal object FluidCloudMediaBlacklistHooker {
                 native.existingSeedlings(loader).forEach { owner -> synchronized(seedlings) { seedlings[owner] = true } }
                 val owners = synchronized(seedlings) { seedlings.keys.toList() }
                 owners.forEach { owner ->
-                    runCatching { native.refresh.invoke(owner, 0, "ONextBox media blacklist") }
+                    runCatching { native.refresh.invoke(owner, 0, "C优化 media blacklist") }
                         .onFailure { HookLog.w(TAG, "Media island refresh unavailable", it) }
                 }
             }

@@ -29,7 +29,7 @@ import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 internal object SettingsAppInfoCardHooker {
-    private const val TAG = "ONextBox-AppInfo"
+    private const val TAG = "C优化-AppInfo"
     private const val SETTINGS = "com.android.settings"
     private const val FRAGMENT = "com.android.settings.applications.appinfo.AppInfoDashboardFragment"
     private const val GROUP_KEY = "onextbox_app_info_card"
@@ -37,7 +37,7 @@ internal object SettingsAppInfoCardHooker {
     private const val ROW_CLASS = "com.oplus.settings.widget.preference.SettingsSimpleJumpPreference"
     private val main = Handler(Looper.getMainLooper())
     private fun newReader() = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, LinkedBlockingQueue()) {
-        job -> Thread(job, "ONextBox-AppInfo").apply { isDaemon = true }
+        job -> Thread(job, "C优化-AppInfo").apply { isDaemon = true }
     }
     private var reader = newReader()
     private val fragments = WeakHashMap<Any, ClassLoader>()
@@ -400,7 +400,7 @@ internal object SettingsAppInfoCardHooker {
             when (method.name) {
                 "hashCode" -> System.identityHashCode(proxy)
                 "equals" -> proxy === args?.get(0)
-                "toString" -> "ONextBox ${type.simpleName}"
+                "toString" -> "C优化 ${type.simpleName}"
                 else -> action(method.name, args)
             }
         }

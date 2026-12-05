@@ -52,7 +52,7 @@ internal object GalleryWatermarkCatalogHooker {
 
     fun hook(loader: ClassLoader, path: String) {
         if (GalleryWatermarkCatalogRules.keys.none(MediaUnlockSettings::enabledXposed)) return
-        val tag = "ONextBox-WatermarkPacks"
+        val tag = "C优化-WatermarkPacks"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val methods = targets(loader)

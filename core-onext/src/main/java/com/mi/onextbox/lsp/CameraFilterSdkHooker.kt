@@ -27,7 +27,7 @@ internal object CameraFilterSdkHooker {
     }.also { check(it.any { method -> method.declaringClass.name == OWNER }) }
 
     fun hook(loader: ClassLoader, appPath: String) {
-        val tag = "ONextBox-CameraFilters"
+        val tag = "C优化-CameraFilters"
         val prefix = "$tag@${System.identityHashCode(loader)}:sdk:"
         if (options.none { MediaUnlockSettings.enabledXposed(it.key) } && HotReloadLifecycle.restoredState("${prefix}targets") == null) return
         runCatching {

@@ -66,7 +66,7 @@ class BootSyncReceiver : BroadcastReceiver() {
 
     companion object {
         private val worker = Executors.newSingleThreadScheduledExecutor { runnable ->
-            Thread(runnable, "ONextBox-BootSync").apply { isDaemon = true }
+            Thread(runnable, "C优化-BootSync").apply { isDaemon = true }
         }
 
         internal fun migrateDisplayDensity(context: Context) {
@@ -79,7 +79,7 @@ class BootSyncReceiver : BroadcastReceiver() {
                 val result = runCatching { DisplayDensity.migrateLegacy(context) }
                 if (result.getOrDefault(false)) return@schedule
                 if (attempts > 1) scheduleDensityMigration(context, attempts - 1)
-                else result.exceptionOrNull()?.let { android.util.Log.w("ONextBox-DPI", "DPI migration deferred", it) }
+                else result.exceptionOrNull()?.let { android.util.Log.w("C优化-DPI", "DPI migration deferred", it) }
             }, 250, TimeUnit.MILLISECONDS)
         }
     }

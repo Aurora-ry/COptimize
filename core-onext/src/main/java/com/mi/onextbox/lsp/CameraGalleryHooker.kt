@@ -10,7 +10,7 @@ import io.github.libxposed.api.XposedInterface
 import java.lang.reflect.Method
 
 internal object CameraGalleryHooker {
-    private const val TAG = "ONextBox-Camera"
+    private const val TAG = "C优化-Camera"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val key = "$TAG@${System.identityHashCode(loader)}"

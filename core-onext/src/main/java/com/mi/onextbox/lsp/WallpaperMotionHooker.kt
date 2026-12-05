@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Scope native input to handles that loaded a 3D mesh; never change shared sensor events. */
 internal object WallpaperMotionHooker {
-    private const val TAG = "ONextBox-3D"
+    private const val TAG = "C优化-3D"
     fun hook(loader: ClassLoader?) {
         val engine = ModernReflect.findClassIfExists("com.oplus.vfxsdk.naive.coe.engine.NativeEngine", loader) ?: return
         val message = ModernReflect.findClassIfExists("com.oplus.vfxsdk.naive.coe.engine.Message", loader) ?: return

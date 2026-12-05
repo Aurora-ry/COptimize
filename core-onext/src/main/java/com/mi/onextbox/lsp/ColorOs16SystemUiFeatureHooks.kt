@@ -2,7 +2,7 @@ package com.mi.onextbox.lsp
 
 /** C16 16.99.12 / QS 16.001.002 adapters, independently isolated by feature group. */
 internal object ColorOs16SystemUiFeatureHooks {
-    private const val TAG = "ONextBox-C16SystemUI"
+    private const val TAG = "C优化-C16SystemUI"
 
     fun hook(loader: ClassLoader) {
         install("large-network") { LargeNetworkTypeHooker.hookColorOs16(loader) }

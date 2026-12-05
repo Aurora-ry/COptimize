@@ -862,7 +862,7 @@ object LspConfig {
             if (installerText(context, INSTALLER_SYSTEM_PACKAGE) != systemPackage) {
                 setInstallerText(context, INSTALLER_SYSTEM_PACKAGE, systemPackage)
             }
-        }.onFailure { HookLog.w("ONextBox-Installer", "System installer discovery failed", it) }
+        }.onFailure { HookLog.w("C优化-Installer", "System installer discovery failed", it) }
     }
 
     private const val KEY_NATIVE_NOTIFY_ICON = "native_notify_icon_enabled"

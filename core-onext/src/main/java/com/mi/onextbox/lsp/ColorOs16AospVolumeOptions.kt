@@ -102,7 +102,7 @@ internal object ColorOs16AospVolumeOptions {
                 intent.component = intent.resolveActivity(context.packageManager) ?: return@runCatching false
                 start.invoke(starter.get(navigator.get(host)), intent, true)
                 true
-            }.getOrElse { HookLog.i("ONextBox-AospVolume", "C16 expanded panel route failed: $it"); false }
+            }.getOrElse { HookLog.i("C优化-AospVolume", "C16 expanded panel route failed: $it"); false }
             if (opened) { runCatching { dismiss.invoke(host, 5) }; null } else chain.proceed()
         })
     }

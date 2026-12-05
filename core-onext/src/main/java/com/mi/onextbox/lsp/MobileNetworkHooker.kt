@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Hides selected ColorOS 17 entries from the Mobile network preference page. */
 internal object MobileNetworkHooker {
-    private const val TAG = "ONextBox-MobileNetwork"
+    private const val TAG = "C优化-MobileNetwork"
     private const val FRAGMENT_CLASS =
         "com.android.simsettings.activity.OplusSimSettingsActivity\$a"
     private const val PREFERENCE_CLASS = "androidx.preference.Preference"

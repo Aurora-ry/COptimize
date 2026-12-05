@@ -2,7 +2,7 @@ package com.mi.onextbox.lsp
 
 /** App-process adapters whose C16 native entry points were checked independently of C17. */
 internal object ColorOs16SettingsLauncherHooks {
-    private const val TAG = "ONextBox-C16Apps"
+    private const val TAG = "C优化-C16Apps"
 
     fun hookSettings(loader: ClassLoader) {
         group("settings-core") { ColorOs16SettingsHooks.hook(loader) }

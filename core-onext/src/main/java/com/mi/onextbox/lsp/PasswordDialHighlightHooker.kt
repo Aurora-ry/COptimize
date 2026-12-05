@@ -8,7 +8,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect as Reflect
 import java.lang.reflect.Method
 
 internal object PasswordDialHighlightHooker {
-    private const val TAG = "ONextBox-PasswordDialLight"
+    private const val TAG = "C优化-PasswordDialLight"
     private const val EFFECT_PARAMS = "com.coui.appcompat.passworddial.olivelink.PasswordDialEffectSwitchParams"
     private const val MATERIAL_HELPER = "com.coui.appcompat.passworddial.material.PasswordDialKeyMaterialHelper"
     private const val ENV_LIGHT_HELPER = "com.coui.appcompat.passworddial.material.PasswordDialKeyEnvLightHelper"

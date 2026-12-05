@@ -18,7 +18,7 @@ import java.util.Collections
 import java.util.WeakHashMap
 
 internal object SettingsTitleCollapseHooker {
-    private const val TAG = "ONextBox-SettingsTitle"
+    private const val TAG = "C优化-SettingsTitle"
     private const val STATE = "settings:title-collapse"
     private const val TYPE = "com.google.android.material.appbar.SettingsCollapsableAppBarLayout"
     private const val MODE_STATE = "MODE_STATE_KEY"

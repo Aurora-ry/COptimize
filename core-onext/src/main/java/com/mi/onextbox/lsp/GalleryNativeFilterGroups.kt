@@ -28,7 +28,7 @@ internal object GalleryNativeFilterGroups {
         "init", Context::class.java, Boolean::class.javaPrimitiveType, Boolean::class.javaPrimitiveType)
 
     fun hook(loader: ClassLoader) {
-        val tag = "ONextBox-GalleryFilters"
+        val tag = "C优化-GalleryFilters"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         if (keys.none(MediaUnlockSettings::enabledXposed) && HotReloadLifecycle.restoredState(prefix + "state") == null) return
         runCatching {

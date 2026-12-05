@@ -178,7 +178,7 @@ internal class FaceTapWakeHandoff {
                 onEnd()
                 fresh.start()
                 main.postDelayed(cleanup, (0 until fresh.numberOfFrames).sumOf { fresh.getDuration(it).toLong() })
-                HookLog.d("ONextBox-FaceTap", "Native AOD reveal handed off from remaining frame")
+                HookLog.d("C优化-FaceTap", "Native AOD reveal handed off from remaining frame")
             }.onFailure { cancelPlayback() }
         }
         if (cached != null) display(Result.success(cached))

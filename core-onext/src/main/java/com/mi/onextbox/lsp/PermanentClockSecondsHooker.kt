@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /** Scoped clock hooks: do not alter global power-save, user, or screen lifecycle behavior. */
 internal object PermanentClockSecondsHooker {
-    private const val TAG = "ONextBox-ClockSeconds"
+    private const val TAG = "C优化-ClockSeconds"
     internal const val ENABLED = "systemui_permanent_clock_seconds"
     private const val CLOCK = "com.oplus.systemui.statusbar.clock"
     private const val SETTINGS = "com.oplus.settings.feature.notification.controller"

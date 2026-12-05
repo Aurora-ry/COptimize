@@ -6,7 +6,7 @@ import io.github.libxposed.api.XposedInterface
 
 // Battery percentage outside the icon while Fluid Cloud is visible.
 internal object FluidCloudBatteryHooker {
-    private const val TAG = "ONextBox-FluidBattery"
+    private const val TAG = "C优化-FluidBattery"
     private const val BATTERY_PACKAGE = "com.oplus.systemui.statusbar.pipeline.battery"
 
     fun hook(classLoader: ClassLoader) {

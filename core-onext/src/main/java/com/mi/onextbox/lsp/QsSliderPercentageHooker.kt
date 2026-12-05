@@ -16,7 +16,7 @@ import java.util.WeakHashMap
 
 /** Paint after the native track; leave slider listeners, touch geometry and animations untouched. */
 internal object QsSliderPercentageHooker {
-    private const val TAG = "ONextBox-QsPercentage"
+    private const val TAG = "C优化-QsPercentage"
     private const val VIEWS = "qs:percentage-views"
     private const val LABEL = "com.oplus.systemui.plugins.qs.customize.view.tile.QsLabelView"
     private const val COLORS = "com.oplus.systemui.qs.base.util.QsColorUtil"

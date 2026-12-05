@@ -6,7 +6,7 @@ import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 import java.util.concurrent.ConcurrentHashMap
 
-/** Reflection helpers required by ONextBox hook targets, with no legacy API dependency. */
+/** Reflection helpers required by C优化 hook targets, with no legacy API dependency. */
 internal object ModernReflect {
     private data class FieldKey(val targetClass: Class<*>, val fieldName: String)
 

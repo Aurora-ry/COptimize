@@ -38,7 +38,7 @@ internal class LauncherWidgetSheetAdapter(
         val populate = sheetType.getDeclaredMethod("populateAndShow", info)
         val bind = sheetType.getDeclaredMethod("onWidgetsBound")
 
-        ModernHookRegistry.installFast("ONextBox-LauncherWidgets:click", action, XposedInterface.Hooker { chain ->
+        ModernHookRegistry.installFast("C优化-LauncherWidgets:click", action, XposedInterface.Hooker { chain ->
             if (!scope.ownsAction(chain.thisObject)) return@Hooker chain.proceed()
             scope.duringAction {
                 runCatching { chain.proceed() }.onFailure { error ->
@@ -47,7 +47,7 @@ internal class LauncherWidgetSheetAdapter(
                 }.getOrNull()
             }
         })
-        ModernHookRegistry.installFast("ONextBox-LauncherWidgets:sheet", populate, XposedInterface.Hooker { chain ->
+        ModernHookRegistry.installFast("C优化-LauncherWidgets:sheet", populate, XposedInterface.Hooker { chain ->
             val sheet = chain.thisObject as? View ?: return@Hooker chain.proceed()
             if (scope.recordOpeningSheet(sheet)) {
                 // The legacy education task assumes a nonempty old preview hierarchy.
@@ -60,7 +60,7 @@ internal class LauncherWidgetSheetAdapter(
             }
             chain.proceed()
         })
-        ModernHookRegistry.installFast("ONextBox-LauncherWidgets:cells", bind, XposedInterface.Hooker { chain ->
+        ModernHookRegistry.installFast("C优化-LauncherWidgets:cells", bind, XposedInterface.Hooker { chain ->
             val sheet = chain.thisObject as? View ?: return@Hooker chain.proceed()
             if (!scope.ownsSheet(sheet)) return@Hooker chain.proceed()
             runCatching { bindNativeCells(sheet) }.onFailure { error ->

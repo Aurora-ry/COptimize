@@ -5,7 +5,7 @@ import com.mi.onextbox.lsp.compat.ModernHookRuntime
 
 /** Routes hook diagnostics directly to the modern Xposed framework. */
 internal object HookLog {
-    private const val LOGCAT_TAG = "ONextBox-LSP"
+    private const val LOGCAT_TAG = "C优化-LSP"
 
     fun d(tag: String, message: String, throwable: Throwable? = null) {
         val config = com.mi.onextbox.lsp.compat.HookConfigSnapshot
@@ -33,8 +33,8 @@ internal object HookLog {
 
     private fun write(level: String, tag: String, message: String, throwable: Throwable?) {
         val scopedTag = tag
-            .removePrefix("ONextBox-")
-            .removePrefix("ONextBox ")
+            .removePrefix("C优化-")
+            .removePrefix("C优化 ")
             .trim()
             .ifBlank { "Hook" }
         val line = "[$scopedTag] $message"

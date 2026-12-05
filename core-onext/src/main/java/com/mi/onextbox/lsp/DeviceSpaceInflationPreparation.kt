@@ -71,7 +71,7 @@ internal object DeviceSpaceInflationPreparation {
                 return@installFastMigrating try { chain.proceed() } finally { palette.set(previous) }
             }
             panelStarted.set(true)
-            palette.during("ONextBox DeviceSpace native create", "ONextBox DeviceSpace color reuses") { chain.proceed() }
+            palette.during("C优化 DeviceSpace native create", "C优化 DeviceSpace color reuses") { chain.proceed() }
         }
         ModernHookRegistry.installFast("$KEY:color", color) { chain ->
             val colors = palette.get() ?: return@installFast chain.proceed()
@@ -91,7 +91,7 @@ internal object DeviceSpaceInflationPreparation {
         ModernHookRegistry.installFast("$KEY:row-colors", method) { chain ->
             if (palette.get() != null || Looper.myLooper() !== Looper.getMainLooper() ||
                 (row.get(chain.getArg(0)) as? LinearLayout)?.childCount != 0) return@installFast chain.proceed()
-            palette.during("ONextBox DeviceSpace native row", "ONextBox DeviceSpace row color reuses") { chain.proceed() }
+            palette.during("C优化 DeviceSpace native row", "C优化 DeviceSpace row color reuses") { chain.proceed() }
         }
     }
 
@@ -116,7 +116,7 @@ internal object DeviceSpaceInflationPreparation {
             if (active() && linkedLoader !== loader) Thread({
                 Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
                 val traced = Trace.isEnabled()
-                if (traced) Trace.beginSection("ONextBox DeviceSpace link classes")
+                if (traced) Trace.beginSection("C优化 DeviceSpace link classes")
                 try {
                     for (name in viewTypes) {
                         val admitted = HotReloadLifecycle.withHook(fallback = { false }) {
@@ -137,7 +137,7 @@ internal object DeviceSpaceInflationPreparation {
                 } finally {
                     if (traced) Trace.endSection()
                 }
-            }, "ONextBox-device-class-link").apply { isDaemon = true }.start()
+            }, "C优化-device-class-link").apply { isDaemon = true }.start()
             false
         }
         fun schedule() {

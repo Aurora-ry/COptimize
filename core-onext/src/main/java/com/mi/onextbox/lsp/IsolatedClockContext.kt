@@ -49,7 +49,7 @@ internal class IsolatedClockContext(
 }
 
 internal class ClockStorageContext(base: Context, packageName: String) : ContextWrapper(base) {
-    private val directory = File(base.cacheDir, "onextbox-clock-data/$packageName").apply { check(isDirectory || mkdirs()) }
+    private val directory = File(base.cacheDir, "C优化-clock-data/$packageName").apply { check(isDirectory || mkdirs()) }
     override fun getCacheDir() = directory
 }
 
@@ -57,7 +57,7 @@ internal object ClockAssetStore {
     fun materialize(context: Context, name: String, expected: String): File {
         require(name.matches(Regex("[a-z0-9._-]+")))
         require(expected.matches(Regex("[a-f0-9]{64}")))
-        val directory = File(context.codeCacheDir, "onextbox-clocks").apply { check(isDirectory || mkdirs()) }
+        val directory = File(context.codeCacheDir, "C优化-clocks").apply { check(isDirectory || mkdirs()) }
         val file = File(directory, "${expected.take(16)}-$name")
         if (file.isFile && digest(file) == expected) return file
         val temporary = File(directory, "${file.name}.tmp")

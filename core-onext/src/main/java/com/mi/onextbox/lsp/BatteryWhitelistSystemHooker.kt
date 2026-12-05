@@ -6,7 +6,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import io.github.libxposed.api.XposedInterface
 
 internal object BatteryWhitelistSystemHooker {
-    private const val TAG = "ONextBox-BatteryRestoreSystem"
+    private const val TAG = "C优化-BatteryRestoreSystem"
     private val automaticMethods = setOf(
         "reconfirmWhiteAppSinceBoot", "reconfirmWhiteList", "whiteListChangedHandle",
     )

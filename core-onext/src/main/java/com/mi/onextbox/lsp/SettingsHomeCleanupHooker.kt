@@ -16,7 +16,7 @@ import java.util.WeakHashMap
 
 /** Hide only native home-page UI, without changing accounts, OTA data or other recommendations. */
 internal object SettingsHomeCleanupHooker {
-    private const val TAG = "ONextBox-SettingsHome"
+    private const val TAG = "C优化-SettingsHome"
     private const val STATE = "settings:home-cleanup"
     private const val HOME = "com.oplus.settings.feature.homepage.OplusTopLevelSettings"
     private const val MESSAGES = "com.oplus.settings.feature.homepage.messageentry.MessageEntryController"

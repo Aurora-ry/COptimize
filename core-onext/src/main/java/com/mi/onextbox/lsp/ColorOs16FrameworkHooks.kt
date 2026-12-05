@@ -3,7 +3,7 @@ package com.mi.onextbox.lsp
 import com.mi.onextbox.lsp.compat.ModernReflect
 
 internal object ColorOs16FrameworkHooks {
-    private const val TAG = "ONextBox-C16-Framework"
+    private const val TAG = "C优化-C16-Framework"
 
     fun hook(loader: ClassLoader) {
         install(loader, "corepatch", "com.android.server.pm.PackageManagerServiceUtils" to "checkDowngrade") {

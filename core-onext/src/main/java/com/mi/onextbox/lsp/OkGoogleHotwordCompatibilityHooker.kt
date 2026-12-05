@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** Google hotword permission-check compatibility, without persistent grants or package changes, excluding MANAGE_ASSISTANT_AUDIO. */
 internal object OkGoogleHotwordCompatibilityHooker {
-    private const val TAG = "ONextBox-OkGoogle"
+    private const val TAG = "C优化-OkGoogle"
     private const val GOOGLE_APP_PACKAGE = "com.google.android.googlequicksearchbox"
     private const val PERMISSION_GRANTED = 0
 

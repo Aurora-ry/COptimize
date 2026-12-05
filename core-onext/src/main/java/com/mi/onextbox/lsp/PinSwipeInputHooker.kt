@@ -14,7 +14,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import java.util.IdentityHashMap
 
 internal object PinSwipeInputHooker {
-    private const val TAG = "ONextBox-PinSwipe"
+    private const val TAG = "C优化-PinSwipe"
     private const val DIAL = "com.coui.appcompat.passworddial.COUIPasswordDial"
     private const val KEY = "com.coui.appcompat.passworddial.key.PasswordDialKeyView"
     private val feature = LspConfig.KeyguardFeature.SwipePinInput

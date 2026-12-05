@@ -1,4 +1,4 @@
-// API 102 / ONextBox lifecycle adapter for LSPosed/CorePatch (GPL v2.0).
+// API 102 / C优化 lifecycle adapter for LSPosed/CorePatch (GPL v2.0).
 package org.lsposed.corepatchx
 
 import android.annotation.SuppressLint
@@ -45,8 +45,8 @@ internal object XposedHelper {
             override fun afterHookedMethod(param: MethodHookParam) { callback(AfterHookCallback(param)) }
         })
     fun log(message: String, throwable: Throwable? = null) {
-        if (throwable == null) HookLog.i("ONextBox-CorePatch", message)
-        else HookLog.w("ONextBox-CorePatch", message, throwable)
+        if (throwable == null) HookLog.i("C优化-CorePatch", message)
+        else HookLog.w("C优化-CorePatch", message, throwable)
     }
     fun deoptimize(method: Method) = ModernHookRuntime.requireModule().deoptimize(method)
     fun getOriginInvoker(method: Method) =

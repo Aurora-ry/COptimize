@@ -21,7 +21,7 @@ internal object CameraAiCompositionHooker {
             ModernHotReloadSession.current?.previousTargets.orEmpty().none {
                 it.name == "initCameraTypeFeatureTable" && it.declaringClass.name == BASE + "CameraConfigure"
             }) return
-        val tag = "ONextBox-CameraComposition"
+        val tag = "C优化-CameraComposition"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val method = target(loader)

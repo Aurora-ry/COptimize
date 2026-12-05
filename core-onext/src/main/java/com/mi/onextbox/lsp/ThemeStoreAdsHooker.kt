@@ -39,7 +39,7 @@ internal object ThemeStoreAdRules {
 }
 
 internal object ThemeStoreAdsHooker {
-    private const val TAG = "ONextBox-ThemeStoreAds"
+    private const val TAG = "C优化-ThemeStoreAds"
     private val delivered = ConcurrentHashMap.newKeySet<String>()
     private fun report(stage: String) {
         if (delivered.add(stage)) HookLog.i(TAG, "Advertising blocked: $stage")

@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
 internal object QsDeviceCardCorners {
     const val VIEWS = "qs:device-card-views"
     private const val PREFIX = "com.oplus.deviceplugin.sdk.ui.view.separatecardview."
-    private const val TAG = "ONextBox-QsDeviceCorner"
+    private const val TAG = "C优化-QsDeviceCorner"
     private val targets = QsTileCornerSettings.DeviceCard.entries.associateBy { PREFIX + it.viewName }
     private val classNames = targets.keys
     private data class Clip(val original: ViewOutlineProvider?, val clipped: Boolean, val custom: ViewOutlineProvider, val radius: Float, val weight: Float?)

@@ -50,7 +50,7 @@ internal object ClockPeriodHooker {
                         val native = format.get(view) as? SimpleDateFormat ?: return@runCatching
                         val locale = view.resources.configuration.locales[0] ?: Locale.getDefault()
                         param.result = formatter.format(current, locale, native.toPattern(), settings.format, settings.small)
-                    }.onFailure { HookLog.w("ONextBox-ClockPeriod", "Native clock retained after formatting failure", it) }
+                    }.onFailure { HookLog.w("C优化-ClockPeriod", "Native clock retained after formatting failure", it) }
                 }
             })
             ModernHookRegistry.installCompatMigrating(PREFIX + "accessibility", update, 0, object : ModernMethodHook() {
@@ -80,9 +80,9 @@ internal object ClockPeriodHooker {
                 resumeAfterRejection = ::scheduleRefresh,
             )
             HotReloadLifecycle.afterCommit(::scheduleRefresh)
-            HookLog.i("ONextBox-ClockPeriod", "Native clock day-period formatting installed")
+            HookLog.i("C优化-ClockPeriod", "Native clock day-period formatting installed")
         }.onFailure {
-            HookLog.w("ONextBox-ClockPeriod", "Clock format interface unavailable; native clock retained", it)
+            HookLog.w("C优化-ClockPeriod", "Clock format interface unavailable; native clock retained", it)
         }.getOrThrow()
     }
 }

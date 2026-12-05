@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Selects the APK's existing export UI branches only inside verified presentation calls. */
 internal object PermissionUiStyleHooker {
-    private const val TAG = "ONextBox-PermissionUI"
+    private const val TAG = "C优化-PermissionUI"
     private const val MANAGE_PERMISSIONS_ACTIVITY =
         "com.android.permissioncontroller.permission.ui.ManagePermissionsActivity"
     private val loaders = ConcurrentHashMap.newKeySet<String>()

@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
-private const val DonationTableUrl = "https://raw.githubusercontent.com/MiToverG422/ONextBox/main/data/donations.json"
+private const val DonationTableUrl = "https://raw.githubusercontent.com/Aurora-ry/COptimize/main/data/donations.json"
 private const val DonationTableMaxBytes = 256 * 1024
 private val donationCacheLock = Any()
 

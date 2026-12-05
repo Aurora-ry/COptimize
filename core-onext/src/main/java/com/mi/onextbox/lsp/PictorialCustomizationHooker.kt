@@ -57,7 +57,7 @@ internal object PictorialCustomizationHooker {
     fun hookSystemUi(loader: ClassLoader) {
         val helperName = "com.oplus.systemui.keyguard.wallpaper.pictorial.PictorialWallpaperHelper"
         val stateKey = "$TAG:controllers"
-        fun executor() = Executors.newSingleThreadExecutor { action -> Thread(action, "ONextBox-Pictorial").apply { isDaemon = true } }
+        fun executor() = Executors.newSingleThreadExecutor { action -> Thread(action, "C优化-Pictorial").apply { isDaemon = true } }
         var worker = executor()
         val busy = AtomicBoolean(false)
         val pending = AtomicReference<Pair<Context, Bitmap>?>(null)

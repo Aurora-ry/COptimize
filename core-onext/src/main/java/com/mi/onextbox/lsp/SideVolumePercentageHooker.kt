@@ -14,7 +14,7 @@ import java.util.WeakHashMap
 /** Both collapsed and expanded volume rows use the same native vertical seekbar. */
 internal object SideVolumePercentageHooker {
     private const val SEEK = "com.oplus.systemui.volume.OplusVolumeSeekBar"
-    private const val TAG = "ONextBox-SideVolumePercentage"
+    private const val TAG = "C优化-SideVolumePercentage"
     private const val VIEWS = "volume:percentage-views"
     private class Drawing(view: View) {
         val style = QsSliderPercentageHooker.NativeStyle(view)

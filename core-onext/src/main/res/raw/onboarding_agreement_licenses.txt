@@ -1,4 +1,4 @@
-ONextBox is distributed under GPL-3.0.
+C优化 is distributed under GPL-3.0.
 
 DexKit (LuckyPray) is provided under LGPL-3.0 and is used to locate methods in DEX files.
 
@@ -8,7 +8,7 @@ CorePatch N (LSPosed) uses GNU GPL v2.0 as declared upstream; its license is unc
 
 Runtime components include AndroidX, Jetpack Compose, Kotlin and kotlinx libraries, COUI, Kyant0 Shapes, AndroidLiquidGlass, libsu, HiddenApiBypass, libxposed, Material Color Utilities, and Poko under Apache-2.0.
 
-Android, ColorOS/OPlus software, Root managers, and LSPosed are compatibility targets or platforms and are not relicensed by ONextBox. Copyright notices and the full license text supplied by each project prevail over this summary. Source availability and attribution links remain accessible from the About page.
+Android, ColorOS/OPlus software, Root managers, and LSPosed are compatibility targets or platforms and are not relicensed by C优化. Copyright notices and the full license text supplied by each project prevail over this summary. Source availability and attribution links remain accessible from the About page.
 
 Browser purification features are adapted and modified from oppo-browser-purify by Roy (fentia), under the MIT License.
 https://github.com/fentia/oppo-browser-purify
@@ -39,4 +39,4 @@ SOFTWARE.
 Twemoji country and region flag graphics are copyright Twitter, Inc. and other contributors, licensed under Creative Commons Attribution 4.0 International.
 https://github.com/discord/twemoji
 https://creativecommons.org/licenses/by/4.0/
-ONextBox converts the 259 country and region flag SVGs into a flags-only color font; the original flag artwork is retained.
+C优化 converts the 259 country and region flag SVGs into a flags-only color font; the original flag artwork is retained.

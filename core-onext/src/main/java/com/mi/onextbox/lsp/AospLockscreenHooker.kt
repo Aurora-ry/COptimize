@@ -30,7 +30,7 @@ internal object AospLockscreenHooker {
         presentation.install(nativeSection, type("androidx.constraintlayout.widget.ConstraintLayout"))
         val ambient = if (AospUiSettings.enabledXposed(AospUiSettings.AOD_LAYOUT)) runCatching {
             AospAmbientClock(loader, bridge, presentation::showAmbientClock).also { it.install() }
-        }.onFailure { HookLog.w("ONextBox-AospClock", "Ambient layout unavailable; keeping ColorOS AOD", it) }.getOrNull() else null
+        }.onFailure { HookLog.w("C优化-AospClock", "Ambient layout unavailable; keeping ColorOS AOD", it) }.getOrNull() else null
         var hasPublishedClock = false
         val prepared = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Any, Boolean>())
         val repository = type("com.android.systemui.keyguard.data.repository.KeyguardClockRepositoryImpl")
@@ -65,8 +65,8 @@ internal object AospLockscreenHooker {
                     prepared.add(clock)
                     ambient?.useClock(buffers, clockSettings, events)
                     hasPublishedClock = true
-                    HookLog.i("ONextBox-AospClock", "Prepared native clock repository: ${AospUiSettings.clockXposed()}")
-                }.onFailure { HookLog.w("ONextBox-AospClock", "Clock preparation failed; keeping OEM clock section", it) }
+                    HookLog.i("C优化-AospClock", "Prepared native clock repository: ${AospUiSettings.clockXposed()}")
+                }.onFailure { HookLog.w("C优化-AospClock", "Clock preparation failed; keeping OEM clock section", it) }
             }
         })
         var hasReplacedSections = false
@@ -96,7 +96,7 @@ internal object AospLockscreenHooker {
                     if (existingBottom == null) add(bottom)
                 }
                 hasReplacedSections = true
-                HookLog.i("ONextBox-AospClock", "Native clock section selected in $name with ColorOS clock lifecycle and bottom area")
+                HookLog.i("C优化-AospClock", "Native clock section selected in $name with ColorOS clock lifecycle and bottom area")
                 return next
             }
             val sectionsField = blueprint.declaredFields.singleOrNull {
@@ -114,7 +114,7 @@ internal object AospLockscreenHooker {
                     runCatching {
                         if (sectionsField == null) lazyClock[owner] = clock
                         else sectionsField.set(owner, addClock(sectionsField.get(owner) as List<*>, clock))
-                    }.onFailure { HookLog.w("ONextBox-AospClock", "Could not attach clock to $name", it) }
+                    }.onFailure { HookLog.w("C优化-AospClock", "Could not attach clock to $name", it) }
                     result
                 })
             }
@@ -126,14 +126,14 @@ internal object AospLockscreenHooker {
                     val original = chain.proceed() as List<*>
                     val clock = lazyClock[owner] ?: return@Hooker original
                     runCatching { addClock(original, clock) }
-                        .onFailure { HookLog.w("ONextBox-AospClock", "Could not attach clock to $name", it) }
+                        .onFailure { HookLog.w("C优化-AospClock", "Could not attach clock to $name", it) }
                         .getOrDefault(original).also { if (it !== original) layouts[owner] = it }
                 })
             }
         }
         HotReloadLifecycle.register("aosp-native-clocks", canPrepare = { !hasReplacedSections && !hasPublishedClock },
             canReload = { !hasReplacedSections && !hasPublishedClock })
-    }.onFailure { HookLog.w("ONextBox-AospClock", "Native lockscreen adapter unavailable", it) }
+    }.onFailure { HookLog.w("C优化-AospClock", "Native lockscreen adapter unavailable", it) }
 
     private fun probeDataProviders(loader: ClassLoader) {
         runCatching {
@@ -144,16 +144,16 @@ internal object AospLockscreenHooker {
                     val flags = listOf("plugin", "datePlugin", "weatherPlugin").joinToString { field ->
                         "$field=${ModernReflect.getObjectField(owner, field) != null}"
                     }
-                    HookLog.i("ONextBox-AospClock", "Smartspace providers: $flags")
+                    HookLog.i("C优化-AospClock", "Smartspace providers: $flags")
                 }
             })
             val controller = HostClassLookup.load("com.android.keyguard.ClockEventController", false, loader)
             ModernHookBridge.hookAllMethods(controller, "setClock", object : ModernMethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
                     val owner = param.thisObject ?: return
-                    HookLog.i("ONextBox-AospClock", "Clock weather data present=${ModernReflect.getObjectField(owner, "weatherData") != null}")
+                    HookLog.i("C优化-AospClock", "Clock weather data present=${ModernReflect.getObjectField(owner, "weatherData") != null}")
                 }
             })
-        }.onFailure { HookLog.i("ONextBox-AospClock", "Data capability inspection unavailable: $it") }
+        }.onFailure { HookLog.i("C优化-AospClock", "Data capability inspection unavailable: $it") }
     }
 }

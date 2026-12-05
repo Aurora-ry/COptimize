@@ -105,7 +105,7 @@ internal class SystemUiAppearanceHooker private constructor(
     private fun install(previousViews: Array<*>?) {
         rowClass?.let { type ->
             runCatching { NotificationCorners(type).also { it.observeNativeChanges() } }.onSuccess { corners = it }.onFailure {
-                HookLog.w("ONextBox-Appearance", "Notification corner adapter unavailable", it)
+                HookLog.w("C优化-Appearance", "Notification corner adapter unavailable", it)
             }
         }
         after(barClass, setOf("onAttachedToWindow", "updateLayout"))
@@ -173,7 +173,7 @@ internal class SystemUiAppearanceHooker private constructor(
         type?.declaredMethods?.filter { it.name in methods }?.forEach { method ->
             val launchAnimation = method.name == "applyLaunchAnimationParams"
             val slot = if (type == barClass && method.name == "onAttachedToWindow") {
-                legacySecondSlot(method, "ONextBox-PowerIndicator")
+                legacySecondSlot(method, "C优化-PowerIndicator")
             } else 0
             ModernHookRegistry.installFastMigrating("appearance:${method.toGenericString()}", method, slot) { chain ->
                 val result = chain.proceed()
@@ -247,7 +247,7 @@ internal class SystemUiAppearanceHooker private constructor(
         if (previous == null || previous.nativeX != layout.nativeX || previous.nativeY != layout.nativeY ||
             (layout.nativeX || layout.nativeY) && (mirrorChanged || previous !== layout)) {
             runCatching { barExtension?.invoke(bar)?.let { refreshPadding?.invoke(it) } }
-                .onFailure { HookLog.w("ONextBox-Appearance", "Unable to refresh native status bar insets", it) }
+                .onFailure { HookLog.w("C优化-Appearance", "Unable to refresh native status bar insets", it) }
         }
         for ((id, start) in listOf("status_bar_start_side_container" to true, "status_bar_end_side_container" to false)) {
             val side = contents.named(id) ?: continue
@@ -372,7 +372,7 @@ internal class SystemUiAppearanceHooker private constructor(
     }
 
     private fun reportCornerFailure(error: Throwable) {
-        if (!failedNotificationUpdate) HookLog.w("ONextBox-Appearance", "Unable to update notification radius", error)
+        if (!failedNotificationUpdate) HookLog.w("C优化-Appearance", "Unable to update notification radius", error)
         failedNotificationUpdate = true
     }
 
@@ -394,7 +394,7 @@ internal class SystemUiAppearanceHooker private constructor(
         watching = false
         bars.forEach { bar ->
             runCatching { barExtension?.invoke(bar)?.let { refreshPadding?.invoke(it) } }
-                .onFailure { HookLog.w("ONextBox-Appearance", "Unable to restore native status bar insets", it) }
+                .onFailure { HookLog.w("C优化-Appearance", "Unable to restore native status bar insets", it) }
         }
     }
 }

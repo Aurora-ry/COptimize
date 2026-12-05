@@ -7,7 +7,7 @@ import java.lang.reflect.Modifier
 
 /** Signature-checked Lens eligibility; never rewrite Google's persisted feature flags. */
 internal object GoogleLensAiHooker {
-    private const val TAG = "ONextBox-LensAI"
+    private const val TAG = "C优化-LensAI"
 
     fun hookGoogleApp(loader: ClassLoader) {
         if (!LspConfig.isAssistantNativeCircleEnabledXposed()) return

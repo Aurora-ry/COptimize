@@ -8,7 +8,7 @@ import com.copt.optimize.ui.CoptExtraPage
 import com.mi.onextbox.ui.screens.CoptExtraPageHost
 
 /**
- * 启动即执行：把整合层的功能页注册进 ONextBox 的界面路由（O 的功能页 → C优化 分类）。
+ * 启动即执行：把整合层的功能页注册进 C优化 的界面路由（O 的功能页 → C优化 分类）。
  * 用 ContentProvider 是为了保证在任何一个 Activity 之前完成注入。
  */
 class CoptInitializer : ContentProvider() {

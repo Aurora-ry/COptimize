@@ -1,4 +1,4 @@
-ONextBox được phân phối theo GPL-3.0.
+C优化 được phân phối theo GPL-3.0.
 
 DexKit (LuckyPray) được cung cấp theo LGPL-3.0 và dùng để tìm các phương thức trong tệp DEX.
 
@@ -8,7 +8,7 @@ CorePatch N (LSPosed) dùng GNU GPL v2.0 theo công bố gốc; việc tích h�
 
 Các thành phần thời gian chạy bao gồm thư viện AndroidX, Jetpack Compose, Kotlin và kotlinx, COUI, Kyant0 Shapes, AndroidLiquidGlass, libsu, HiddenApiBypass, libxpose, Material Color Utilities và Poko trong Apache-2.0.
 
-Phần mềm Android, ColorOS/OPlus, Trình quản lý gốc và LSPosed là các mục tiêu hoặc nền tảng tương thích và không được ONextBox cấp phép lại. Thông báo bản quyền và văn bản giấy phép đầy đủ do mỗi dự án cung cấp sẽ được ưu tiên áp dụng cho bản tóm tắt này. Tính khả dụng của nguồn và các liên kết ghi công vẫn có thể truy cập được từ trang Giới thiệu.
+Phần mềm Android, ColorOS/OPlus, Trình quản lý gốc và LSPosed là các mục tiêu hoặc nền tảng tương thích và không được C优化 cấp phép lại. Thông báo bản quyền và văn bản giấy phép đầy đủ do mỗi dự án cung cấp sẽ được ưu tiên áp dụng cho bản tóm tắt này. Tính khả dụng của nguồn và các liên kết ghi công vẫn có thể truy cập được từ trang Giới thiệu.
 
 Các chức năng làm sạch trình duyệt được chuyển đổi và cải tiến từ oppo-browser-purify của Roy (fentia), theo giấy phép MIT.
 https://github.com/fentia/oppo-browser-purify
@@ -39,4 +39,4 @@ SOFTWARE.
 Bản quyền hình lá cờ của các quốc gia và vùng lãnh thổ trong Twemoji thuộc về Twitter, Inc. và các cộng tác viên khác. Các hình này được cấp phép theo giấy phép Creative Commons Ghi công 4.0 Quốc tế (CC BY 4.0).
 https://github.com/discord/twemoji
 https://creativecommons.org/licenses/by/4.0/
-ONextBox chuyển 259 ảnh SVG lá cờ của các quốc gia và vùng lãnh thổ thành một phông chữ màu chỉ chứa cờ, giữ nguyên hình vẽ gốc.
+C优化 chuyển 259 ảnh SVG lá cờ của các quốc gia và vùng lãnh thổ thành một phông chữ màu chỉ chứa cờ, giữ nguyên hình vẽ gốc.

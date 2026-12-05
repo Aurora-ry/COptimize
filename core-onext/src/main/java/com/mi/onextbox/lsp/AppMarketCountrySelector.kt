@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 internal object AppMarketCountrySelector {
     private const val SDK = "com.heytap.mspsdk.regionv3"
-    private const val TAG = "ONextBox-AppMarket"
+    private const val TAG = "C优化-AppMarket"
 
     fun hook(loader: ClassLoader) {
         runCatching {

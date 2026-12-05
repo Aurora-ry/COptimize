@@ -406,6 +406,12 @@ fun OnboardingScreen(
     }
 
     LaunchedEffect(context, step) {
+        if (step == DraftStep.RootAccess && rootInfo.state != RootAccessState.Checking) {
+            rootInfo = RootAccessInfo(RootAccessState.Checking)
+            val result = queryRootAccess(context)
+            rootInfo = result
+            rootVerifiedThisRun = result.state == RootAccessState.Granted
+        }
         if (step == DraftStep.Lsposed && requireCurrentAgreements()) refreshLsp()
         if (step == DraftStep.Complete && requireCurrentAgreements()) {
             onDestinationPreparationRequested()
@@ -415,10 +421,25 @@ fun OnboardingScreen(
     DisposableEffect(lifecycleOwner, step) {
         var skipCurrentResume = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME &&
-                (step == DraftStep.Lsposed || step == DraftStep.Complete)) {
-                if (skipCurrentResume) skipCurrentResume = false
-                else refreshLsp()
+            if (event == Lifecycle.Event.ON_RESUME) {
+                when {
+                    step == DraftStep.RootAccess -> {
+                        if (skipCurrentResume) skipCurrentResume = false
+                        else if (!rootVerifiedThisRun && rootInfo.state != RootAccessState.Checking) {
+                            scope.launch {
+                                rootInfo = RootAccessInfo(RootAccessState.Checking)
+                                val result = queryRootAccess(context)
+                                rootInfo = result
+                                rootVerifiedThisRun = result.state == RootAccessState.Granted
+                            }
+                        }
+                    }
+                    step == DraftStep.Lsposed || step == DraftStep.Complete -> {
+                        if (skipCurrentResume) skipCurrentResume = false
+                        else refreshLsp()
+                    }
+                    else -> if (skipCurrentResume) skipCurrentResume = false
+                }
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)

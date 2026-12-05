@@ -94,10 +94,10 @@ internal object LargeNetworkArtworkHooker {
     private val delivered = AtomicBoolean()
     private val failed = AtomicBoolean()
     private fun report() {
-        if (delivered.compareAndSet(false, true)) HookLog.i("ONextBox-LargeNetwork", "Custom network artwork rendered")
+        if (delivered.compareAndSet(false, true)) HookLog.i("C优化-LargeNetwork", "Custom network artwork rendered")
     }
     private fun failure(t: Throwable) {
-        if (failed.compareAndSet(false, true)) HookLog.w("ONextBox-LargeNetwork", "Artwork unavailable; using native renderer", t)
+        if (failed.compareAndSet(false, true)) HookLog.w("C优化-LargeNetwork", "Artwork unavailable; using native renderer", t)
     }
     private fun drawable(context: Context, key: String): Drawable {
         val module = context.createPackageContext("com.mi.onextbox", 0)
@@ -253,7 +253,7 @@ internal object LargeNetworkArtworkHooker {
                 }
                 return@Hooker chain.proceed()
             }
-            if (entered.compareAndSet(false, true)) HookLog.i("ONextBox-LargeNetwork",
+            if (entered.compareAndSet(false, true)) HookLog.i("C优化-LargeNetwork",
                 "Compose artwork entry: model=${chain.getArg(1)?.javaClass?.name}, LTE=${LargeNetworkTypeSettings.usesLteXposed()}")
             val prepared = runCatching {
                 val name = modelLabel(chain.getArg(1)) ?: return@runCatching null
@@ -317,6 +317,6 @@ internal object LargeNetworkArtworkHooker {
                 null
             } catch (error: InvocationTargetException) { throw error.targetException }
         })
-        HookLog.i("ONextBox-LargeNetwork", "Artwork View/resource/Compose hooks installed")
+        HookLog.i("C优化-LargeNetwork", "Artwork View/resource/Compose hooks installed")
     }
 }

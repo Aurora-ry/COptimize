@@ -7,7 +7,7 @@ import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 
 internal object PhoneManagerCountdownHooker {
-    private const val TAG = "ONextBox-PhoneManager"
+    private const val TAG = "C优化-PhoneManager"
     private const val OWNER = "com.oplus.phonemanager.common.DialogCrossActivity"
     private const val DATA = "com.oplus.phonemanager.common.entity.DialogCrossData"
 

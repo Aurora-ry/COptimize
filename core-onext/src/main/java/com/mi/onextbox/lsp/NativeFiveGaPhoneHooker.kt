@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
 internal object NativeFiveGaPhoneHooker {
-    private const val TAG = "ONextBox-Native5GA"
+    private const val TAG = "C优化-Native5GA"
     private const val SST_CLASS = "com.oplus.internal.telephony.OplusServiceStateTrackerImpl"
     private var discovery: Discovery? = null
 

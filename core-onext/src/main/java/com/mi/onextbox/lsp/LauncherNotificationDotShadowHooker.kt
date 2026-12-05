@@ -22,7 +22,7 @@ import kotlin.math.min
 // Two render paths exist: the regular icon dot (OplusDotRenderer.draw) and the big-folder preview
 // dot (BigFolderNumBadgeRender.draw). Each computes its dot center differently, so both are hooked.
 internal object LauncherNotificationDotShadowHooker {
-    private const val TAG = "ONextBox-LauncherDotShadow"
+    private const val TAG = "C优化-LauncherDotShadow"
     private const val OPLUS_DOT_RENDERER = "com.android.launcher3.icons.OplusDotRenderer"
     private const val BIG_FOLDER_NUM_BADGE = "com.android.launcher3.folder.big.BigFolderNumBadgeRender"
 

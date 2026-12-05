@@ -9,7 +9,7 @@ import com.mi.onextbox.lsp.QsCornerReflect as Reflect
 /** Suppress the key-triggered thin animation when requested. */
 internal object SideVolumeAppearanceHooker {
     private const val SEEK = "com.oplus.systemui.volume.OplusVolumeSeekBar"
-    private const val TAG = "ONextBox-SideVolumeAppearance"
+    private const val TAG = "C优化-SideVolumeAppearance"
     private const val VIEWS = "volume:appearance-views"
     private var reported = false
 

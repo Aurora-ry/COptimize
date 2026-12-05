@@ -100,14 +100,14 @@ internal class AospKeyguardClockPresentation(loader: ClassLoader) {
             lastStyleAlpha = (innerAlpha.invoke(view) as Number).toFloat()
             setStyleAlpha.invoke(owner, AMBIENT_ALPHA_REASON, 0f)
             coveredController = owner
-        }.onFailure { HookLog.w("ONextBox-AospClock", "Could not hide ColorOS ambient clock artwork", it) }
+        }.onFailure { HookLog.w("C优化-AospClock", "Could not hide ColorOS ambient clock artwork", it) }
     }
 
     private fun restoreOriginalClock() {
         val owner = coveredController ?: return
         coveredController = null
         runCatching { setStyleAlpha.invoke(owner, AMBIENT_ALPHA_REASON, lastStyleAlpha) }
-            .onFailure { HookLog.w("ONextBox-AospClock", "Could not restore ColorOS ambient clock artwork", it) }
+            .onFailure { HookLog.w("C优化-AospClock", "Could not restore ColorOS ambient clock artwork", it) }
     }
 
     fun bottomArea(loader: ClassLoader): Any? = runCatching {

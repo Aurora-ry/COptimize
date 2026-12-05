@@ -13,7 +13,7 @@ import java.util.WeakHashMap
 
 /** Change only the OEM scroll-to-top trigger and its application allowlist gate. */
 internal object StatusBarScrollToTopHooker {
-    private const val TAG = "ONextBox-ScrollToTop"
+    private const val TAG = "C优化-ScrollToTop"
     private const val HELPER = "com.oplus.systemui.statusbar.util.StatusbarClickHelper"
     private data class TouchState(
         val doubleTapSlop: Float,

@@ -209,7 +209,7 @@ internal class FaceAuthCapsuleView(context: Context, private val shell: View) : 
         if (opacity <= 0f) return
         if (!rendererReported && context.packageName == "com.android.systemui") {
             rendererReported = true
-            HookLog.i("ONextBox-FaceCapsule", "Face capsule renderer: " +
+            HookLog.i("C优化-FaceCapsule", "Face capsule renderer: " +
                 if (canvas.isHardwareAccelerated) "hardware" else "software")
         }
         val d = density

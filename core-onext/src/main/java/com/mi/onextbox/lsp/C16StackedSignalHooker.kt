@@ -20,7 +20,7 @@ import java.util.concurrent.Executor
 
 /** Only the Compose ABI/model boundary is adapted; drawing lives in the C16 donor dex. */
 internal object C16StackedSignalHooker {
-    private const val TAG = "ONextBox-C16Signal"
+    private const val TAG = "C优化-C16Signal"
     private const val PREFIX = "com.android.systemui.statusbar.pipeline.shared.ui.composable."
     private const val STRATEGY = PREFIX + "OplusStackedMobileIconLayoutStrategy"
     private const val OWNER = "systemui:c16-stacked-signal"
@@ -156,7 +156,7 @@ internal object C16StackedSignalHooker {
             })
         }
         private fun newDonor() = C16SignalDonor(
-            Executor { task -> Thread(task, "ONextBox-C16Signal").apply { isDaemon = true }.start() },
+            Executor { task -> Thread(task, "C优化-C16Signal").apply { isDaemon = true }.start() },
             { Drawing(loader) },
         ) { error ->
             if (error == null) main.post(ready)

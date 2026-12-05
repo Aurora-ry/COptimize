@@ -26,7 +26,7 @@ import java.lang.ref.WeakReference
 
 /** Rebuilds the removed release UI from the host's own option XMLs. Opening writes nothing. */
 internal object GameAssistantDeveloperController {
-    private const val TAG = "ONextBox-GameDeveloper"
+    private const val TAG = "C优化-GameDeveloper"
     private const val ANDROID = "http://schemas.android.com/apk/res/android"
     private var activity = WeakReference<Activity>(null)
     private var dialog: Dialog? = null

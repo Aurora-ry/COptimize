@@ -36,7 +36,7 @@ internal object HideNotificationClearHooker {
             val button = ModernReflect.findClass(BUTTON, loader)
             val target = type.getDeclaredMethod("setVisible", button, Boolean::class.javaPrimitiveType, Boolean::class.javaPrimitiveType)
             require(target.returnType == Void.TYPE)
-            ModernHookRegistry.installCompat("ONextBox-HideNotificationClear:visibility", target, object : ModernMethodHook() {
+            ModernHookRegistry.installCompat("C优化-HideNotificationClear:visibility", target, object : ModernMethodHook() {
                 override fun beforeHookedMethod(param: MethodHookParam) {
                     if (HideNotificationClearSettings.enabledXposed()) {
                         // Keep native target visibility, accessibility and animation cleanup in sync.
@@ -48,8 +48,8 @@ internal object HideNotificationClearHooker {
             })
             type.declaredMethods.forEach { method ->
                 runCatching { ModernHookRuntime.requireModule().deoptimize(method) }
-                    .onFailure { HookLog.w("ONextBox-HideNotificationClear", "Deoptimization unavailable: ${method.name}", it) }
+                    .onFailure { HookLog.w("C优化-HideNotificationClear", "Deoptimization unavailable: ${method.name}", it) }
             }
-        }.onFailure { HookLog.w("ONextBox-HideNotificationClear", "Native visibility hook unavailable; stock button retained", it) }
+        }.onFailure { HookLog.w("C优化-HideNotificationClear", "Native visibility hook unavailable; stock button retained", it) }
     }
 }

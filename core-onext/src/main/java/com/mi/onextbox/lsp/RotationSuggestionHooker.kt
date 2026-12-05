@@ -18,7 +18,7 @@ internal object RotationSuggestionSettings {
 }
 
 internal object RotationSuggestionHooker {
-    private const val TAG = "ONextBox-RotationSuggestion"
+    private const val TAG = "C优化-RotationSuggestion"
     fun hook(loader: ClassLoader) {
         runCatching {
             val type = ModernReflect.findClass("com.android.systemui.shared.rotation.RotationButtonController", loader)

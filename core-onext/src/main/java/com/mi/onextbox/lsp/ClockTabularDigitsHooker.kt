@@ -81,7 +81,7 @@ internal object ClockTabularDigitsHooker {
             val bootstrap = Runnable {
                 if (!HotReloadLifecycle.isRetiring && ClockPeriodSettings.tabularDigitsXposed()) runCatching {
                     SystemUiWindowViews.find(loader, stat::isInstance).filterIsInstance<TextView>().forEach { apply(it) }
-                }.onFailure { HookLog.w("ONextBox-ClockDigits", "Clock digits will refresh on the next native update", it) }
+                }.onFailure { HookLog.w("C优化-ClockDigits", "Clock digits will refresh on the next native update", it) }
             }
             fun scheduleRefresh() {
                 main.removeCallbacks(bootstrap)
@@ -99,9 +99,9 @@ internal object ClockTabularDigitsHooker {
                 resumeAfterRejection = ::scheduleRefresh,
             )
             HotReloadLifecycle.afterCommit(::scheduleRefresh)
-            HookLog.i("ONextBox-ClockDigits", "Native tabular clock digits installed")
+            HookLog.i("C优化-ClockDigits", "Native tabular clock digits installed")
         }.onFailure {
-            HookLog.w("ONextBox-ClockDigits", "Clock digit interface unavailable; native typography retained", it)
+            HookLog.w("C优化-ClockDigits", "Clock digit interface unavailable; native typography retained", it)
         }.getOrThrow()
     }
 }

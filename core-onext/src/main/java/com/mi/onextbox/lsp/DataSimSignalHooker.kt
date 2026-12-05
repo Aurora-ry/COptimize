@@ -19,7 +19,7 @@ import java.util.WeakHashMap
 
 /** Filters only status-bar icon holders; telephony and carrier models stay native. */
 internal object DataSimSignalHooker {
-    private const val TAG = "ONextBox-DataSimSignal"
+    private const val TAG = "C优化-DataSimSignal"
     private const val OWNER = "$TAG:owner"
     private const val DATA_CHANGED = "android.intent.action.ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED"
 

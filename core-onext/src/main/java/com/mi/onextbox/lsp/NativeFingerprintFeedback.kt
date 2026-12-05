@@ -297,7 +297,7 @@ internal class NativeFingerprintFeedback {
     private fun diagnose(message: String) {
         if (message != lastDiagnostic) {
             lastDiagnostic = message
-            HookLog.i("ONextBox-FaceTap", message)
+            HookLog.i("C优化-FaceTap", message)
         }
     }
 
@@ -305,7 +305,7 @@ internal class NativeFingerprintFeedback {
         val diagnostic = "$message: ${error.message}"
         if (diagnostic != lastDiagnostic) {
             lastDiagnostic = diagnostic
-            HookLog.w("ONextBox-FaceTap", message, error)
+            HookLog.w("C优化-FaceTap", message, error)
         }
     }
 }

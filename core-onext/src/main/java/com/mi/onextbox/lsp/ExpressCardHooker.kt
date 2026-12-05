@@ -22,7 +22,7 @@ import java.util.WeakHashMap
 
 // Parcel tracking in the launcher, assistant, and Quick Apps.
 internal object ExpressCardHooker {
-    private const val TAG = "ONextBox-Express"
+    private const val TAG = "C优化-Express"
     private const val DISPATCHER = "com.nearme.instant.platform.dispatch.activity.HapDispatcherActivity"
 
     private class Host(val packageName: String) {

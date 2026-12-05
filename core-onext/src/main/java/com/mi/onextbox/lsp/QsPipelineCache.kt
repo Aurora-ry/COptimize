@@ -17,7 +17,7 @@ internal object QsPipelineCache {
         val watermark = maxValueBytes - maxValueBytes / 8
         val cache = File(directory, NAME)
         if (cache.length() < watermark) return false
-        val backup = File(directory, "$NAME.onextbox-previous")
+        val backup = File(directory, "$NAME.C优化-previous")
         if (backup.exists() && now - backup.lastModified() in 0 until RETRY_INTERVAL_MS) return false
         if (!nearLimit(cache, watermark)) return false
         Files.move(cache.toPath(), backup.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)

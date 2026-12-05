@@ -16,7 +16,7 @@ import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
 
 internal object CouiDividerHooker {
-    private const val TAG = "ONextBox-CouiDividers"
+    private const val TAG = "C优化-CouiDividers"
     private const val RECYCLER = "androidx.recyclerview.widget.RecyclerView"
     private const val COUI_RECYCLER = "androidx.recyclerview.widget.COUIRecyclerView"
 

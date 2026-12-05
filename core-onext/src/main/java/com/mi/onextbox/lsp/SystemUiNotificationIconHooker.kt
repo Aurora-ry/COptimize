@@ -17,7 +17,7 @@ import java.util.LinkedHashMap
 
 /** Native notification-icon policy hooks and grayscale analysis for SystemUI. */
 internal object SystemUiNotificationIconHooker {
-    private const val TAG = "ONextBox-LSP"
+    private const val TAG = "C优化-LSP"
     private const val SMALL_ICON_MAX_DP = 64
     private const val GRAYSCALE_PROBE_MAX_PX = 96
     private const val GRAYSCALE_CACHE_MAX_ENTRIES = 128

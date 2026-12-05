@@ -9,7 +9,7 @@ import java.lang.reflect.Method
 
 /** PackageManager view of CN-GMS feature declarations, without modifying system partitions. */
 internal object GmsRegionRestrictionHooker {
-    private const val TAG = "ONextBox-GmsRegion"
+    private const val TAG = "C优化-GmsRegion"
     private const val CLASS_SYSTEM_CONFIG = "com.android.server.SystemConfig"
     private const val CLASS_PACKAGE_MANAGER_SERVICE = "com.android.server.pm.PackageManagerService"
     private const val CLASS_IPACKAGE_MANAGER_IMPL =

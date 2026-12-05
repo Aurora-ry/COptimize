@@ -11,7 +11,7 @@ import org.luckypray.dexkit.result.MethodData
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object GameAssistantTemperatureHooker {
-    private const val TAG = "ONextBox-GameAssistant"
+    private const val TAG = "C优化-GameAssistant"
     private const val BIG_PANEL = "business.toolpanel.layout.PerfModeBigPanelLayout"
     private const val SMALL_TOOLBAR = "business.toolpanel.layout.PerfModeSmallToolbarLayout"
 

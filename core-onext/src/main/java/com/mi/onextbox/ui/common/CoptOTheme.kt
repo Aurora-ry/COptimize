@@ -12,9 +12,9 @@ import io.github.suqi8.coui.kmp.theme.ColorSchemeMode
 import io.github.suqi8.coui.kmp.theme.ThemeController
 
 /**
- * 整合版用的外观外壳：直接套 ONextBox 自己的 COUITheme + ColorOS 17 卡片风格，
+ * 整合版用的外观外壳：直接套 C优化 自己的 COUITheme + ColorOS 17 卡片风格，
  * 保证列表、开关、分组卡片和原版设置页是同一套材质，而不是另写一套配色。
- * 深浅色跟随系统，主色取系统的动态取色，和 ColorOS 上 ONextBox 的表现一致。
+ * 深浅色跟随系统，主色取系统的动态取色，和 ColorOS 上 C优化 的表现一致。
  */
 @Composable
 fun CoptOTheme(

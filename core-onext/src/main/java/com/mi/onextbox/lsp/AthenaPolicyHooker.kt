@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** ColorOS 17 Athena swipe-up protection for active VPN and foreground-service apps. */
 internal object AthenaPolicyHooker {
-    private const val TAG = "ONextBox-Athena"
+    private const val TAG = "C优化-Athena"
     private const val ATHENA_PACKAGE = "com.oplus.athena"
     private const val ATHENA_C17_VERSION_CODE = 700L
     private const val ATHENA_C16_VERSION_CODE = 601L

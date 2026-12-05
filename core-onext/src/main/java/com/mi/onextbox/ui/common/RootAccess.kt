@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.concurrent.TimeUnit
 
 private const val ROOT_STATUS_CACHE_PREFS = "root_status_cache"
@@ -81,6 +82,7 @@ suspend fun queryRootAccess(context: Context? = null): RootAccessInfo = withCont
         )
     }
 
+    if (info.state == RootAccessState.Granted) ensureRootShell()
     try {
         context?.applicationContext?.let { cacheRootAccessInfo(it, info) }
         LsposedScopeRequester.onRootAccessChanged()
@@ -150,7 +152,7 @@ data class ScopeRestartResult(
     val detail: String? = null
 )
 
-private data class FreshSuResult(
+internal data class FreshSuResult(
     val isSuccess: Boolean,
     val out: List<String> = emptyList(),
     val err: List<String> = emptyList()
@@ -158,23 +160,63 @@ private data class FreshSuResult(
 
 private fun runFreshSu(command: String, timeoutSeconds: Long = 15): FreshSuResult {
     AppLogStore.d("Shell", "[RootAccess] su -c ${command.take(240)}")
+    var last: FreshSuResult? = null
+    for (binary in suCandidates()) {
+        val result = runSuProcess(binary, command, timeoutSeconds)
+        if (result.isSuccess) return result
+        last = result
+    }
+    // 部分 Root 管理器（KernelSU / APatch / Magisk 定制版）不在应用 PATH 里暴露 su，
+    // 这里再用 libsu 的 Shell 兜底一次，它自己会遍历常见的 su 路径。
+    val libsuResult = runCatching { Shell.cmd(command).exec() }.getOrNull()
+    if (libsuResult != null && libsuResult.isSuccess) {
+        AppLogStore.i("Shell", "[RootAccess] libsu fallback succeeded")
+        return FreshSuResult(isSuccess = true, out = libsuResult.out)
+    }
+    return last ?: FreshSuResult(isSuccess = false, err = listOf("su binary not found"))
+}
+
+private val SU_BINARY_CANDIDATES = listOf(
+    "/system/bin/su",
+    "/system/xbin/su",
+    "/sbin/su",
+    "/su/bin/su",
+    "/debug_ramdisk/su",
+    "/data/adb/ksu/bin/su",
+    "/data/adb/ap/bin/su",
+    "/data/adb/magisk/su",
+)
+
+private fun suCandidates(): List<String> {
+    val fixed = SU_BINARY_CANDIDATES.filter { path ->
+        runCatching { File(path).canExecute() }.getOrDefault(false)
+    }
+    val fromPath = runCatching {
+        System.getenv("PATH").orEmpty()
+            .split(File.pathSeparatorChar)
+            .filter { it.isNotBlank() }
+            .map { File(it, "su") }
+            .filter { it.canExecute() }
+            .map { it.absolutePath }
+    }.getOrDefault(emptyList())
+    return (fixed + fromPath + listOf("su")).distinct()
+}
+
+private fun runSuProcess(binary: String, command: String, timeoutSeconds: Long): FreshSuResult {
     return runCatching {
-        val process = ProcessBuilder("su", "-c", command).start()
+        val process = ProcessBuilder(binary, "-c", command).start()
         val finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
         if (!finished) {
             process.destroyForcibly()
-            AppLogStore.w("Shell", "[RootAccess] su timed out")
-            return FreshSuResult(
-                isSuccess = false,
-                err = listOf("su timed out")
-            )
+            AppLogStore.w("Shell", "[RootAccess] su timed out ($binary)")
+            return FreshSuResult(isSuccess = false, err = listOf("su timed out"))
         }
         val stdout = process.inputStream.bufferedReader().readText().lines().filter { it.isNotBlank() }
         val stderr = process.errorStream.bufferedReader().readText().lines().filter { it.isNotBlank() }
         val success = process.exitValue() == 0
         AppLogStore.i(
             "Shell",
-            "[RootAccess] success=$success, out=${stdout.size}, err=${stderr.size}"
+            "[RootAccess] $binary success=$success, out=${stdout.size}, err=${stderr.size}"
         )
         stdout.take(3).forEach { line ->
             AppLogStore.d("ShellOut", "[RootAccess] ${line.take(240)}")
@@ -182,17 +224,25 @@ private fun runFreshSu(command: String, timeoutSeconds: Long = 15): FreshSuResul
         stderr.take(5).forEach { line ->
             AppLogStore.w("ShellErr", "[RootAccess] ${line.take(240)}")
         }
-        FreshSuResult(
-            isSuccess = success,
-            out = stdout,
-            err = stderr
-        )
+        FreshSuResult(isSuccess = success, out = stdout, err = stderr)
     }.getOrElse { throwable ->
-        AppLogStore.e("Shell", "[RootAccess] exception: ${throwable.message.orEmpty()}")
-        FreshSuResult(
-            isSuccess = false,
-            err = listOfNotNull(throwable.message)
-        )
+        AppLogStore.e("Shell", "[RootAccess] $binary exception: ${throwable.message.orEmpty()}")
+        FreshSuResult(isSuccess = false, err = listOfNotNull(throwable.message))
+    }
+}
+
+internal fun runRootCommandBlocking(command: String, timeoutSeconds: Long = 20): FreshSuResult =
+    runFreshSu(command, timeoutSeconds)
+
+private fun ensureRootShell() {
+    runCatching {
+        val cached = Shell.getCachedShell()
+        if (cached != null && cached.isRoot && cached.isAlive) return
+        cached?.close()
+        val shell = Shell.getShell()
+        AppLogStore.i("RootAccess", "libsu shell ready, root=${shell.isRoot}")
+    }.onFailure { throwable ->
+        AppLogStore.w("RootAccess", "Ensure root shell failed: ${throwable.message.orEmpty()}")
     }
 }
 

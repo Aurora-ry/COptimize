@@ -22,7 +22,7 @@ import com.mi.onextbox.lsp.compat.ModernHookRegistry
 import com.mi.onextbox.lsp.compat.ModernMethodHook
 
 internal object SideKeySystemUiHooker {
-    private const val TAG = "ONextBox-SideKeyUI"
+    private const val TAG = "C优化-SideKeyUI"
 
     fun hook(loader: ClassLoader) {
         if (!SideKeyFeaturePolicy.available) return

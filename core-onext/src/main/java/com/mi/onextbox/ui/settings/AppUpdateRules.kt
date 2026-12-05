@@ -3,7 +3,7 @@ package com.mi.onextbox.ui.settings
 import java.util.Locale
 
 internal object AppUpdateRules {
-    const val MAIN_REPOSITORY = "MiToverG422/ONextBox"
+    const val MAIN_REPOSITORY = "Aurora-ry/COptimize"
     const val CI_RELEASE_TAG = "ci-latest"
 
     private val versionNameRegex = Regex(
@@ -55,7 +55,7 @@ internal object AppUpdateRules {
         return listOf(tag, releaseName, assetName).firstNotNullOfOrNull(::extractVersionName)
     }
 
-    private val versionCodeMarker = Regex("<!-- onextbox-version-code: (\\d+) -->")
+    private val versionCodeMarker = Regex("<!-- C优化-version-code: (\\d+) -->")
 
     fun releaseVersionCode(body: String): Long? =
         versionCodeMarker.find(body)?.groupValues?.get(1)?.toLongOrNull()?.takeIf { it > 0 }
@@ -114,3 +114,4 @@ internal object AppUpdateRules {
         return 0
     }
 }
+

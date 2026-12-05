@@ -13,7 +13,7 @@ internal object CameraGalleryTargets {
         val result = linkedMapOf(SCHEMA to emptyArray<Method>(), "ordinary" to ordinary)
         runCatching { resolveEmbedded(dex, loader, ordinary[2].declaringClass.name) }
             .onSuccess { result["embedded"] = it }
-            .onFailure { HookLog.w("ONextBox-Camera", "Embedded preview targets unavailable; ordinary preview retained", it) }
+            .onFailure { HookLog.w("C优化-Camera", "Embedded preview targets unavailable; ordinary preview retained", it) }
         return result
     }
 

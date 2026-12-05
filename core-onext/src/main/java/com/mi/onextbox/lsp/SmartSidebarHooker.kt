@@ -10,7 +10,7 @@ import java.lang.reflect.Modifier
 import java.util.concurrent.atomic.AtomicReference
 
 internal object SmartSidebarHooker {
-    private const val TAG = "ONextBox-Sidebar"
+    private const val TAG = "C优化-Sidebar"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val prefix = "$TAG@${System.identityHashCode(loader)}"

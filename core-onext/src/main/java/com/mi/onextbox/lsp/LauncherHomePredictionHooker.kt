@@ -13,7 +13,7 @@ import java.lang.reflect.Method
 import java.util.WeakHashMap
 
 internal object LauncherHomePredictionHooker {
-    private const val TAG = "ONextBox-BackGesture"
+    private const val TAG = "C优化-BackGesture"
     private const val KEY = "$TAG:launcherHome"
     private data class Frame(val owner: Any, val progress: Float, val edge: Int, val touchY: Float)
 

@@ -179,13 +179,13 @@ internal fun AppLogsRoute(
     val export: () -> Unit = {
         if (visibleRecords.isNotEmpty() && !preparingExport && pendingExportPath == null) {
             preparingExport = true
-            val text = "ONextBox ${BuildConfig.VERSION_NAME} · ${sourceLabels[source.ordinal]}\n\n" +
+            val text = "C优化 ${BuildConfig.VERSION_NAME} · ${sourceLabels[source.ordinal]}\n\n" +
                 visibleRecords.asReversed().joinToString("\n\n") { it.raw }
             scope.launch {
                 try {
                     pendingExportPath = withContext(Dispatchers.IO) { LogExport.prepare(context, text) }
                     val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
-                    exportLauncher.launch("ONextBox-${source.name.lowercase()}-$time.txt")
+                    exportLauncher.launch("C优化-${source.name.lowercase()}-$time.txt")
                 } catch (cancel: CancellationException) {
                     throw cancel
                 } catch (_: Exception) {

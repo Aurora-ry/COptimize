@@ -24,7 +24,7 @@ internal class TrafficManagementTargets(private val dex: DexKitBridge, private v
                     }.getOrDefault(emptyArray())
                 }
                 resolved[key] = methods.toTypedArray()
-            }.onFailure { HookLog.w("ONextBox-Traffic", "Target lookup unavailable: $key", it) }
+            }.onFailure { HookLog.w("C优化-Traffic", "Target lookup unavailable: $key", it) }
         }
         return resolved
     }

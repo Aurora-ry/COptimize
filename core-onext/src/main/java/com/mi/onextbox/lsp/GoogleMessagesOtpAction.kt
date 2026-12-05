@@ -8,7 +8,7 @@ internal object GoogleMessagesOtpAction {
 
     fun ownsAction(action: String?, scheme: String?, hasNativeIds: Boolean): Boolean =
         action == ACTION ||
-            (action == LEGACY_ACTION && scheme == "onextbox-otp" && !hasNativeIds)
+            (action == LEGACY_ACTION && scheme == "C优化-otp" && !hasNativeIds)
 
     fun isValidCode(code: String?): Boolean =
         code != null && code.length in 4..8 && code.all { it in '0'..'9' }

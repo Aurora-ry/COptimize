@@ -442,13 +442,13 @@
     <string name="update_build_type_release">Release</string>
     <string name="update_build_type_debug">Debug</string>
     <string name="update_notification_channel_name">Software updates</string>
-    <string name="update_notification_channel_description">Notifications when a new ONextBox version is available</string>
+    <string name="update_notification_channel_description">Notifications when a new C优化 version is available</string>
     <string name="update_notification_title">New version available</string>
-    <string name="update_notification_body">ONextBox %1$s is available. Tap to view the update</string>
-    <string name="update_prompt_body">ONextBox %1$s is now available</string>
+    <string name="update_notification_body">C优化 %1$s is available. Tap to view the update</string>
+    <string name="update_prompt_body">C优化 %1$s is now available</string>
     <string name="update_prompt_open">View update</string>
     <string name="setting_launch_update_prompt">Remind me at launch</string>
-    <string name="setting_launch_update_prompt_summary">Check for a new version when ONextBox starts and show an update dialog if one is available</string>
+    <string name="setting_launch_update_prompt_summary">Check for a new version when C优化 starts and show an update dialog if one is available</string>
     <string name="update_notification_action">Download and install</string>
     <string name="update_checking">Checking updates</string>
     <string name="update_available">New version available</string>
@@ -491,20 +491,20 @@
 
     <!-- First-run activation -->
     <string name="onboarding_welcome_first">Hello</string>
-    <string name="onboarding_welcome_second">ONextBox 17\nA new experience</string>
+    <string name="onboarding_welcome_second">C优化 17\nA new experience</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="onboarding_language_title">Select language</string>
-    <string name="onboarding_language_summary">Choose the language used during setup and in ONextBox</string>
+    <string name="onboarding_language_summary">Choose the language used during setup and in C优化</string>
     <string name="onboarding_appearance_title">Interface and theme</string>
-    <string name="onboarding_appearance_summary">Choose the theme for ONextBox</string>
+    <string name="onboarding_appearance_summary">Choose the theme for C优化</string>
     <string name="onboarding_appearance_theme_note">Your theme applies after setup. For more appearance options, go to %1$s → %2$s.</string>
     <string name="onboarding_migration_title">Bring your settings with you</string>
-    <string name="onboarding_migration_summary">Restore an ONextBox configuration backup, or set up as new</string>
+    <string name="onboarding_migration_summary">Restore an C优化 configuration backup, or set up as new</string>
     <string name="onboarding_migration_preview_source">Device backup</string>
-    <string name="onboarding_migration_preview_target">ONextBox</string>
-    <string name="onboarding_migration_preview_a11y">Transferring settings to ONextBox</string>
+    <string name="onboarding_migration_preview_target">C优化</string>
+    <string name="onboarding_migration_preview_a11y">Transferring settings to C优化</string>
     <string name="onboarding_migration_import_action">Import configuration</string>
-    <string name="onboarding_migration_import_summary">Choose an ONextBox JSON backup from this device</string>
+    <string name="onboarding_migration_import_summary">Choose an C优化 JSON backup from this device</string>
     <string name="onboarding_migration_importing">Importing…</string>
     <string name="onboarding_migration_imported">Configuration imported</string>
     <string name="onboarding_migration_imported_summary">The restored choices will be applied when setup finishes</string>
@@ -519,7 +519,7 @@
     <string name="onboarding_view_details">View details</string>
     <string name="onboarding_required">Required</string>
     <string name="onboarding_background_updates_title">Allow background update checks</string>
-    <string name="onboarding_background_updates_summary">Optional. ONextBox will contact the GitHub API for update information; you can still check manually when this is off</string>
+    <string name="onboarding_background_updates_summary">Optional. C优化 will contact the GitHub API for update information; you can still check manually when this is off</string>
     <string name="onboarding_agreement_terms_title">Terms and high-risk feature notice</string>
     <string name="onboarding_agreement_terms_check">I have read and agree to the Terms and Risk Notice</string>
     <string name="onboarding_agreement_terms_summary">Understand the risks of changing system settings and app behavior</string>
@@ -534,32 +534,32 @@
     <string name="onboarding_agreement_esim_summary">Never use these features for fraud, identity misuse, or unauthorized access</string>
     <string name="onboarding_agreement_licenses_title">Open-source software and licenses</string>
     <string name="onboarding_agreement_licenses_check">I have reviewed the Open-source Software and License Notice</string>
-    <string name="onboarding_agreement_licenses_summary">ONextBox and its third-party components remain under their own licenses</string>
+    <string name="onboarding_agreement_licenses_summary">C优化 and its third-party components remain under their own licenses</string>
     <string name="onboarding_agreement_authorization_title">Device ownership and eligibility</string>
     <string name="onboarding_agreement_authorization_check">I confirm that I am authorized to manage this device and its accounts</string>
     <string name="onboarding_agreement_authorization_summary">This only confirms your right to use the device and its accounts; it grants no extra permission</string>
     <string name="onboarding_root_title">Authorize Root</string>
-    <string name="onboarding_root_summary">ONextBox needs Root to apply system-level features and read the live module state</string>
+    <string name="onboarding_root_summary">C优化 needs Root to apply system-level features and read the live module state</string>
     <string name="onboarding_root_card_title">Root access</string>
     <string name="onboarding_root_idle">Tap below to request and verify authorization</string>
     <string name="onboarding_root_checking">Waiting for Root manager…</string>
     <string name="onboarding_root_granted">Authorized · %1$s</string>
-    <string name="onboarding_root_denied">Not authorized. Approve ONextBox in your Root manager and retry</string>
+    <string name="onboarding_root_denied">Not authorized. Approve C优化 in your Root manager and retry</string>
     <string name="onboarding_request_root">Request Root</string>
     <string name="onboarding_lsp_title">Enable the LSPosed module</string>
-    <string name="onboarding_lsp_summary">Open LSPosed, enable ONextBox, then return here. ONextBox will check again automatically</string>
+    <string name="onboarding_lsp_summary">Open LSPosed, enable C优化, then return here. C优化 will check again automatically</string>
     <string name="onboarding_lsp_card_title">LSPosed</string>
     <string name="onboarding_lsp_checking">Checking module state…</string>
     <string name="onboarding_lsp_enabled">Enabled · %1$s</string>
     <string name="onboarding_lsp_disabled">Module is not enabled</string>
     <string name="onboarding_open_lsposed">Open LSPosed</string>
-    <string name="onboarding_lsposed_open_failed">Could not open LSPosed Manager. Open it manually, enable ONextBox, and return</string>
+    <string name="onboarding_lsposed_open_failed">Could not open LSPosed Manager. Open it manually, enable C优化, and return</string>
     <string name="onboarding_runtime_root">Root</string>
     <string name="onboarding_runtime_lsp">LSPosed</string>
     <string name="onboarding_runtime_ready">Ready</string>
     <string name="onboarding_runtime_waiting">Pending</string>
     <string name="onboarding_complete_title">Everything is ready</string>
-    <string name="onboarding_enter_app">Enter ONextBox</string>
+    <string name="onboarding_enter_app">Enter C优化</string>
     <string name="onboarding_save_failed">Activation state could not be saved. Please try again</string>
     <string name="onboarding_agreements_required">Please read and accept all required agreements before continuing</string>
     <string name="feature_wallpapers_title">Wallpapers &amp; personalization</string>
@@ -570,7 +570,7 @@
     <string name="feature_touch_rate_tip_title">Tip</string>
     <string name="feature_touch_rate_device_notice">Automatically detects touch interfaces and OEM configuration, only X9U (OPPO Find X9 Ultra) has been verified on a real device, unrecognized interfaces remain read-only</string>
     <string name="feature_touch_rate_loading">Reading touch driver…</string>
-    <string name="feature_touch_rate_root_required">Grant ONextBox Root access in your Root manager, then tap Refresh, enabling the LSPosed module alone does not grant Root access</string>
+    <string name="feature_touch_rate_root_required">Grant C优化 Root access in your Root manager, then tap Refresh, enabling the LSPosed module alone does not grant Root access</string>
     <string name="feature_touch_rate_node_unsupported">The indexed report-rate interface is not confirmed as supported, this does not mean the touchscreen itself is unsupported</string>
     <string name="feature_touch_rate_hal_failed">The touch interface could not be accessed or its reply could not be decoded, tap Refresh and share the diagnostics if it persists</string>
     <string name="feature_touch_rate_read_failed">The interface is present, but its current mode could not be read, changes remain disabled</string>
@@ -1627,7 +1627,7 @@
     <string name="diagnostics_delete_reports">Clear crash history</string>
     <string name="diagnostics_copy">Copy full report</string>
     <string name="diagnostics_export">Export full report</string>
-    <string name="diagnostics_restart">Reopen ONextBox</string>
+    <string name="diagnostics_restart">Reopen C优化</string>
     <string name="diagnostics_loading">Loading…</string>
     <string name="diagnostics_delete_confirm">Delete all locally saved crash reports?</string>
     <string name="diagnostics_debug_section">Debugging and diagnostics</string>
@@ -1635,7 +1635,7 @@
     <string name="diagnostics_debug_summary">Record verbose debug logs and synchronize logging configuration to scopes; error logging remains enabled</string>
     <string name="diagnostics_crash_section">Crash handling</string>
     <string name="diagnostics_intercept">App crash interception</string>
-    <string name="diagnostics_intercept_summary">Save uncaught Java / Kotlin exceptions in ONextBox and open a separate report screen. Native crashes and ANRs are not covered</string>
+    <string name="diagnostics_intercept_summary">Save uncaught Java / Kotlin exceptions in C优化 and open a separate report screen. Native crashes and ANRs are not covered</string>
     <string name="diagnostics_collect">Collect crash diagnostics</string>
     <string name="diagnostics_collect_summary">Include device, system, root, framework, app logs and thread stacks. Keep the latest 20 reports locally without automatic uploads</string>
     <string name="diagnostics_demo">Crash report preview</string>
@@ -1868,7 +1868,7 @@
     <string name="notification_batch_silent">Silent notifications</string>
     <string name="notification_batch_live_activity">Live Activities</string>
     <string name="home_support_notice_title">System Support Policy Update</string>
-    <string name="home_support_notice_summary">Effective immediately, ONextBox supports ColorOS 17 exclusively. Support for ColorOS 16 has ended; no further adaptations or compatibility fixes will be provided</string>
+    <string name="home_support_notice_summary">Effective immediately, C优化 supports ColorOS 17 exclusively. Support for ColorOS 16 has ended; no further adaptations or compatibility fixes will be provided</string>
     <string name="home_support_notice_dismiss">Dismiss and do not show again</string>
     <string name="game_assistant_temperature_title">Performance panel temperature</string>
     <string name="game_assistant_temperature_summary">Replace the battery level at the top of the performance panel with the native temperature reading</string>
@@ -2391,7 +2391,7 @@
     <string name="diag_snapshot_missing">Snapshot not found</string>
     <string name="diag_diff_current_saved">%1$s\nCurrent: %2$s\nSnapshot: %3$s</string>
     <string name="diag_default">Default</string>
-    <string name="diag_bundle_readme">ONextBox diagnostics\n%1$s\nCommon sensitive fields have been filtered. Review before sharing. Process records come from a bounded system log; missing entries do not imply hook failure.</string>
+    <string name="diag_bundle_readme">C优化 diagnostics\n%1$s\nCommon sensitive fields have been filtered. Review before sharing. Process records come from a bounded system log; missing entries do not imply hook failure.</string>
     <string name="diag_environment_missing">Environment snapshot unavailable</string>
     <string name="diag_report_read_failed">Unable to read report</string>
     <string name="safe_saved">Saved; restart the scope or device to apply fully</string>
@@ -2644,6 +2644,7 @@
     <string name="copt_ext_module">C优化 · 模块与自检</string>
     <string name="np_state_off">Off</string>
 </resources>
+
 
 
 

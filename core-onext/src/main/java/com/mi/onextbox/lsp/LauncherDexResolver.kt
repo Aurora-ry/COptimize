@@ -27,7 +27,7 @@ internal object LauncherDexResolver {
         val fingerprint = ApkDexSession.fingerprint(path)
         val previous = bindings[loader]
         if (previous?.fingerprint == fingerprint && previous.generation == generation) return
-        val file = cacheDirectory?.let { File(it, "onextbox-launcher-targets.json") }
+        val file = cacheDirectory?.let { File(it, "C优化-launcher-targets.json") }
         val saved = file?.takeIf(File::isFile)?.let { runCatching { JSONObject(it.readText()) }.getOrNull() }
         val targets = if (saved?.optInt("schema") == SCHEMA && saved.optString("apk") == fingerprint &&
             saved.optInt("generation") == generation &&

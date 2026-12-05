@@ -51,7 +51,7 @@ internal class NetworkSpeedTypography(
                 .onSuccess { ready = !it }
                 .onFailure {
                     current.restore()
-                    HookLog.w("ONextBox-NetworkSpeed", "Native typography retained after a display update failure", it)
+                    HookLog.w("C优化-NetworkSpeed", "Native typography retained after a display update failure", it)
                 }
             ready
         }

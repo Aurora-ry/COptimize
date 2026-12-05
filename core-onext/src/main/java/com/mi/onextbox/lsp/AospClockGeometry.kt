@@ -52,7 +52,7 @@ internal class AospClockGeometry(loader: ClassLoader) {
                     refreshPending = false
                     if (AospUiSettings.enabledXposed(AospUiSettings.LOCKSCREEN)) {
                         runCatching { panel?.let { position.invoke(it, false) } }
-                            .onFailure { HookLog.w("ONextBox-AospClock", "Notification layout refresh unavailable", it) }
+                            .onFailure { HookLog.w("C优化-AospClock", "Notification layout refresh unavailable", it) }
                     }
                 }
             }

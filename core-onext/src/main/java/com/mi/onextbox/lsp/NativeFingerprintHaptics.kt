@@ -37,6 +37,6 @@ internal class NativeFingerprintHaptics {
         if (reportedFailure) return
         reportedFailure = true
         // A haptic-only compatibility failure must not disable the authorized unlock interaction.
-        HookLog.w("ONextBox-FaceTap", "Native fingerprint success vibration unavailable, unlock retained", error)
+        HookLog.w("C优化-FaceTap", "Native fingerprint success vibration unavailable, unlock retained", error)
     }
 }

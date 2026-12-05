@@ -24,7 +24,7 @@ internal object ThemeStoreHookRules {
 }
 
 internal object ThemeStoreHooker {
-    private const val TAG = "ONextBox-ThemeStore"
+    private const val TAG = "C优化-ThemeStore"
     private val delivered = AtomicBoolean()
     private fun report() {
         if (delivered.compareAndSet(false, true)) HookLog.i(TAG, "Theme-store client VIP hooks reached")

@@ -10,7 +10,7 @@ import io.github.libxposed.api.XposedInterface
 import java.lang.reflect.Modifier
 
 internal object OShareVisibilityHooker {
-    private const val TAG = "ONextBox-OShare"
+    private const val TAG = "C优化-OShare"
 
     fun hook(loader: ClassLoader) = install(loader, colorOs16 = false)
 

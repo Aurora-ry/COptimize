@@ -24,7 +24,7 @@ internal object SystemUiHookDispatcher {
             }
             SystemAdaptationVersion.ColorOs17 -> {
                 runCatching { SoftLightGlassHooker.hook(PACKAGE, processName, classLoader, sourceDir) }
-                    .onFailure { HookLog.w("ONextBox-SoftLight", "Material hooks unavailable in $PACKAGE", it) }
+                    .onFailure { HookLog.w("C优化-SoftLight", "Material hooks unavailable in $PACKAGE", it) }
                 ThemeNightResourcesHook.installForSystemUi(classLoader)
                 installAppRouting()
                 SystemUiRetiredOptimizations.retirePreviousHooks()

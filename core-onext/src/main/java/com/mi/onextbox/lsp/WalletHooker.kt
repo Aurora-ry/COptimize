@@ -26,7 +26,7 @@ internal object WalletHooker {
                 val method = Class.forName(owner, false, loader).getDeclaredMethod(name, *args)
                 check(method.returnType == result)
                 ModernHookRegistry.installFast("wallet:$method", method, callback)
-            }.onFailure { android.util.Log.w("ONextBox-Wallet", "Unavailable: $owner.$name (${it.javaClass.simpleName})") }
+            }.onFailure { android.util.Log.w("C优化-Wallet", "Unavailable: $owner.$name (${it.javaClass.simpleName})") }
         }
         val boolean = Boolean::class.javaPrimitiveType!!
         val void = Void.TYPE
@@ -182,7 +182,7 @@ internal object WalletHooker {
             } else if (result is View) applyLayout(result, layout)
             result
         }
-        android.util.Log.i("ONextBox-Wallet", "Wallet presentation hooks ready")
+        android.util.Log.i("C优化-Wallet", "Wallet presentation hooks ready")
     }
 
     private val feed = setOf("qcp_item_ad_ranking", "quick_card_item_ad_operation_view", "qcp_layou_app_activation_ad_horizontal",

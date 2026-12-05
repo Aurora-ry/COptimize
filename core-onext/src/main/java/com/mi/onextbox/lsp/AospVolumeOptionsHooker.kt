@@ -12,7 +12,7 @@ import java.lang.ref.WeakReference
 import java.util.WeakHashMap
 
 internal object AospVolumeOptionsHooker {
-    private const val TAG = "ONextBox-AospVolume"
+    private const val TAG = "C优化-AospVolume"
     private const val PRODUCER = "com.android.systemui.volume.dialog.domain.interactor.VolumeDialogCallbacksInteractor\$VolumeDialogEventModelProducer"
     private val subscribers = WeakHashMap<Any, Boolean>()
     private var shadeState = WeakReference<Any>(null)

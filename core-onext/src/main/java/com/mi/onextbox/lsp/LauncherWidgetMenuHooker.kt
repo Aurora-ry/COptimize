@@ -13,7 +13,7 @@ import java.util.stream.Stream
 
 /** Restore the retained native action; widget discovery, UI, binding and dragging stay native. */
 internal object LauncherWidgetMenuHooker {
-    private const val TAG = "ONextBox-LauncherWidgets"
+    private const val TAG = "C优化-LauncherWidgets"
     private val reported = ConcurrentHashMap.newKeySet<String>()
 
     fun hook(loader: ClassLoader) {

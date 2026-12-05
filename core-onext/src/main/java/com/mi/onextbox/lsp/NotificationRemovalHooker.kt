@@ -36,7 +36,7 @@ internal object NotificationRemovalRules {
 }
 
 internal object NotificationRemovalHooker {
-    private const val TAG = "ONextBox-NotificationRemoval"
+    private const val TAG = "C优化-NotificationRemoval"
     private val installed = ConcurrentHashMap.newKeySet<String>()
 
     private fun enabled(feature: NotificationRemovalFeature) =

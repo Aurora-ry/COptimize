@@ -145,7 +145,7 @@ private const val CONCERROX_PROFILE_URL = ""
 private const val FISHCPY_PROFILE_URL = ""
 private const val HEHEJUICE_PROFILE_URL = ""
 private const val XIEFEI_PROFILE_URL = ""
-private const val GITHUB_REPOSITORY_URL = ""
+private const val GITHUB_REPOSITORY_URL = "https://github.com/Aurora-ry/COptimize"
 private const val TELEGRAM_NEWS_URL = ""
 private const val TELEGRAM_CI_URL = ""
 private const val TELEGRAM_CHAT_URL = ""
@@ -179,11 +179,7 @@ private const val JUNIT_URL = "https://junit.org/junit4/"
 private const val ESPRESSO_URL = "https://developer.android.com/training/testing/espresso"
 
 @DrawableRes
-private fun fallbackAvatarRes(avatarUrl: String): Int = when (avatarUrl) {
-    MITOVERG_AVATAR_URL -> R.drawable.avatar_mitoverg
-    COLORLARIS_AVATAR_URL -> R.drawable.avatar_colorlaris
-    else -> R.drawable.ic_github
-}
+private fun fallbackAvatarRes(avatarUrl: String): Int = R.mipmap.ic_launcher
 
 private data class AboutLinkItem(
     @param:StringRes val titleRes: Int,
@@ -378,7 +374,7 @@ private fun AboutAppCard() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_onextbox_logo),
+                painter = painterResource(R.mipmap.ic_launcher),
                 contentDescription = null,
                 modifier = Modifier
                     .size(62.dp)
@@ -2191,4 +2187,5 @@ fun DeveloperOptionsPage(
         }
     }
 }
+
 

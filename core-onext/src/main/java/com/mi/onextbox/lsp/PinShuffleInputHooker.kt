@@ -15,7 +15,7 @@ import java.util.IdentityHashMap
 import java.util.WeakHashMap
 
 internal object PinShuffleInputHooker {
-    private const val TAG = "ONextBox-PinShuffle"
+    private const val TAG = "C优化-PinShuffle"
     private const val DIAL = "com.coui.appcompat.passworddial.COUIPasswordDial"
     private const val MATRIX = "com.coui.appcompat.passworddial.key.PasswordDialMatrixLayout"
     private const val KEY = "com.coui.appcompat.passworddial.key.PasswordDialKeyView"

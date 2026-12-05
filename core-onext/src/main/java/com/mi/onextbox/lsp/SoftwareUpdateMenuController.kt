@@ -171,7 +171,7 @@ internal class SoftwareUpdateMenuController(resourceKey: String, private val att
                     }
                 }
                 if (!delivered) tasks.remove(cancellation)
-            }, "ONextBox-OtaDetails").start()
+            }, "C优化-OtaDetails").start()
         } catch (error: Throwable) {
             tasks.remove(cancellation)
             dismiss(activity)

@@ -24,7 +24,7 @@ internal object CameraMediaGuardHooker {
     }
 
     fun hook(loader: ClassLoader, path: String) {
-        val tag = "ONextBox-CameraMediaGuard"
+        val tag = "C优化-CameraMediaGuard"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val methods = HostDexMetadata.methods(loader, path, "camera-media-guard", "null-output-v1") {

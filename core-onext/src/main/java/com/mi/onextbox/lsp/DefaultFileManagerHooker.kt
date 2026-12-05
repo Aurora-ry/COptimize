@@ -11,7 +11,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import java.lang.reflect.Field
 
 internal object DefaultFileManagerHooker {
-    private const val TAG = "ONextBox-DefaultFiles"
+    private const val TAG = "C优化-DefaultFiles"
 
     fun hook(loader: ClassLoader) {
         val prefix = "$TAG@${System.identityHashCode(loader)}"

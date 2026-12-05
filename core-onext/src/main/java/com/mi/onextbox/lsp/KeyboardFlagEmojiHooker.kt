@@ -12,7 +12,7 @@ import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 
 internal object KeyboardFlagEmojiHooker {
-    private const val TAG = "ONextBox-KeyboardEmoji"
+    private const val TAG = "C优化-KeyboardEmoji"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val stateKey = "$TAG:dexkit-v3:targets@${System.identityHashCode(loader)}"
@@ -138,11 +138,11 @@ internal object KeyboardFlagEmojiHooker {
         }.single()
         val pair = HostClassLookup.load("kotlin.Pair", false, loader)
             .getDeclaredConstructor(Any::class.java, Any::class.java).apply { isAccessible = true }
-        val pairProbe = pair.newInstance("ONextBox-first", "ONextBox-second")
+        val pairProbe = pair.newInstance("C优化-first", "C优化-second")
         val pairFields = pair.declaringClass.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
             .onEach { it.isAccessible = true }
-        val first = pairFields.single { it.get(pairProbe) == "ONextBox-first" }
-        val second = pairFields.single { it.get(pairProbe) == "ONextBox-second" }
+        val first = pairFields.single { it.get(pairProbe) == "C优化-first" }
+        val second = pairFields.single { it.get(pairProbe) == "C优化-second" }
         val callers = collector.first.callers.mapNotNull {
             runCatching { it.getMethodInstance(loader) }.getOrNull()
         }

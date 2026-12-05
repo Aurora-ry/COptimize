@@ -8,7 +8,7 @@ import io.github.libxposed.api.XposedInterface
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object ScreenCaptureHooker {
-    private const val TAG = "ONextBox-ScreenCapture"
+    private const val TAG = "C优化-ScreenCapture"
 
     fun hookSystemServer(loader: ClassLoader) {
         runCatching {

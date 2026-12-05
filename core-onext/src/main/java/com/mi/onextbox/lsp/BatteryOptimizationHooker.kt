@@ -14,7 +14,7 @@ import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 
 internal object BatteryOptimizationHooker {
-    private const val TAG = "ONextBox-Battery"
+    private const val TAG = "C优化-Battery"
 
     fun hookBattery(loader: ClassLoader, apkPath: String) {
         ApkDexSession.withSession(apkPath) { open ->

@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** AOD hardware-key screenshot gate. */
 internal object AodScreenshotHooker {
-    private const val TAG = "ONextBox-Capture"
+    private const val TAG = "C优化-Capture"
 
     private fun enabled() = LspConfig.isKeyguardFeatureEnabledXposed(KeyguardFeature.AodScreenshot)
 

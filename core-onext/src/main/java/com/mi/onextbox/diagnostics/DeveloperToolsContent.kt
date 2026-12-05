@@ -142,7 +142,7 @@ internal fun developerToolTitle(context: Context, page: String) = when (page) {
         "bundle" -> {
             SettingsGroup { DiagnosticText(resources.getString(R.string.diag_bundle_notice)) }
             SettingsGroup { SettingsDataRow(if (busy) resources.getString(R.string.diag_exporting) else resources.getString(R.string.diag_export_zip), message,
-                refreshing = busy, onClick = { if (!busy) export.launch("ONextBox-diagnostics-${System.currentTimeMillis()}.zip") }) }
+                refreshing = busy, onClick = { if (!busy) export.launch("C优化-diagnostics-${System.currentTimeMillis()}.zip") }) }
         }
         "sync" -> {
             SettingsGroup { DiagnosticText(message) }

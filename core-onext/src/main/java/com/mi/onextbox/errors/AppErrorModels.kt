@@ -18,7 +18,7 @@ data class AppErrorRecord(
     val metadata: AppErrorMetadata = AppErrorMetadata(),
 ) {
     fun report(): String = buildString {
-        appendLine("ONextBox · ${kind.name}")
+        appendLine("C优化 · ${kind.name}")
         appendLine("Time: ${java.time.Instant.ofEpochMilli(time)}")
         appendLine("Package: $packageName")
         if (appName.isNotEmpty()) appendLine("App: $appName")

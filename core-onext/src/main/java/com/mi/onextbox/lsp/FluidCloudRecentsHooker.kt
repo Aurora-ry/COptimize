@@ -6,7 +6,7 @@ import io.github.libxposed.api.XposedInterface
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object FluidCloudRecentsHooker {
-    private const val TAG = "ONextBox-FluidRecents"
+    private const val TAG = "C优化-FluidRecents"
     private const val VIEW_MODEL =
         "com.oplus.systemui.statusbar.pipeline.shared.ui.viewmodel.OplusHomeStatusBarViewModelImpl\$isSeedlingContainerVisible\$1"
 

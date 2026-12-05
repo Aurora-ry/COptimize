@@ -61,13 +61,13 @@ object ModernXposedPreferenceSync : XposedServiceHelper.OnServiceListener {
             }
         }.get()
     }
-    private const val TAG = "ONextBox-XposedService"
+    private const val TAG = "C优化-XposedService"
     private const val GROUP = "lsp_features"
 
     private val initialized = AtomicBoolean(false)
     private val listenerRegistered = AtomicBoolean(false)
     private val initializer = Executors.newSingleThreadScheduledExecutor { runnable ->
-        Thread(runnable, "ONextBox-XposedInit").apply { isDaemon = true }
+        Thread(runnable, "C优化-XposedInit").apply { isDaemon = true }
     }
     private val mainHandler = Handler(Looper.getMainLooper())
 

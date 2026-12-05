@@ -149,7 +149,7 @@ internal object SystemUiHookActivation {
                 val failure = state.disable {
                     scope?.close()
                     scope = null
-                    HookLog.i("ONextBox-SystemUI", "Detached feature hooks for $stateKey")
+                    HookLog.i("C优化-SystemUI", "Detached feature hooks for $stateKey")
                 }
                 if (failure != null) reportFailure("Hook cleanup failed", failure)
             }
@@ -176,14 +176,14 @@ internal object SystemUiHookActivation {
             }
             if (!reversible) detach()
             if (reversible && !HotReloadLifecycle.isStaging)
-                HookLog.i("ONextBox-SystemUI", "Attached feature hooks for $stateKey")
+                HookLog.i("C优化-SystemUI", "Attached feature hooks for $stateKey")
         }
 
         private fun reportFailure(message: String, failure: Throwable) {
             // A staged failed installer must never commit a partial replacement, even
             // when a feature-level caller catches this failure.
             if (HotReloadLifecycle.isStaging || !state.canReload) ModernHotReloadSession.current?.markFailed()
-            HookLog.w("ONextBox-SystemUI", "$message for $stateKey", failure)
+            HookLog.w("C优化-SystemUI", "$message for $stateKey", failure)
         }
 
         fun detach() {

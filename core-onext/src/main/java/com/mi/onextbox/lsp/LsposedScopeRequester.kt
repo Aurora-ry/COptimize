@@ -13,6 +13,7 @@ import com.mi.onextbox.ui.common.LspHomeDisplay
 import com.mi.onextbox.ui.common.LspHomeDisplayCache
 import com.mi.onextbox.ui.common.RootStartupCheck
 import com.mi.onextbox.ui.common.ShellLogger
+import com.mi.onextbox.ui.common.runRootCommandBlocking
 import com.topjohnwu.superuser.Shell
 import java.io.File
 import kotlinx.coroutines.CancellationException
@@ -426,23 +427,15 @@ object LsposedScopeRequester {
     private fun readConfiguration(): LspDbConfiguration {
         val context = appContext ?: return LspDbConfiguration()
         val packageName = context.packageName.takeIf(String::isNotBlank) ?: return LspDbConfiguration()
-        // Status checks only use an existing Root shell.
+        // 优先用已有的 Root shell；拿不到时退回到直接执行 su 进程（部分 Root 管理器不暴露给 libsu）。
         val shell = runCatching {
             Shell.getCachedShell()?.takeIf { it.isRoot && it.isAlive }
-        }.getOrNull() ?: return LspDbConfiguration(unavailableReason = "root_shell_unavailable")
+        }.getOrNull()
         for (sourcePath in LSPOSED_CONFIG_DB_PATHS) {
             val copy = File.createTempFile("lsp_state_", ".db", context.cacheDir)
             try {
                 File(copy.absolutePath + "-wal").createNewFile()
-                val output = mutableListOf<String>()
-                val errors = mutableListOf<String>()
-                val result = shell.newJob()
-                    .add(LspDbSnapshotScript.command(sourcePath, copy.absolutePath, Process.myUid()))
-                    .to(output, errors).exec()
-                if (!result.isSuccess) {
-                    if ("missing" in output) continue
-                    return LspDbConfiguration()
-                }
+                if (!copyDatabase(sourcePath, copy, shell)) continue
                 return readConfigurationFromCopy(copy, packageName)
             } catch (error: Exception) {
                 AppLogStore.w("LSPosed", "Configuration probe failed: " + error.javaClass.simpleName)
@@ -451,7 +444,24 @@ object LsposedScopeRequester {
                 deleteDbCopy(copy)
             }
         }
-        return LspDbConfiguration()
+        return LspDbConfiguration(
+            unavailableReason = if (shell == null) "root_shell_unavailable" else "config_unavailable"
+        )
+    }
+
+    private fun copyDatabase(sourcePath: String, copy: File, shell: Shell?): Boolean {
+        val script = LspDbSnapshotScript.command(sourcePath, copy.absolutePath, Process.myUid())
+        if (shell != null) {
+            val output = mutableListOf<String>()
+            val errors = mutableListOf<String>()
+            val result = shell.newJob().add(script).to(output, errors).exec()
+            if (result.isSuccess) return true
+            if ("missing" in output) return false
+            AppLogStore.w("LSPosed", "Root shell snapshot failed, trying direct su")
+        }
+        val direct = runRootCommandBlocking(script)
+        if (direct.isSuccess) return true
+        return false
     }
 
     @Suppress("DEPRECATION")

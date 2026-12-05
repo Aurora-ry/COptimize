@@ -8,7 +8,7 @@ import java.lang.reflect.Modifier
 
 /** Preserve the inspected CN launcher touch/animation/dispatch path when its handle is hidden. */
 internal object HiddenNavCircleHooker {
-    private const val TAG = "ONextBox-HiddenNavCircle"
+    private const val TAG = "C优化-HiddenNavCircle"
 
     fun hookLauncher(loader: ClassLoader): Boolean {
         if (!LspConfig.isAssistantNativeCircleEnabledXposed()) return false

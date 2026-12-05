@@ -12,7 +12,7 @@ import java.lang.reflect.Method
 import java.util.WeakHashMap
 
 internal object KeyboardDismissButtonHooker {
-    private const val TAG = "ONextBox-KeyboardDismiss"
+    private const val TAG = "C优化-KeyboardDismiss"
 
     fun hook(loader: ClassLoader) {
         val stateKey = "$TAG:state@${System.identityHashCode(loader)}"

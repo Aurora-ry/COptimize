@@ -22,7 +22,7 @@ internal object SystemAdaptationDetector {
             packageName == "com.android.launcher" && LauncherSearchTargets.forVersion(candidate).isAvailable(loader)
         }
         processVersion = version
-        HookLog.i("ONextBox-Adaptation", "${version.label}: " +
+        HookLog.i("C优化-Adaptation", "${version.label}: " +
             if (detected != null) "detected from system version" else "API probe/default for $packageName")
         return version
     }

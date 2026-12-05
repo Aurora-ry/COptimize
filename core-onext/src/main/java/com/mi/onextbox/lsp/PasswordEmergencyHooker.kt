@@ -12,7 +12,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import java.util.WeakHashMap
 
 internal object PasswordEmergencyHooker {
-    private const val TAG = "ONextBox-PasswordEmergency"
+    private const val TAG = "C优化-PasswordEmergency"
     private const val BUTTON = "com.android.keyguard.EmergencyButton"
     private val feature = LspConfig.KeyguardFeature.HidePasswordEmergency
     private val hosts = setOf("com.oplus.keyguard.security.view.OplusKeyguardPinView",

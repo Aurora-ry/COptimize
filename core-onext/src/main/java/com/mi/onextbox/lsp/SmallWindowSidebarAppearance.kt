@@ -39,7 +39,7 @@ internal class SmallWindowSidebarAppearance(context: Context, private val change
             registered = true
         }.onFailure {
             runCatching { resolver.unregisterContentObserver(observer) }
-            HookLog.w("ONextBox-SmallWindow", "Sidebar appearance observer unavailable; current appearance retained", it)
+            HookLog.w("C优化-SmallWindow", "Sidebar appearance observer unavailable; current appearance retained", it)
         }
     }
 

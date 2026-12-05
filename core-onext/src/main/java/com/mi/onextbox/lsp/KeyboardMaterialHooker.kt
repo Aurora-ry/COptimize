@@ -10,7 +10,7 @@ import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 
 internal object KeyboardMaterialHooker {
-    private const val TAG = "ONextBox-Keyboard"
+    private const val TAG = "C优化-Keyboard"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val stateKey = "$TAG:targets-v2@${System.identityHashCode(loader)}"

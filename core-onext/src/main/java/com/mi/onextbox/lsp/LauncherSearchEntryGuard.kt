@@ -15,7 +15,7 @@ import java.util.WeakHashMap
  * after our onResume hooks on some builds, so enabling the entry once is not enough.
  */
 internal object LauncherSearchEntryGuard {
-    private const val TAG = "ONextBox-Launcher"
+    private const val TAG = "C优化-Launcher"
     private const val PREFERENCE = "androidx.preference.Preference"
     private const val GOOGLE_APP = "com.google.android.googlequicksearchbox"
 

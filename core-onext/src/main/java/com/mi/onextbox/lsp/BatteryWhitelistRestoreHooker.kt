@@ -8,7 +8,7 @@ import io.github.libxposed.api.XposedInterface
 import java.lang.reflect.Method
 
 internal object BatteryWhitelistRestoreHooker {
-    private const val TAG = "ONextBox-BatteryRestore"
+    private const val TAG = "C优化-BatteryRestore"
 
     fun hook(loader: ClassLoader, resolve: () -> Array<Method>) {
         val key = "$TAG@${System.identityHashCode(loader)}"

@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /** Lockscreen entry after live face authentication, unsupported interfaces remain untouched. */
 internal object FaceTapUnlockHooker {
-    private const val TAG = "ONextBox-FaceTap"
+    private const val TAG = "C优化-FaceTap"
     private val main by lazy { Handler(Looper.getMainLooper()) }
     // MotionEvent copies must finish and recycle even as the UI owner's queue is retired.
     private val opticalMain by lazy { Handler(Looper.getMainLooper()) }

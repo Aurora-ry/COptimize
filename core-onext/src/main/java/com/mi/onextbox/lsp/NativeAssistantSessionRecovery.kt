@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /** Watches the native show callback without replacing a successful assistant invocation. */
 internal object NativeAssistantSessionRecovery {
-    private const val TAG = "ONextBox-Assistant"
+    private const val TAG = "C优化-Assistant"
     private const val GOOGLE_PACKAGE = "com.google.android.googlequicksearchbox"
     private const val CALLBACK_DESCRIPTOR =
         "com.android.internal.app.IVoiceInteractionSessionShowCallback"
@@ -310,7 +310,7 @@ internal object NativeAssistantSessionRecovery {
                 "asBinder" -> binder
                 "onShown" -> onComplete(true)
                 "onFailed" -> onComplete(false)
-                "toString" -> "ONextBox-NativeAssistantShowCallback"
+                "toString" -> "C优化-NativeAssistantShowCallback"
                 "hashCode" -> System.identityHashCode(proxy)
                 "equals" -> proxy === args?.firstOrNull()
                 else -> null

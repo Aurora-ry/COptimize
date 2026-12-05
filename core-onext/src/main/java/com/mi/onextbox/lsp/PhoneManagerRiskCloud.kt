@@ -19,7 +19,7 @@ internal object PhoneManagerRiskCloudSettings {
 }
 
 internal object PhoneManagerRiskCloudHooker {
-    private const val TAG = "ONextBox-PhoneManagerRiskCloud"
+    private const val TAG = "C优化-PhoneManagerRiskCloud"
     private const val OWNER = "com.oplus.phonemanager.virusdetect.riskapptips.RiskAppTipsCardHelperKt"
     fun hook(loader: ClassLoader, apkPath: String) {
         val key = "$TAG@${System.identityHashCode(loader)}"

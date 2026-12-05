@@ -12,7 +12,7 @@ internal object ScreenTranslationTargets {
         val groups = linkedMapOf(SCHEMA to emptyArray<Method>())
         fun group(name: String, resolve: () -> Array<Method>) {
             runCatching(resolve).onSuccess { groups[name] = it }
-                .onFailure { HookLog.w("ONextBox-Translation", "$name targets unavailable; native behavior retained", it) }
+                .onFailure { HookLog.w("C优化-Translation", "$name targets unavailable; native behavior retained", it) }
         }
         group("floating") { resolve(dex, loader) }
         group("blacklist") {

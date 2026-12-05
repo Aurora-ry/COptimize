@@ -14,7 +14,7 @@ import java.lang.reflect.Modifier
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object SecurePayHooker {
-    private const val TAG = "ONextBox-SecurePay"
+    private const val TAG = "C优化-SecurePay"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         runCatching { hookRiskCard(loader, apkPath) }

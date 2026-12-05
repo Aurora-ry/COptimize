@@ -31,8 +31,8 @@ internal object SafeModeRuntime {
         runCatching {
             val boot = bootIdentity()
             check(boot.isNotBlank()) { "Boot identity unavailable" }
-            val directory = if (system) File("/data/system/onextbox-safe-mode") else
-                File("/data/user_de/${Process.myUid() / 100000}/$scope/files/onextbox-safe-mode")
+            val directory = if (system) File("/data/system/C优化-safe-mode") else
+                File("/data/user_de/${Process.myUid() / 100000}/$scope/files/C优化-safe-mode")
             check(directory.isDirectory || directory.mkdirs()) { "Crash state directory unavailable" }
             val storage = AtomicFile(File(directory, "state.json"))
             val previous = runCatching {
@@ -53,7 +53,7 @@ internal object SafeModeRuntime {
                 chain.proceed()
             }
         }.onFailure {
-            Log.w("ONextBox-SafeMode", "Crash protection unavailable in $scope", it)
+            Log.w("C优化-SafeMode", "Crash protection unavailable in $scope", it)
             RuntimeDiagnostics.event("safe_mode", scope, "Protection unavailable: ${it.javaClass.simpleName}")
         }
     }

@@ -15,7 +15,7 @@ import java.util.Collections
 import java.util.WeakHashMap
 
 internal object SettingsAccountCardSizeHooker {
-    private const val TAG = "ONextBox-AccountCard"
+    private const val TAG = "C优化-AccountCard"
     private const val STATE = "settings:account-card-size"
 
     fun hook(loader: ClassLoader) {

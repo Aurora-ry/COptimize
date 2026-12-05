@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** Reorder native layout children; never mirror glyphs or replace radio/view models. */
 internal object LargeNetworkPositionHooker {
-    private const val TAG = "ONextBox-LargeNetworkPosition"
+    private const val TAG = "C优化-LargeNetworkPosition"
     private val viewReported = AtomicBoolean()
     private val composeReported = AtomicBoolean()
     private val failed = AtomicBoolean()

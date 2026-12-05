@@ -10,7 +10,7 @@ import java.lang.reflect.Method
 
 /** API 102-native AOD hooks kept outside the main SystemUI feature dispatcher. */
 internal object SystemUiAodHooker {
-    private const val TAG = "ONextBox-LSP"
+    private const val TAG = "C优化-LSP"
     private const val INIT_DARK_THRESHOLD = 40
     private const val BLACK_SCREEN_GESTURE_EVENT =
         "com.android.systemui.keyguard.OplusBlackScreenGestureEvent"

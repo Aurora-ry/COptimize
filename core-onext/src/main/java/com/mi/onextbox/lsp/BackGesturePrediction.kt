@@ -15,7 +15,7 @@ import java.lang.reflect.Method
 import java.util.IdentityHashMap
 
 internal object BackGesturePrediction {
-    private const val TAG = "ONextBox-BackGesture"
+    private const val TAG = "C优化-BackGesture"
     private const val PACKAGE = "com.android.wm.shell.back."
     private val sessions = IdentityHashMap<Any, Session>()
     private val commitScope = ThreadLocal<Session>()

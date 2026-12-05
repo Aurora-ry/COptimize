@@ -18,7 +18,7 @@ internal object InstallerCleanupTargets {
                 val callers = (direct + direct.flatMap { it.callers }).filter { it.isMethod }
                     .distinctBy { it.descriptor }.mapNotNull { runCatching { it.getMethodInstance(loader) }.getOrNull() }
                 result[name] = (methods.map { it.getMethodInstance(loader) } + callers).distinct().toTypedArray()
-            }.onFailure { HookLog.w("ONextBox-InstallerCleanup", "$name targets unavailable; native behavior retained", it) }
+            }.onFailure { HookLog.w("C优化-InstallerCleanup", "$name targets unavailable; native behavior retained", it) }
         }
         if (packageName == InstallerCleanupSettings.APP_DETAIL) {
             result["market-card"] = arrayOf(
@@ -27,7 +27,7 @@ internal object InstallerCleanupTargets {
             )
             runCatching {
                 result["network"] = InstallerNetworkAccess.targets(loader)
-            }.onFailure { HookLog.w("ONextBox-InstallerCleanup", "Network targets unavailable; native behavior retained", it) }
+            }.onFailure { HookLog.w("C优化-InstallerCleanup", "Network targets unavailable; native behavior retained", it) }
             group("fast-prepare") {
                 val request = dex.findMethod { matcher {
                     declaredClass = "com.oplus.appdetail.modelv2.parsing.reository.PreloadGuideRepository"

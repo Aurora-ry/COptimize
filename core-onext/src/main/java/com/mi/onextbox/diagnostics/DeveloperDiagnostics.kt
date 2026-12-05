@@ -28,7 +28,7 @@ internal object DeveloperDiagnostics {
         return DiagnosticRules.temporaryLogging(config.getLong(RuntimeDiagnostics.UNTIL, 0),
             System.currentTimeMillis(), config.getStringSet(RuntimeDiagnostics.TAGS, emptySet()).orEmpty(), tag)
     }
-    private val worker = Executors.newSingleThreadExecutor { Thread(it, "ONextBox-Diagnostics").apply { isDaemon = true } }
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "C优化-Diagnostics").apply { isDaemon = true } }
 
     fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     fun install(app: Application) {
@@ -93,7 +93,7 @@ internal object DeveloperDiagnostics {
         val fingerprint = CrashReportText.fingerprint(stack)
         val time = System.currentTimeMillis()
         val details = buildString {
-            appendLine("ONextBox ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            appendLine("C优化 ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             appendLine("Report: $fingerprint\nTime: ${java.time.Instant.ofEpochMilli(time)}\nDemo: $demo")
             appendLine("Process: ${Application.getProcessName()} (${Process.myPid()})")
             appendLine("Thread: ${thread.name} (${thread.id})")

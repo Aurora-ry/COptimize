@@ -72,7 +72,7 @@ internal object MediaWatermarkHooker {
     }
 
     fun hook(loader: ClassLoader, path: String, camera: Boolean) {
-        val tag = "ONextBox-WatermarkContent"
+        val tag = "C优化-WatermarkContent"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val targets = HostDexMetadata.members(loader, path, "watermark-content", "personalization-v2:$camera") {

@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Display-only aliases: no subscription records, telephony properties or service state are changed. */
 internal object CarrierNameHooker {
-    private const val TAG = "ONextBox-CarrierName"
+    private const val TAG = "C优化-CarrierName"
     private val diagnosed = ConcurrentHashMap.newKeySet<String>()
     private val applied = ConcurrentHashMap.newKeySet<String>()
 

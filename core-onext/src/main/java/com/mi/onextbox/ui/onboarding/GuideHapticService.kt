@@ -57,7 +57,7 @@ class GuideHapticService : Service() {
             tracks.getOrPut(id) {
                 resources.openRawResource(id).bufferedReader().use { RichTapPattern(it.readText()) }
             }
-        }.onFailure { Log.w("ONextBox-GuideHaptic", "RichTap unavailable", it) }
+        }.onFailure { Log.w("C优化-GuideHaptic", "RichTap unavailable", it) }
         reply(message, if (result.isSuccess) GuideHapticProtocol.Ready else GuideHapticProtocol.Unavailable)
     }
 
@@ -77,7 +77,7 @@ class GuideHapticService : Service() {
             GuideHapticProtocol.Accepted
         }.getOrElse {
             stopTrack()
-            Log.w("ONextBox-GuideHaptic", "RichTap playback failed", it)
+            Log.w("C优化-GuideHaptic", "RichTap playback failed", it)
             GuideHapticProtocol.Unavailable
         }
         reply(message, status)

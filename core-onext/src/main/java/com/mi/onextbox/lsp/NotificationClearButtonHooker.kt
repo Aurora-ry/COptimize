@@ -13,7 +13,7 @@ import java.lang.reflect.Method
 import java.util.WeakHashMap
 
 internal object NotificationClearButtonHooker {
-    private const val TAG = "ONextBox-NotificationClear"
+    private const val TAG = "C优化-NotificationClear"
 
     fun hook(loader: ClassLoader) {
         val stateKey = "$TAG:state@${System.identityHashCode(loader)}"

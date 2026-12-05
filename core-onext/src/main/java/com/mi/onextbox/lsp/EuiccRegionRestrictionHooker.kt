@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** eSIM region and confirmation-code hooks, preserving device binding and the separate profile-count policy. */
 internal object EuiccRegionRestrictionHooker {
-    private const val TAG = "ONextBox-Euicc"
+    private const val TAG = "C优化-Euicc"
     private const val DOWNLOAD_CHECKER_CLASS = "com.oplus.euicc.DownloadChecker"
     private const val COUNTRY_PRECHECK_METHOD = "d"
     private const val AGENT_SERVICE_CLASS =

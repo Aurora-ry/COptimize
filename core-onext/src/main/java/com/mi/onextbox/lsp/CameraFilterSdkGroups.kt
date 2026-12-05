@@ -81,7 +81,7 @@ internal object CameraFilterSdkGroups {
                 }
                 field.name to list.size
             }.toMap()
-            if (reported.compareAndSet(false, true)) HookLog.i("ONextBox-CameraFilters",
+            if (reported.compareAndSet(false, true)) HookLog.i("C优化-CameraFilters",
                 "Native app filter groups completed: eligible=${eligible.size}/${candidates.size}; added=${modified.size}; $counts")
             result
         })

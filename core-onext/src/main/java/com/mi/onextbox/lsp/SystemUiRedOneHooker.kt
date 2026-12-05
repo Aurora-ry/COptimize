@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /** Lets the native SystemUI clock observe the official red-one setting on non-OnePlus devices. */
 object SystemUiRedOneHooker {
-    private const val TAG = "ONextBox-RedOneClock"
+    private const val TAG = "C优化-RedOneClock"
     private const val CLOCK_CLASS = "com.android.systemui.statusbar.policy.Clock"
     private const val OBSERVER_CLASS = "com.android.systemui.statusbar.policy.RedOneStyleObserver"
     private const val SINGLE_CLOCK_CLASS = "com.oplus.systemui.shared.clocks.SingleClockView"

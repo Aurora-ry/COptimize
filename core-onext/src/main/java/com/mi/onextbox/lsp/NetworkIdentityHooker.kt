@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** System-wide property publication, with genuine values retained inside the phone process. */
 internal object NetworkIdentityHooker {
-    private const val TAG = "ONextBox-NetworkIdentity"
+    private const val TAG = "C优化-NetworkIdentity"
     private val lock = Any()
     private val bypass = ThreadLocal.withInitial { false }
     private val main by lazy { Handler(Looper.getMainLooper()) }

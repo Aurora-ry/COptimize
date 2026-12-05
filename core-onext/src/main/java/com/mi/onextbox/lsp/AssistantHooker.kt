@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 @SuppressLint("StaticFieldLeak")
 object AssistantHooker {
-    private const val TAG = "ONextBox-Assistant"
+    private const val TAG = "C优化-Assistant"
     private const val SYSTEM_PACKAGE = "system"
     private const val ANDROID_PACKAGE = "android"
     private const val SYSTEM_UI_PACKAGE = "com.android.systemui"
@@ -2100,7 +2100,7 @@ object AssistantHooker {
         runCatching {
             val executor = synchronized(this) {
                 assistantExecutor?.takeUnless { it.isShutdown } ?: Executors.newSingleThreadExecutor { runnable ->
-                    Thread(runnable, "ONextBox-Assistant").apply { isDaemon = true }
+                    Thread(runnable, "C优化-Assistant").apply { isDaemon = true }
                 }.also { assistantExecutor = it }
             }
             executor.execute {

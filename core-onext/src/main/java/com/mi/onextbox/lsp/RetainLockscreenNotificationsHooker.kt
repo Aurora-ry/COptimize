@@ -16,7 +16,7 @@ internal object RetainLockscreenNotificationsSettings {
 }
 
 internal object RetainLockscreenNotificationsHooker {
-    private const val TAG = "ONextBox-LockscreenNotifications"
+    private const val TAG = "C优化-LockscreenNotifications"
     private const val PROVIDER = "com.oplus.systemui.statusbar.notification.interruption.OplusKeyguardNotificationVisibilityProviderExImpl"
     private val checkingLockscreen = ThreadLocal<Boolean>()
 

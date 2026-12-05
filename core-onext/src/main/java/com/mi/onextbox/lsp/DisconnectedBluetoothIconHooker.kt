@@ -7,7 +7,7 @@ import io.github.libxposed.api.XposedInterface
 
 /** Follow the OEM connection state without changing Bluetooth or quick-settings behavior. */
 internal object DisconnectedBluetoothIconHooker {
-    private const val TAG = "ONextBox-BluetoothIcon"
+    private const val TAG = "C优化-BluetoothIcon"
     private const val POLICY = "com.oplus.systemui.statusbar.phone.OplusPhoneStatusBarPolicyExImpl"
     private const val KEY = "systemui_hide_disconnected_bluetooth"
 

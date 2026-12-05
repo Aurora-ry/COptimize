@@ -98,9 +98,9 @@ internal object ClockSpacingHooker {
                 resumeAfterRejection = ::scheduleRefresh,
             )
             HotReloadLifecycle.afterCommit(::scheduleRefresh)
-            HookLog.i("ONextBox-ClockSpacing", "Native clock spacing interfaces installed")
+            HookLog.i("C优化-ClockSpacing", "Native clock spacing interfaces installed")
         }.onFailure {
-            HookLog.w("ONextBox-ClockSpacing", "Clock spacing interface unavailable; native spacing retained", it)
+            HookLog.w("C优化-ClockSpacing", "Clock spacing interface unavailable; native spacing retained", it)
         }.getOrThrow()
     }
 }

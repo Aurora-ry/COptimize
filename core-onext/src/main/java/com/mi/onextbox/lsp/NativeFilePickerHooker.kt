@@ -8,7 +8,7 @@ import com.mi.onextbox.lsp.compat.ModernMethodHook
 import com.mi.onextbox.lsp.compat.ModernReflect
 
 internal object NativeFilePickerHooker {
-    private const val TAG = "ONextBox-NativeFilePicker"
+    private const val TAG = "C优化-NativeFilePicker"
 
     fun hook(classLoader: ClassLoader) {
         runCatching {

@@ -223,7 +223,7 @@ class CrashReportActivity : DiagnosticActivity()
                     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(title, content))
                 })
                 SettingsDivider()
-                SettingsCardRow(stringResource(R.string.diagnostics_export), "", onClick = { export.launch("ONextBox-diagnostics.txt") })
+                SettingsCardRow(stringResource(R.string.diagnostics_export), "", onClick = { export.launch("C优化-diagnostics.txt") })
                 SettingsDivider()
                 if (page == "hooks") SettingsDataRow(stringResource(R.string.diagnostics_refresh), "", refreshing = busy, onClick = { revision++ })
                 if (page == "report") SettingsCardRow(stringResource(R.string.diagnostics_restart), "", onClick = {

@@ -21,7 +21,7 @@ internal object SmartSidebarTargets {
                 val callers = (direct + direct.flatMap { it.callers }).filter { it.isMethod }
                     .distinctBy { it.descriptor }.mapNotNull { runCatching { it.getMethodInstance(loader) }.getOrNull() }
                 groups[name] = (selected.map { it.getMethodInstance(loader) } + callers).distinct().toTypedArray()
-            }.onFailure { HookLog.w("ONextBox-Sidebar", "$name interfaces unavailable; native behavior retained", it) }
+            }.onFailure { HookLog.w("C优化-Sidebar", "$name interfaces unavailable; native behavior retained", it) }
         }
         group("apps") {
             val owner = "com.oplus.smartsidebar.panelview.edgepanel.data.entrybeans.proxies.LauncherAppProxy"

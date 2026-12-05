@@ -38,7 +38,7 @@ internal object AospBackPanelVisualCallback : InvocationHandler {
     override fun invoke(proxy: Any, method: Method, args: Array<out Any?>?): Any? = when (method.name) {
         "equals" -> proxy === args?.getOrNull(0)
         "hashCode" -> System.identityHashCode(proxy)
-        "toString" -> "ONextBox-AospBackPanelVisualCallback"
+        "toString" -> "C优化-AospBackPanelVisualCallback"
         else -> null
     }
 }

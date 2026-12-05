@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** API 102-native OPlus extreme refresh hooks, isolated from other framework features. */
 internal object RefreshRateHooker {
-    private const val TAG = "ONextBox-LSP"
+    private const val TAG = "C优化-LSP"
     private const val EXTREME_RATE_ID = 7
     private const val FORCED_DISPLAY_MODE_ID = 5
     private const val CLS_CONFIGS = "com.android.server.wm.OplusRefreshRateConfigs"

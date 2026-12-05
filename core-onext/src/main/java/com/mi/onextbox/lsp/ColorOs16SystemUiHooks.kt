@@ -5,7 +5,7 @@ import java.lang.reflect.Modifier
 
 /** Only the independently verified C16 SystemUI contracts enter the shared feature hooks. */
 internal object ColorOs16SystemUiHooks {
-    private const val TAG = "ONextBox-C16SystemUI"
+    private const val TAG = "C优化-C16SystemUI"
     internal const val CLEAR_CONTROLLER = "com.oplus.systemui.notification.clearall.ClearAllController"
     internal const val CLEAR_BUTTON = "com.oplus.systemui.notification.clearall.OplusClearAllButton"
     internal const val ROTATION_CONTROLLER = "com.android.systemui.shared.rotation.RotationButtonController"

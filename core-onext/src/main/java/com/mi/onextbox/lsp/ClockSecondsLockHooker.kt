@@ -74,13 +74,13 @@ internal object ClockSecondsLockHooker {
                         } else if (view is ViewGroup) for (i in 0 until view.childCount) visit(view.getChildAt(i))
                     }
                     roots.filterIsInstance<View>().forEach(::visit)
-                }.onFailure { HookLog.w("ONextBox-ClockSeconds", "Locked seconds will refresh on the next native update", it) }
+                }.onFailure { HookLog.w("C优化-ClockSeconds", "Locked seconds will refresh on the next native update", it) }
             }
             // complete() opens the hook gate after commit actions return. Apply the
             // saved controller choices on the next main-loop turn with the gate open.
             HotReloadLifecycle.afterCommit { bootstrap?.let(main::post) }
         }.onFailure {
-            HookLog.w("ONextBox-ClockSeconds", "Seconds lock unavailable; native choice retained", it)
+            HookLog.w("C优化-ClockSeconds", "Seconds lock unavailable; native choice retained", it)
         }.getOrThrow()
     }
 }

@@ -26,7 +26,7 @@ internal object SettingsProcessManager {
             }
             methods.forEach { (method, appPage) ->
                 check(method.returnType == Int::class.javaPrimitiveType)
-                ModernHookRegistry.installCompat("ONextBox-ProcessManager:$appPage", method, object : ModernMethodHook() {
+                ModernHookRegistry.installCompat("C优化-ProcessManager:$appPage", method, object : ModernMethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         if (param.throwable != null || HookConfigSnapshot.boolean(KEY, false) != true) return
                         val original = param.result as? Int ?: return
@@ -34,6 +34,6 @@ internal object SettingsProcessManager {
                     }
                 })
             }
-        }.onFailure { HookLog.w("ONextBox-ProcessManager", "Native process manager entry unavailable", it) }
+        }.onFailure { HookLog.w("C优化-ProcessManager", "Native process manager entry unavailable", it) }
     }
 }

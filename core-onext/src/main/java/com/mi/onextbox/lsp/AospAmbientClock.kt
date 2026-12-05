@@ -96,7 +96,7 @@ internal class AospAmbientClock(
                     runCatching { refresh(root) }.onFailure {
                         prepareFailed = true
                         clear()
-                        HookLog.w("ONextBox-AospClock", "Ambient clock could not be attached; keeping ColorOS AOD", it)
+                        HookLog.w("C优化-AospClock", "Ambient clock could not be attached; keeping ColorOS AOD", it)
                     }
                 }
                 result
@@ -109,7 +109,7 @@ internal class AospAmbientClock(
                 chain.proceed()
             })
         }
-        HookLog.i("ONextBox-AospClock", "Native ambient layout hooked into ColorOS AOD visibility")
+        HookLog.i("C优化-AospClock", "Native ambient layout hooked into ColorOS AOD visibility")
     }
 
     private fun refresh(root: RelativeLayout) {
@@ -234,7 +234,7 @@ internal class AospAmbientClock(
         moveForBurnIn(current)
         originalArtwork.forEach { it.setTransitionAlpha(0f) }
         onAttachmentChanged(true)
-        HookLog.i("ONextBox-AospClock", "Native ambient clock attached to ColorOS AOD view")
+        HookLog.i("C优化-AospClock", "Native ambient clock attached to ColorOS AOD view")
     }
 
     private fun createFacePane(root: View, views: List<View>, faceLayout: Any): ViewGroup {

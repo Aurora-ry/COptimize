@@ -40,12 +40,12 @@ internal object ColorOs16AospVolumeHooker {
                     try { requireNotNull(provide.invoke(null, *arguments)) } finally { bypass.remove() }
                 }
             } catch (error: Throwable) {
-                HookLog.i("ONextBox-AospVolume", "C16 native volume unavailable; retaining stock: $error")
+                HookLog.i("C优化-AospVolume", "C16 native volume unavailable; retaining stock: $error")
                 chain.proceed()
             }
         })
         factory.declaredMethods.filter { it.name == "get" }.forEach {
             ModernHookRuntime.requireModule().deoptimize(it)
         }
-    }.onFailure { HookLog.i("ONextBox-AospVolume", "C16 native volume adapter unavailable: $it") }
+    }.onFailure { HookLog.i("C优化-AospVolume", "C16 native volume adapter unavailable: $it") }
 }

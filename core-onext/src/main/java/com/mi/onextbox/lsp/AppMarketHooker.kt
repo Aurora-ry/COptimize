@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** ColorOS App Market behavior and recommendation-page cleanup. */
 internal object AppMarketHooker {
-    private const val TAG = "ONextBox-AppMarket"
+    private const val TAG = "C优化-AppMarket"
     private const val REGION_CHECKER_CLASS = "com.heytap.mspsdk.regionv3.impl.g"
     private const val REGION_CHECK_METHOD = "\u0560"
     private const val REGION_RESULT_CLASS = "com.heytap.mspsdk.regionv3.c"

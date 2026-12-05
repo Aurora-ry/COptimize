@@ -8,7 +8,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import java.lang.reflect.Method
 
 internal object FileManagerHooker {
-    private const val TAG = "ONextBox-FileManager"
+    private const val TAG = "C优化-FileManager"
 
     fun hook(classLoader: ClassLoader) {
         runCatching {

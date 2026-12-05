@@ -30,7 +30,7 @@ internal object WalletNfcSession {
                 } finally {
                     if (token !in clients) client.close()
                 }
-            }.onFailure { HookLog.w("ONextBox-LSP", "Wallet NFC session unavailable", it) }
+            }.onFailure { HookLog.w("C优化-LSP", "Wallet NFC session unavailable", it) }
         }
     }
 

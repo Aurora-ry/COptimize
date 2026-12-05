@@ -62,6 +62,6 @@ internal object HostDexMetadata {
         val bound = ModernReflect.getObjectField(thread, "mBoundApplication") ?: return null
         val info = ModernReflect.getObjectField(bound, "appInfo") as? ApplicationInfo ?: return null
         if (info.sourceDir != path || info.dataDir.isNullOrEmpty()) return null
-        File(info.dataDir, "code_cache/onextbox-targets")
+        File(info.dataDir, "code_cache/C优化-targets")
     }.getOrNull()
 }

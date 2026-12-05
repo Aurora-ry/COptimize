@@ -16,7 +16,7 @@ internal object CameraFilterCatalogHooker {
 
     fun hook(loader: ClassLoader) {
         if (CameraFilterCatalogRules.idsByKey.keys.none(MediaUnlockSettings::enabledXposed)) return
-        val tag = "ONextBox-CameraFilters"
+        val tag = "C优化-CameraFilters"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val method = target(loader)

@@ -184,7 +184,7 @@ internal fun AppErrorTrackingRoute(
         withReport(id) { record ->
             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "ONextBox · ${record.packageName}")
+                putExtra(Intent.EXTRA_SUBJECT, "C优化 · ${record.packageName}")
                 putExtra(Intent.EXTRA_TEXT, record.report())
             }, resources.getString(R.string.app_errors_share)))
         }
@@ -198,7 +198,7 @@ internal fun AppErrorTrackingRoute(
                         val record = AppErrorRepository.detail(context, id) ?: error("Report deleted")
                         LogExport.prepare(context, record.report())
                     }
-                    exportLauncher.launch("ONextBox-error-$id.txt")
+                    exportLauncher.launch("C优化-error-$id.txt")
                 } catch (cancel: CancellationException) { throw cancel }
                 catch (_: Exception) {
                     pendingExport?.let { path -> withContext(Dispatchers.IO) { LogExport.discard(context, path) } }

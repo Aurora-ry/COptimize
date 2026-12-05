@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** Restores the CN branches of SpecialFeatureFragment (auxiliary features), not AccessibilitySettings. */
 internal object SettingsDomesticAuxiliaryHooker {
-    private const val TAG = "ONextBox-AuxiliarySettings"
+    private const val TAG = "C优化-AuxiliarySettings"
     private const val FRAGMENT = "com.oplus.settings.feature.spfunction.SpecialFeatureFragment"
     private val scopeDepth = ThreadLocal<Int>()
     private val controllers = Collections.synchronizedMap(WeakHashMap<Any, Boolean>())

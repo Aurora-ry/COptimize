@@ -39,7 +39,7 @@ import io.github.suqi8.coui.kmp.basic.Text
 import io.github.suqi8.coui.kmp.theme.COUITheme
 import kotlin.math.roundToInt
 
-/** NotiPanel(떠 있는 알림 패널) 설정 — ONextBox 디자인 */
+/** NotiPanel(떠 있는 알림 패널) 설정 — C优化 디자인 */
 @Composable
 internal fun NotiPanelPage() {
     val context = LocalContext.current

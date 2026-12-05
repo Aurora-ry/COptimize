@@ -43,9 +43,9 @@ internal object CouiPreferenceDividerHooker {
                     method.declaringClass.declaredMethods.filter { !Modifier.isAbstract(it.modifiers) }.forEach {
                         runCatching { ModernHookRuntime.requireModule().deoptimize(it) }
                     }
-                }.onFailure { HookLog.w("ONextBox-CouiDividers", "Preference divider unavailable: ${method.declaringClass.name}", it) }
+                }.onFailure { HookLog.w("C优化-CouiDividers", "Preference divider unavailable: ${method.declaringClass.name}", it) }
             }
-        }.onFailure { HookLog.w("ONextBox-CouiDividers", "Preference divider discovery unavailable", it) }
+        }.onFailure { HookLog.w("C优化-CouiDividers", "Preference divider discovery unavailable", it) }
     }
 }
 

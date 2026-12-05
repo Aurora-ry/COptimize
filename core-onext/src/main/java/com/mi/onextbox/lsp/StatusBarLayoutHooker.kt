@@ -18,7 +18,7 @@ import java.lang.reflect.Constructor
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object StatusBarLayoutHooker {
-    private const val TAG = "ONextBox-StatusBarLayout"
+    private const val TAG = "C优化-StatusBarLayout"
     private const val ICON_LIST = "com.android.systemui.statusbar.phone.ui.StatusBarIconList"
     private const val PADDING_PROVIDER = "com.oplus.systemui.statusbar.phone.StatusBarPaddingProvider"
     private const val GET_HOME_PADDING = "getHomeStatusBarLeftRightPadding"

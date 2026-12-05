@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 // These hooks execute only inside Android 16+ SystemUI. The module app's minSdk is not the host API.
 @SuppressLint("NewApi", "StaticFieldLeak")
 object SystemUiHooker {
-    private const val TAG = "ONextBox-LSP"
+    private const val TAG = "C优化-LSP"
     private const val SYSTEM_UI_RESOURCE_PACKAGE = "com.android.systemui"
     private const val ALWAYS_SHOW_DATA_RAT_ICON_RESOURCE = "always_show_data_rat_icon_bool"
     private const val APP_FEATURE_PROVIDER_CLASS =

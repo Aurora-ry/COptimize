@@ -5,7 +5,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import io.github.libxposed.api.XposedInterface
 
 internal object SystemRootDetectionHooker {
-    private const val TAG = "ONextBox-SystemRoot"
+    private const val TAG = "C优化-SystemRoot"
 
     fun hookSystemServer(loader: ClassLoader) {
         val key = "$TAG@${System.identityHashCode(loader)}:"

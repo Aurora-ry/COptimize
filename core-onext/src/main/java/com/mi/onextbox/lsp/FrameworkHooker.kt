@@ -11,7 +11,7 @@ import io.github.libxposed.api.XposedInterface
 import java.lang.reflect.Method
 
 object FrameworkHooker {
-    private const val TAG = "ONextBox-LSP"
+    private const val TAG = "C优化-LSP"
     private const val CLS_BUBBLE_EXTRACTOR = "com.android.server.notification.BubbleExtractor"
     private const val CLS_NOTIFICATION_RECORD = "com.android.server.notification.NotificationRecord"
     private const val CLS_PREFERENCES_HELPER = "com.android.server.notification.PreferencesHelper"

@@ -21,7 +21,7 @@ internal data class DiagnosticEvent(val time: Long, val generation: Long, val pr
 internal object DiagnosticRepository {
     fun events(context: Context): List<DiagnosticEvent> {
         val lines = if (readCachedRootAccessInfo(context)?.state == RootAccessState.Granted) {
-            val result = Shell.cmd("logcat -d -v raw -t 3000 -s ONextBox-Diag:I '*:S'").exec()
+            val result = Shell.cmd("logcat -d -v raw -t 3000 -s C优化-Diag:I '*:S'").exec()
             check(result.isSuccess) { context.getString(R.string.diag_read_failed) }
             result.out
         } else RuntimeDiagnostics.localEvents.snapshot()

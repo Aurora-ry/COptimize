@@ -15,7 +15,7 @@ import java.util.IdentityHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
 internal object GameAssistantCurrentHooker {
-    private const val TAG = "ONextBox-GameAssistant"
+    private const val TAG = "C优化-GameAssistant"
     private val musicScope = ThreadLocal<Boolean>()
     private data class BookmarkGuard(val list: Any, var reads: Int = 0)
     private val bookmarkGuard = ThreadLocal<BookmarkGuard>()

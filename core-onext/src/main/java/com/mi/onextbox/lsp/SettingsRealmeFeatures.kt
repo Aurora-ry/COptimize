@@ -65,7 +65,7 @@ internal object SettingsRealmeFeatures {
         private val faceMode = SettingsRealmeFaceMode()
         private var preferences: SharedPreferences? = null
         private var retired = false
-        private val prefix = "ONextBox-Realme@${System.identityHashCode(loader)}:"
+        private val prefix = "C优化-Realme@${System.identityHashCode(loader)}:"
         private val classes = mapOf(
             "feature.sound.SoundSettingsFragment" to listOf(
                 "feature.sound.multiappvolume.MultiAppVolumeAdjustmentPreferenceController" to "multi_app_volume",
@@ -116,12 +116,12 @@ internal object SettingsRealmeFeatures {
                         override fun beforeHookedMethod(param: MethodHookParam) {
                             if (retired || !active(feature) || rawBrightnessCheck.get() == true) return
                             runCatching { result() }.onFailure {
-                                HookLog.w("ONextBox-Realme", "Could not resolve ${feature.name} entry", it)
+                                HookLog.w("C优化-Realme", "Could not resolve ${feature.name} entry", it)
                             }.getOrNull()?.let { param.result = it }
                         }
                     })
                     deoptimize(method)
-                }.onFailure { HookLog.w("ONextBox-Realme", "Entry unavailable: ${feature.name}", it) }
+                }.onFailure { HookLog.w("C优化-Realme", "Entry unavailable: ${feature.name}", it) }
             }
             install(SettingsRealmeFeature.AppVolume, "feature.sound.multiappvolume.MultiAppVolumeAdjustmentPreferenceController", "getAvailabilityStatus") {
                 availability(primaryUser())
@@ -142,7 +142,7 @@ internal object SettingsRealmeFeatures {
                     }
                 })
                 deoptimize(remove)
-            }.onFailure { HookLog.w("ONextBox-Realme", "App-volume parent-group retention unavailable", it) }
+            }.onFailure { HookLog.w("C优化-Realme", "App-volume parent-group retention unavailable", it) }
             install(SettingsRealmeFeature.DirectionalSound, "feature.sound.controller.DirectionalTransmitController", "isSupportDirectionalTransmit") {
                 true
             }
@@ -163,7 +163,7 @@ internal object SettingsRealmeFeatures {
                         if (retired) return
                         runCatching { brightnessAvailability(active(SettingsRealmeFeature.BrightnessRange), ::rawBrightness) }
                             .onSuccess { param.result = it }
-                            .onFailure { HookLog.w("ONextBox-Realme", "Brightness visibility refresh failed", it) }
+                            .onFailure { HookLog.w("C优化-Realme", "Brightness visibility refresh failed", it) }
                     }
                 })
                 deoptimize(available)
@@ -178,7 +178,7 @@ internal object SettingsRealmeFeatures {
                         }
                     }
                 })
-            }.onFailure { HookLog.w("ONextBox-Realme", "Brightness cache adaptation unavailable", it) }
+            }.onFailure { HookLog.w("C优化-Realme", "Brightness cache adaptation unavailable", it) }
             classes.forEach { (name, _) ->
                 runCatching {
                     val fragment = type(name)
@@ -189,7 +189,7 @@ internal object SettingsRealmeFeatures {
                         }
                     })
                     fragment.declaredMethods.filter { it.name in setOf("onCreate", "onResume", "createPreferenceControllers", "initIncreaseBrightnessRangePreference") }.forEach(::deoptimize)
-                }.onFailure { HookLog.w("ONextBox-Realme", "Page refresh unavailable: $name", it) }
+                }.onFailure { HookLog.w("C优化-Realme", "Page refresh unavailable: $name", it) }
             }
             for (name in (classes.values.flatten().map { it.first } + "feature.display.SettingsBrightnessPreference")) {
                 runCatching { type(name).declaredMethods.forEach(::deoptimize) }
@@ -257,7 +257,7 @@ internal object SettingsRealmeFeatures {
                     }
                     if (key == "lab_double_ear") Reflect.callMethod(controller, "checkEnable")
                 }
-            }.onFailure { HookLog.w("ONextBox-Realme", "Native entry refresh failed", it) }
+            }.onFailure { HookLog.w("C优化-Realme", "Native entry refresh failed", it) }
         }
         private fun deoptimize(method: Method) {
             runCatching { ModernHookRuntime.requireModule().deoptimize(method) }
@@ -273,7 +273,7 @@ internal object SettingsRealmeFeatures {
                         runCatching {
                             val context = Reflect.getObjectField(param.thisObject ?: return, "mContext") as? Context ?: return
                             if (labAvailable(context)) param.result = 0
-                        }.onFailure { HookLog.w("ONextBox-Realme", "Laboratory visibility unavailable", it) }
+                        }.onFailure { HookLog.w("C优化-Realme", "Laboratory visibility unavailable", it) }
                     }
                 })
                 val support = controller.getDeclaredMethod("getAvailabilitySupport", Context::class.java)
@@ -297,7 +297,7 @@ internal object SettingsRealmeFeatures {
                 deoptimize(status)
                 deoptimize(support)
                 controller.declaredMethods.forEach(::deoptimize)
-            }.onFailure { HookLog.w("ONextBox-Realme", "Laboratory adaptation unavailable", it) }
+            }.onFailure { HookLog.w("C优化-Realme", "Laboratory adaptation unavailable", it) }
         }
 
         private fun installMultipleFaces() {
@@ -368,7 +368,7 @@ internal object SettingsRealmeFeatures {
                     restore = faceMode::restore,
                 )
                 HotReloadLifecycle.afterCommit { faceMode.restore(HotReloadLifecycle.restoredState("settings:realme-face-mode")) }
-            }.onFailure { HookLog.w("ONextBox-Realme", "Multiple-face adaptation unavailable", it) }
+            }.onFailure { HookLog.w("C优化-Realme", "Multiple-face adaptation unavailable", it) }
         }
     }
 }

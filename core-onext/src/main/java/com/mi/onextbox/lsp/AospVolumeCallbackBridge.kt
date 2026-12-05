@@ -39,7 +39,7 @@ internal object AospVolumeCallbackBridge {
         val methods = AospVolumeCallbackMethods.bridgeTargets(callbacks, state, producer, dispatcher)
         if (methods.isEmpty()) {
             installed = true
-            HookLog.i("ONextBox-AospVolume", "Native volume callbacks already compatible")
+            HookLog.i("C优化-AospVolume", "Native volume callbacks already compatible")
             return
         }
         val callbackMap = dispatcher.getDeclaredField("mCallbackMap").apply { isAccessible = true }
@@ -48,7 +48,7 @@ internal object AospVolumeCallbackBridge {
         val failed = AtomicBoolean()
         fun reportFailure(error: Throwable) {
             if (failed.compareAndSet(false, true)) {
-                HookLog.i("ONextBox-AospVolume", "Native volume state delivery failed: $error")
+                HookLog.i("C优化-AospVolume", "Native volume state delivery failed: $error")
             }
         }
         methods.forEach { method ->
@@ -71,7 +71,7 @@ internal object AospVolumeCallbackBridge {
                                             runCatching {
                                                 update.invoke(target, snapshot)
                                                 if (delivered.compareAndSet(false, true)) {
-                                                    HookLog.i("ONextBox-AospVolume", "Native volume live state delivered")
+                                                    HookLog.i("C优化-AospVolume", "Native volume live state delivered")
                                                 }
                                             }.onFailure(::reportFailure)
                                         }
@@ -85,7 +85,7 @@ internal object AospVolumeCallbackBridge {
         }
         installed = true
         // Initial-state delivery already invokes the one-argument callback on this ROM.
-        HookLog.i("ONextBox-AospVolume", "Native volume dispatcher bridge ready: ${methods.map { it.parameterCount }} arguments")
+        HookLog.i("C优化-AospVolume", "Native volume dispatcher bridge ready: ${methods.map { it.parameterCount }} arguments")
     }
 
     internal fun shouldForward(nativeProducer: Boolean, hasState: Boolean) = nativeProducer && hasState

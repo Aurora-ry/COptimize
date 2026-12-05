@@ -33,7 +33,7 @@ internal fun formatLspFrameworkVersion(
 
 /** Live framework queries, shared with preference synchronization. */
 object LspFrameworkService {
-    private const val TAG = "ONextBox-XposedService"
+    private const val TAG = "C优化-XposedService"
     private val serviceLock = Any()
 
     @Volatile

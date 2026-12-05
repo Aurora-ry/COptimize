@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /** Small-window appearance and safe positioning, independent of task, audio and freeze policies. */
 internal object SmallWindowHooker {
-    private const val TAG = "ONextBox-SmallWindow"
+    private const val TAG = "C优化-SmallWindow"
     private val styles = WeakHashMap<FrameLayout, AnimatedStyle>()
     private val nativeDepths = WeakHashMap<View, Int>()
     private val observedLayouts = WeakHashMap<FrameLayout, View.OnLayoutChangeListener>()

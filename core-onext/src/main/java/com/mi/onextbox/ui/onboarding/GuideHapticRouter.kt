@@ -15,7 +15,7 @@ import android.util.Log
 
 /** All page handoffs, service callbacks and fallback vibrations are ordered on one looper. */
 internal class GuideHapticRouter private constructor(private val context: Context) {
-    private val handler = Handler(HandlerThread("ONextBox-GuideHaptic").apply { start() }.looper)
+    private val handler = Handler(HandlerThread("C优化-GuideHaptic").apply { start() }.looper)
     private val replies: Messenger = Messenger(Handler(handler.looper) { message ->
         val track = active
         if (track != null && track.sequence == message.arg1 && connection != null) {
@@ -155,7 +155,7 @@ internal class GuideHapticRouter private constructor(private val context: Contex
     }
 
     companion object {
-        private const val TAG = "ONextBox-GuideHaptic"
+        private const val TAG = "C优化-GuideHaptic"
         private var instance: GuideHapticRouter? = null
         @Synchronized fun get(context: Context): GuideHapticRouter =
             instance ?: GuideHapticRouter(context.applicationContext).also { instance = it }

@@ -25,7 +25,7 @@ import java.lang.reflect.Modifier
 // of the drawable: it reads this.color into the new FastBitmapDrawable. We fill this.color there
 // (before the constructor consumes it) using ColorOS's own ColorExtractor over the icon bitmap.
 internal object LauncherNotificationDotColorHooker {
-    private const val TAG = "ONextBox-LauncherDotColor"
+    private const val TAG = "C优化-LauncherDotColor"
     private const val OPLUS_DOT_RENDERER = "com.android.launcher3.icons.OplusDotRenderer"
     private const val BITMAP_INFO = "com.android.launcher3.icons.BitmapInfo"
     private const val COLOR_EXTRACTOR = "com.android.launcher3.icons.ColorExtractor"

@@ -18,7 +18,7 @@ internal object CameraPaletteHooker {
 
     fun camera(loader: ClassLoader) {
         if (!MediaUnlockSettings.enabledXposed(CameraPaletteSupport.OPTION)) return
-        val tag = "ONextBox-CameraPalette"
+        val tag = "C优化-CameraPalette"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val method = cameraTarget(loader)
@@ -59,7 +59,7 @@ internal object CameraPaletteHooker {
 
     fun gallery(loader: ClassLoader) {
         if (CameraPaletteSupport.options.none { it.startsWith("gallery_") && MediaUnlockSettings.enabledXposed(it) }) return
-        val tag = "ONextBox-GalleryPalette"
+        val tag = "C优化-GalleryPalette"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         runCatching {
             val targets = galleryTargets(loader)

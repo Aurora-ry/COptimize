@@ -15,7 +15,7 @@ import java.lang.reflect.Modifier
 import java.util.IdentityHashMap
 
 internal object KeyboardBottomLiftHooker {
-    private const val TAG = "ONextBox-KeyboardLift"
+    private const val TAG = "C优化-KeyboardLift"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val stateKey = "$TAG:state-v2@${System.identityHashCode(loader)}"

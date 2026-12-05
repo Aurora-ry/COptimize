@@ -29,11 +29,11 @@ internal object AospFingerprintHooker {
                 ModernReflect.setObjectField(owner, "imMobileDrawableHY", glyph)
                 val icon = ModernReflect.getObjectField(owner, "fpIcon") as? ImageView
                 if (icon?.drawable === original || icon?.drawable === previous) icon?.setImageDrawable(glyph)
-                if (applied.compareAndSet(false, true)) HookLog.i("ONextBox-AospFingerprint", "Native fingerprint glyph applied to the OEM sensor view")
+                if (applied.compareAndSet(false, true)) HookLog.i("C优化-AospFingerprint", "Native fingerprint glyph applied to the OEM sensor view")
             }
         })
         HotReloadLifecycle.register("aosp-fingerprint", canPrepare = { !applied.get() }, canReload = { !applied.get() })
-    }.onFailure { HookLog.w("ONextBox-AospFingerprint", "Native glyph adapter unavailable", it) }
+    }.onFailure { HookLog.w("C优化-AospFingerprint", "Native glyph adapter unavailable", it) }
 
     private class SizedGlyph(drawable: Drawable, private val size: Int) : DrawableWrapper(drawable) {
         override fun getIntrinsicWidth() = size

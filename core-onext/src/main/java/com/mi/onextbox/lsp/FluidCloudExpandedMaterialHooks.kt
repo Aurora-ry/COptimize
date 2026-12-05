@@ -36,7 +36,7 @@ internal class FluidCloudExpandedMaterialHooks(
         val params = Reflect.findClass("com.oplus.graphics.OplusBlurParam", loader)
             .getDeclaredMethod("setMaterialParams", Int::class.javaPrimitiveType,
                 FloatArray::class.java, FloatArray::class.java)
-        ModernHookRegistry.installFast("ONextBox-FluidMaterial:expanded:params", params, XposedInterface.Hooker { chain ->
+        ModernHookRegistry.installFast("C优化-FluidMaterial:expanded:params", params, XposedInterface.Hooker { chain ->
             val style = scope.current
             val blend = chain.getArg(1) as? FloatArray
             val mix = chain.getArg(2) as? FloatArray

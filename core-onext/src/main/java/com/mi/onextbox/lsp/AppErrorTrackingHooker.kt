@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 internal object AppErrorTrackingHooker {
-    private const val TAG = "ONextBox-AppErrors"
+    private const val TAG = "C优化-AppErrors"
     private val pending = AtomicInteger()
     private val workerLock = Any()
     private var worker: ThreadPoolExecutor? = null
@@ -109,7 +109,7 @@ internal object AppErrorTrackingHooker {
             synchronized(workerLock) {
                 val executor = worker ?: ThreadPoolExecutor(
                     1, 1, 10, TimeUnit.SECONDS, ArrayBlockingQueue(AppErrorRules.MAX_PENDING),
-                    { runnable -> Thread(runnable, "ONextBox-ErrorWriter").apply { isDaemon = true; priority = Thread.MIN_PRIORITY } },
+                    { runnable -> Thread(runnable, "C优化-ErrorWriter").apply { isDaemon = true; priority = Thread.MIN_PRIORITY } },
                     ThreadPoolExecutor.AbortPolicy(),
                 ).apply { allowCoreThreadTimeOut(true) }.also { worker = it }
                 executor.execute {

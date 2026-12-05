@@ -7,7 +7,7 @@ import kotlinx.coroutines.Deferred
 
 internal class FeatureSettingWriteQueue(
     private val executor: Executor = Executors.newSingleThreadExecutor { task ->
-        Thread(task, "ONextBox-FeatureSettings").apply { isDaemon = true }
+        Thread(task, "C优化-FeatureSettings").apply { isDaemon = true }
     },
 ) {
     fun enqueue(write: () -> Unit): Deferred<Unit> {

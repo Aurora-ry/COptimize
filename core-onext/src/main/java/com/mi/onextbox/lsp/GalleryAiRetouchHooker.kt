@@ -8,7 +8,7 @@ import java.lang.reflect.Method
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object GalleryAiRetouchHooker {
-    private const val TAG = "ONextBox-GalleryAI"
+    private const val TAG = "C优化-GalleryAI"
 
     fun hook(loader: ClassLoader, apkPath: String) {
         val prefix = "$TAG@${System.identityHashCode(loader)}:"

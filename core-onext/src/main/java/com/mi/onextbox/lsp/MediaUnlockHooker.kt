@@ -12,7 +12,7 @@ internal object MediaUnlockHooker {
     fun gallery(loader: ClassLoader, path: String) = hook(MediaUnlockCatalog.App.Gallery, loader, path)
 
     private fun hook(app: MediaUnlockCatalog.App, loader: ClassLoader, path: String) {
-        val tag = "ONextBox-${app.name}Unlock"
+        val tag = "C优化-${app.name}Unlock"
         val prefix = "$tag@${System.identityHashCode(loader)}:"
         val stateKey = "${prefix}targets"
         if (!MediaUnlockSettings.active(app) && DexTargetCache.restoredState(stateKey) == null) return

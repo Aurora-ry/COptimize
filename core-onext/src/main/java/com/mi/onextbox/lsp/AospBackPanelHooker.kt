@@ -19,7 +19,7 @@ import java.util.WeakHashMap
 import java.util.concurrent.atomic.AtomicReference
 
 internal object AospBackPanelHooker {
-    private const val TAG = "ONextBox-AospBackPanel"
+    private const val TAG = "C优化-AospBackPanel"
 
     private fun key(loader: ClassLoader): String = "$TAG@${System.identityHashCode(loader)}"
     fun visualStateKey(loader: ClassLoader): String = "${key(loader)}:state"

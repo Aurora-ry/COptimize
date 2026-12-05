@@ -35,15 +35,15 @@ internal class PixelClockBridge(private val hostLoader: ClassLoader) {
             val settings = copy.invoke(original, id, getSeed.invoke(original), getAxes.invoke(original))
             val clock = checkNotNull(provider.create.invoke(provider.instance, context, settings))
             check(controllerType.isInstance(clock)) { "Clock controller ABI mismatch" }
-            HookLog.i("ONextBox-AospClock", "Created $id using ${clock.javaClass.name}")
+            HookLog.i("C优化-AospClock", "Created $id using ${clock.javaClass.name}")
             clock
         } catch (error: Exception) {
             failed += id
-            HookLog.w("ONextBox-AospClock", "Clock $id unavailable; using the host clock", error)
+            HookLog.w("C优化-AospClock", "Clock $id unavailable; using the host clock", error)
             null
         } catch (error: LinkageError) {
             failed += id
-            HookLog.w("ONextBox-AospClock", "Clock $id ABI unavailable; using the host clock", error)
+            HookLog.w("C优化-AospClock", "Clock $id ABI unavailable; using the host clock", error)
             null
         }
     }

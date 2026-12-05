@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Filter presentation copies, never the task cache or ActivityTaskManager records. */
 internal object HideRecentAppsHooker {
-    private const val TAG = "ONextBox-HideRecentApps"
+    private const val TAG = "C优化-HideRecentApps"
     private const val TASK = "com.android.systemui.shared.recents.model.Task"
 
     fun hook(loader: ClassLoader) {

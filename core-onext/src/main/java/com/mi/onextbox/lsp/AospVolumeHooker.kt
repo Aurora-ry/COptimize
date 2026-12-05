@@ -7,7 +7,7 @@ import io.github.libxposed.api.XposedInterface
 import java.lang.reflect.Proxy
 
 internal object AospVolumeHooker {
-    private const val TAG = "ONextBox-AospVolume"
+    private const val TAG = "C优化-AospVolume"
     private val bypass = ThreadLocal.withInitial { false }
 
     fun hook(loader: ClassLoader) {
@@ -54,7 +54,7 @@ internal object AospVolumeHooker {
             if (isolateScope) installIsolatedScope()
             return Proxy.newProxyInstance(loader, arrayOf(dialogType)) { proxy, method, args ->
                 when (method.name) {
-                    "toString" -> "ONextBox Native Volume"
+                    "toString" -> "C优化 Native Volume"
                     "hashCode" -> System.identityHashCode(proxy)
                     "equals" -> proxy === args?.getOrNull(0)
                     "init" -> {
@@ -111,7 +111,7 @@ internal object AospVolumeHooker {
                     }
                     "hashCode" -> System.identityHashCode(proxy)
                     "equals" -> proxy === args?.getOrNull(0)
-                    else -> "ONextBox Volume Exception Handler"
+                    else -> "C优化 Volume Exception Handler"
                 }
             }
             val handler = type("kotlinx.coroutines.CoroutineExceptionHandlerKt")

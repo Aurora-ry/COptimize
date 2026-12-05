@@ -44,7 +44,7 @@ internal object ThemeNightResourcesHook {
             val prepare = Runnable {
                 if (!HotReloadLifecycle.isRetiring && enabled() && prepared.compareAndSet(false, true)) {
                     runCatching { ModernHookRuntime.requireModule().deoptimize(checkUpdate) }
-                        .onFailure { HookLog.w("ONextBox-Theme", "Unable to prepare theme updates", it) }
+                        .onFailure { HookLog.w("C优化-Theme", "Unable to prepare theme updates", it) }
                 }
             }
             val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -66,6 +66,6 @@ internal object ThemeNightResourcesHook {
             prepare.run()
             HotReloadLifecycle.afterCommit(::activate)
             installed = true
-        }.onFailure { HookLog.w("ONextBox-Theme", "Night theme resource hook unavailable", it) }
+        }.onFailure { HookLog.w("C优化-Theme", "Night theme resource hook unavailable", it) }
     }
 }

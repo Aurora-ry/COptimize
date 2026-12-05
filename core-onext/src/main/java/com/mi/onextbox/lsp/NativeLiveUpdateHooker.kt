@@ -34,7 +34,7 @@ internal object NativeLiveUpdatePolicy {
 }
 
 internal object NativeLiveUpdateHooker {
-    private const val TAG = "ONextBox-NativeLiveUpdate"
+    private const val TAG = "C优化-NativeLiveUpdate"
     private const val PREFIX = "$TAG:"
     private const val STATE = "systemui:native-live-update"
     private const val BASE = "com.oplus.systemui.statusbar."
@@ -319,7 +319,7 @@ internal object NativeLiveUpdateHooker {
                 Reflect.callMethod(repo, "reInitLiveAlert")
                 val collection = Reflect.getObjectField(repo, "notifCollection") ?: return@let
                 // Re-run the existing pipeline, preserving privacy, dismissal and user filters.
-                Reflect.callMethod(collection, "dispatchEventsAndRebuildList", "ONextBox native Live Update mode", false)
+                Reflect.callMethod(collection, "dispatchEventsAndRebuildList", "C优化 native Live Update mode", false)
             }
             if (enabled) controllers.keys.toList().forEach { owner ->
                 (Reflect.getObjectField(owner, "capsulePluginContainer") as? View)?.rootView?.let(::checkNativeHost)

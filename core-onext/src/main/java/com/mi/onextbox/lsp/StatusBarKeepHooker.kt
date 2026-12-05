@@ -7,7 +7,7 @@ import java.lang.reflect.Executable
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object StatusBarKeepHooker {
-    private const val TAG = "ONextBox-StatusBarKeep"
+    private const val TAG = "C优化-StatusBarKeep"
     private const val VM = "com.android.systemui.statusbar.pipeline.shared.ui.viewmodel.HomeStatusBarViewModelImpl"
 
     private val targets = listOf(

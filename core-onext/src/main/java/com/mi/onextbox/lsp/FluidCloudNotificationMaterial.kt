@@ -320,7 +320,7 @@ internal class FluidCloudNotificationMaterial(
             }
             return currentManager?.let { Reflect.callMethod(it, "getMixConfig", notificationCard, selection) }
                 ?: Reflect.callMethod(params, "normalCardPlatformMixConfig", selection,
-                    currentManager?.let { Reflect.callMethod(it, "useMotionBlur") == true } ?: false, "ONextBox Fluid Cloud")
+                    currentManager?.let { Reflect.callMethod(it, "useMotionBlur") == true } ?: false, "C优化 Fluid Cloud")
         }
 
         fun update(config: Any, context: Context, radius: Float, weight: Float, key: FluidCloudMaterialRules.StyleKey) {

@@ -37,7 +37,7 @@ import org.json.JSONObject
 
 internal object SoftLightGlassHooker {
     private const val STATE = "soft-light:host-programs"
-    private const val TAG = "ONextBox-SoftLight"
+    private const val TAG = "C优化-SoftLight"
     private const val MATERIAL_REQUEST = "// onbMaterial\n"
     private const val KEYGUARD_REQUEST = "// onbKeyguardMaterial\n"
     private var session: Session? = null
@@ -272,7 +272,7 @@ internal object SoftLightGlassHooker {
                     if (config.isFile && config.length() in 1..65536) {
                         val policy = JSONObject(config.readText())
                         if (policy.optString("name") == packageName && policy.optInt("enable") == 1) {
-                            android.os.Trace.beginSection("ONextBox QS pipeline cache")
+                            android.os.Trace.beginSection("C优化 QS pipeline cache")
                             try {
                                 if (QsPipelineCache.prepare(directory, policy.optLong("maxValueSize")))
                                     logOnce("retained previous shader cache and requested a fresh Vulkan pipeline cache")

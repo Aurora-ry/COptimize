@@ -15,7 +15,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect as XposedHelpers
 import java.util.concurrent.ConcurrentHashMap
 
 internal object SecurityPermissionHooker {
-    private const val TAG = "ONextBox-PermissionManager"
+    private const val TAG = "C优化-PermissionManager"
     private const val PACKAGE = "com.oplus.securitypermission"
     private val loaders = ConcurrentHashMap.newKeySet<Int>()
 

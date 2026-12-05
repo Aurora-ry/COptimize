@@ -6,7 +6,7 @@ import com.mi.onextbox.ui.layout.ColorOs17BottomNavigationBar
 import io.github.suqi8.coui.kmp.basic.NavigationItem
 
 /**
- * 外壳用的底部导航：直接复用 ONextBox 的 ColorOs17BottomNavigationBar（它是 internal，
+ * 外壳用的底部导航：直接复用 C优化 的 ColorOs17BottomNavigationBar（它是 internal，
  * 只能在 core-onext 内部调用，所以在这里包一层给 app 用），顺序与 O 一致：功能 · 首页 · 关于。
  */
 @Composable

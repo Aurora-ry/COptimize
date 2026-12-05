@@ -7,7 +7,7 @@
     <string name="feature_search_results">搜索结果（%1$d）</string>
     <string name="feature_search_empty">未找到相关功能</string>
     <string name="feature_search_empty_summary">试试其他关键词</string>
-    <string name="app_name">ONextBox</string>
+    <string name="app_name">C优化</string>
     <string name="xposed_description">一个 COUI 风格的 OPlus 系统自定义工具箱</string>
 
 <string name="tab_home">首页</string>
@@ -71,7 +71,7 @@
     <string name="config_clear_success">配置已恢复为默认值</string>
     <string name="config_clear_partial_success">本地配置已清除，但部分系统状态未能重置</string>
     <string name="config_clear_failed">清除配置失败：%1$s</string>
-    <string name="about_author_info_title">MiToverG</string>
+    <string name="about_author_info_title">C优化项目组</string>
     <string name="about_author_info_summary">作者</string>
     <string name="about_github_title">GitHub 仓库</string>
     <string name="about_github_summary">查看源码、版本发布、问题反馈与开发进度</string>
@@ -440,13 +440,13 @@
     <string name="update_build_type_release">Release</string>
     <string name="update_build_type_debug">Debug</string>
     <string name="update_notification_channel_name">软件更新</string>
-    <string name="update_notification_channel_description">发现 ONextBox 新版本时发送通知提醒</string>
+    <string name="update_notification_channel_description">发现 C优化 新版本时发送通知提醒</string>
     <string name="update_notification_title">发现新版本</string>
-    <string name="update_notification_body">ONextBox %1$s 已发布，点击查看更新内容</string>
-    <string name="update_prompt_body">ONextBox %1$s 已发布</string>
+    <string name="update_notification_body">C优化 %1$s 已发布，点击查看更新内容</string>
+    <string name="update_prompt_body">C优化 %1$s 已发布</string>
     <string name="update_prompt_open">查看更新</string>
     <string name="setting_launch_update_prompt">启动时提醒更新</string>
-    <string name="setting_launch_update_prompt_summary">每次启动 ONextBox 时检查更新，发现新版本后弹窗提醒</string>
+    <string name="setting_launch_update_prompt_summary">每次启动 C优化 时检查更新，发现新版本后弹窗提醒</string>
     <string name="update_notification_action">下载并安装</string>
     <string name="update_checking">正在检查更新</string>
     <string name="update_available">发现新版本</string>
@@ -486,20 +486,20 @@
     <string name="feature_mobile_network_hide_smart_cloud_acceleration_summary">从移动网络页面隐藏智慧云加速</string>
     <!-- Initial activation -->
     <string name="onboarding_welcome_first">你好\nHello</string>
-    <string name="onboarding_welcome_second">ONextBox 17\n已焕然一新</string>
+    <string name="onboarding_welcome_second">C优化 17\n已焕然一新</string>
     <string name="onboarding_get_started">开始使用</string>
     <string name="onboarding_language_title">选择语言</string>
-    <string name="onboarding_language_summary">选择激活流程和 ONextBox 使用的语言</string>
+    <string name="onboarding_language_summary">选择激活流程和 C优化 使用的语言</string>
     <string name="onboarding_appearance_title">界面与主题</string>
-    <string name="onboarding_appearance_summary">选择 ONextBox 的主题模式</string>
+    <string name="onboarding_appearance_summary">选择 C优化 的主题模式</string>
     <string name="onboarding_appearance_theme_note">主题仅影响激活后的应用外观。更多外观选项可在「%1$s → %2$s」中调整</string>
     <string name="onboarding_migration_title">迁移你的设置</string>
-    <string name="onboarding_migration_summary">从 ONextBox 配置备份恢复，或作为新应用继续设置</string>
+    <string name="onboarding_migration_summary">从 C优化 配置备份恢复，或作为新应用继续设置</string>
     <string name="onboarding_migration_preview_source">旧设备备份</string>
-    <string name="onboarding_migration_preview_target">ONextBox</string>
-    <string name="onboarding_migration_preview_a11y">正在将设置传输到 ONextBox</string>
+    <string name="onboarding_migration_preview_target">C优化</string>
+    <string name="onboarding_migration_preview_a11y">正在将设置传输到 C优化</string>
     <string name="onboarding_migration_import_action">导入配置</string>
-    <string name="onboarding_migration_import_summary">从此设备选择 ONextBox JSON 备份</string>
+    <string name="onboarding_migration_import_summary">从此设备选择 C优化 JSON 备份</string>
     <string name="onboarding_migration_importing">正在导入…</string>
     <string name="onboarding_migration_imported">配置已导入</string>
     <string name="onboarding_migration_imported_summary">恢复的选项将在激活完成后应用</string>
@@ -514,7 +514,7 @@
     <string name="onboarding_view_details">查看详情</string>
     <string name="onboarding_required">必选</string>
     <string name="onboarding_background_updates_title">允许后台检查更新</string>
-    <string name="onboarding_background_updates_summary">可选。ONextBox 会访问 GitHub API 获取更新信息；关闭后仍可手动检查</string>
+    <string name="onboarding_background_updates_summary">可选。C优化 会访问 GitHub API 获取更新信息；关闭后仍可手动检查</string>
     <string name="onboarding_agreement_terms_title">使用条款与高风险功能声明</string>
     <string name="onboarding_agreement_terms_check">我已阅读并同意《使用条款与风险声明》</string>
     <string name="onboarding_agreement_terms_summary">理解修改系统设置和应用行为可能产生的风险</string>
@@ -529,32 +529,32 @@
     <string name="onboarding_agreement_esim_summary">严禁用于电诈、身份冒用、非法写卡或未授权访问</string>
     <string name="onboarding_agreement_licenses_title">开源软件与许可证声明</string>
     <string name="onboarding_agreement_licenses_check">我已查看《开源软件与许可证声明》</string>
-    <string name="onboarding_agreement_licenses_summary">ONextBox 与第三方组件分别依照各自许可证提供</string>
+    <string name="onboarding_agreement_licenses_summary">C优化 与第三方组件分别依照各自许可证提供</string>
     <string name="onboarding_agreement_authorization_title">设备归属与使用资格确认</string>
     <string name="onboarding_agreement_authorization_check">我确认有权管理本设备及相关账户</string>
     <string name="onboarding_agreement_authorization_summary">仅确认你有权使用本机及相关账户，不会额外申请权限</string>
     <string name="onboarding_root_title">授予 Root 权限</string>
-    <string name="onboarding_root_summary">ONextBox 需要 Root 才能应用系统级功能并读取模块实时状态</string>
+    <string name="onboarding_root_summary">C优化 需要 Root 才能应用系统级功能并读取模块实时状态</string>
     <string name="onboarding_root_card_title">Root 权限</string>
     <string name="onboarding_root_idle">点击下方按钮申请并验证授权</string>
     <string name="onboarding_root_checking">正在等待 Root 管理器…</string>
     <string name="onboarding_root_granted">已授权 · %1$s</string>
-    <string name="onboarding_root_denied">尚未授权，请在 Root 管理器中允许 ONextBox 后重试</string>
+    <string name="onboarding_root_denied">尚未授权，请在 Root 管理器中允许 C优化 后重试</string>
     <string name="onboarding_request_root">申请 Root 权限</string>
     <string name="onboarding_lsp_title">启用 LSPosed 模块</string>
-    <string name="onboarding_lsp_summary">打开 LSPosed，启用 ONextBox 后返回此处，应用会自动重新检测</string>
+    <string name="onboarding_lsp_summary">打开 LSPosed，启用 C优化 后返回此处，应用会自动重新检测</string>
     <string name="onboarding_lsp_card_title">LSPosed</string>
     <string name="onboarding_lsp_checking">正在检测模块状态…</string>
     <string name="onboarding_lsp_enabled">已启用 · %1$s</string>
     <string name="onboarding_lsp_disabled">模块尚未启用</string>
     <string name="onboarding_open_lsposed">打开 LSPosed</string>
-    <string name="onboarding_lsposed_open_failed">无法打开 LSPosed 管理器，请手动打开并启用 ONextBox 后返回</string>
+    <string name="onboarding_lsposed_open_failed">无法打开 LSPosed 管理器，请手动打开并启用 C优化 后返回</string>
     <string name="onboarding_runtime_root">Root</string>
     <string name="onboarding_runtime_lsp">LSPosed</string>
     <string name="onboarding_runtime_ready">已就绪</string>
     <string name="onboarding_runtime_waiting">待完成</string>
     <string name="onboarding_complete_title">一切准备就绪</string>
-    <string name="onboarding_enter_app">进入 ONextBox</string>
+    <string name="onboarding_enter_app">进入 C优化</string>
     <string name="onboarding_save_failed">无法保存激活状态，请重试</string>
     <string name="onboarding_agreements_required">请先阅读并同意所有必需协议，再继续激活</string>
     <string name="feature_wallpapers_title">壁纸与个性化</string>
@@ -565,7 +565,7 @@
     <string name="feature_touch_rate_tip_title">提示</string>
     <string name="feature_touch_rate_device_notice">自动探测触控接口与原厂配置，目前仅在 X9U（OPPO Find X9 Ultra）实机验证过，未识别的接口保持只读</string>
     <string name="feature_touch_rate_loading">正在读取触控驱动…</string>
-    <string name="feature_touch_rate_root_required">请在 Root 管理器中授予 ONextBox 超级用户权限，再点击刷新，仅启用 LSPosed 模块不等于授予 Root 权限</string>
+    <string name="feature_touch_rate_root_required">请在 Root 管理器中授予 C优化 超级用户权限，再点击刷新，仅启用 LSPosed 模块不等于授予 Root 权限</string>
     <string name="feature_touch_rate_node_unsupported">尚未确认支持采样率档位接口，这不代表触摸屏本身不受支持</string>
     <string name="feature_touch_rate_hal_failed">无法访问触控接口或解析返回数据，请刷新重试，仍失败时可反馈诊断信息</string>
     <string name="feature_touch_rate_read_failed">接口已连接，但无法读取当前档位，暂不开放修改</string>
@@ -1600,7 +1600,7 @@
     <string name="diagnostics_delete_reports">清空崩溃记录</string>
     <string name="diagnostics_copy">复制完整信息</string>
     <string name="diagnostics_export">导出完整信息</string>
-    <string name="diagnostics_restart">重新打开 ONextBox</string>
+    <string name="diagnostics_restart">重新打开 C优化</string>
     <string name="diagnostics_loading">正在读取…</string>
     <string name="diagnostics_delete_confirm">删除本地保存的所有崩溃报告？</string>
     <string name="diagnostics_debug_section">调试与诊断</string>
@@ -1608,7 +1608,7 @@
     <string name="diagnostics_debug_summary">记录详细调试日志，并同步作用域日志配置；错误日志始终保留</string>
     <string name="diagnostics_crash_section">崩溃处理</string>
     <string name="diagnostics_intercept">App 崩溃拦截</string>
-    <string name="diagnostics_intercept_summary">保存 ONextBox 未捕获的 Java / Kotlin 异常并打开独立报告页；不包含原生崩溃和无响应</string>
+    <string name="diagnostics_intercept_summary">保存 C优化 未捕获的 Java / Kotlin 异常并打开独立报告页；不包含原生崩溃和无响应</string>
     <string name="diagnostics_collect">收集崩溃诊断信息</string>
     <string name="diagnostics_collect_summary">附加设备、系统、Root、框架、应用日志和线程堆栈；本地保留最近 20 份报告，不自动上传</string>
     <string name="diagnostics_demo">崩溃报告演示</string>
@@ -1841,7 +1841,7 @@
     <string name="notification_batch_silent">静默通知</string>
     <string name="notification_batch_live_activity">流体云实时活动</string>
     <string name="home_support_notice_title">系统支持范围调整公告</string>
-    <string name="home_support_notice_summary">即日起，ONextBox 仅支持 ColorOS 17，并终止对 ColorOS 16 的维护。后续不再提供 ColorOS 16 的新增适配及兼容性修复</string>
+    <string name="home_support_notice_summary">即日起，C优化 仅支持 ColorOS 17，并终止对 ColorOS 16 的维护。后续不再提供 ColorOS 16 的新增适配及兼容性修复</string>
     <string name="home_support_notice_dismiss">关闭且不再显示</string>
     <string name="game_assistant_temperature_title">性能面板显示温度</string>
     <string name="game_assistant_temperature_summary">将性能面板顶部的电量替换为原厂温度读数</string>
@@ -2364,7 +2364,7 @@
     <string name="diag_snapshot_missing">快照不存在</string>
     <string name="diag_diff_current_saved">%1$s\n当前：%2$s\n快照：%3$s</string>
     <string name="diag_default">默认</string>
-    <string name="diag_bundle_readme">ONextBox 诊断包\n%1$s\n常见敏感字段已过滤；请检查内容后再分享。进程记录来自有容量限制的系统日志，缺少记录不代表 Hook 失败。</string>
+    <string name="diag_bundle_readme">C优化 诊断包\n%1$s\n常见敏感字段已过滤；请检查内容后再分享。进程记录来自有容量限制的系统日志，缺少记录不代表 Hook 失败。</string>
     <string name="diag_environment_missing">环境快照暂不可用</string>
     <string name="diag_report_read_failed">报告读取失败</string>
     <string name="safe_saved">已保存；重启作用域或手机以完整应用</string>
@@ -2609,4 +2609,5 @@
     <string name="np_state_on">已开启</string>
     <string name="np_state_off">已关闭</string>
 </resources>
+
 

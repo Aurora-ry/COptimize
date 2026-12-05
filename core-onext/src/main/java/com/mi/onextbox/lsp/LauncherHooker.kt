@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** ColorOS launcher-only hooks. */
 object LauncherHooker {
-    private const val TAG = "ONextBox-Launcher"
+    private const val TAG = "C优化-Launcher"
     private const val LAUNCHER_CARD_VIEW_CLASS = "com.android.launcher3.card.LauncherCardView"
     private const val TITLE_CARD_VIEW_CLASS = "com.android.launcher3.card.TitleCardView"
     private const val GROUP_CARD_VIEW_CLASS =

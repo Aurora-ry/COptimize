@@ -6,7 +6,7 @@ import com.mi.onextbox.lsp.compat.ModernReflect
 import io.github.libxposed.api.XposedInterface
 
 internal object VolumeSafetyWarningHooker {
-    private const val TAG = "ONextBox-VolumeSafety"
+    private const val TAG = "C优化-VolumeSafety"
     private const val CALLBACK_CLASS =
         "com.oplus.systemui.volume.repository.OplusVolumeRepository\$mControllerCallbackH\$1"
 

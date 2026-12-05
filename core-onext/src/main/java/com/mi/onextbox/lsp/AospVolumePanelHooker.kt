@@ -30,13 +30,13 @@ internal object AospVolumePanelHooker {
                     val visibility = field(interactor, "visibilityInteractor")
                     runCatching { visibility.javaClass.getMethod("dismissDialog", Int::class.javaPrimitiveType).invoke(visibility, 5) }
                     true
-                }.getOrElse { HookLog.i("ONextBox-AospVolume", "Expanded panel route failed: $it"); false }
+                }.getOrElse { HookLog.i("C优化-AospVolume", "Expanded panel route failed: $it"); false }
                 if (opened) null else chain.proceed()
             })
         // The native click listener is small enough for ART to inline the ViewModel call.
         HostClassLookup.load("com.android.systemui.volume.dialog.settings.ui.binder.VolumeDialogSettingsButtonViewBinder\$bind\$4", false, loader)
             .getDeclaredMethod("onClick", View::class.java).let { ModernHookRuntime.requireModule().deoptimize(it) }
-    }.onFailure { HookLog.i("ONextBox-AospVolume", "Expanded panel adapter unavailable: $it") }
+    }.onFailure { HookLog.i("C优化-AospVolume", "Expanded panel adapter unavailable: $it") }
 
     private fun field(host: Any, name: String): Any = requireNotNull(host.javaClass.getDeclaredField(name)
         .apply { isAccessible = true }.get(host))

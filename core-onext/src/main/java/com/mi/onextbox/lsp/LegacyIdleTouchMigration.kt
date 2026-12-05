@@ -72,7 +72,7 @@ internal class LegacyIdleTouchMigration(owner: String, installedLegacyPick: Bool
             if (policy != null) cancelLegacyTimeout(policy, listener)
         }
         check(owned().isEmpty())
-        if (policy != null) runCatching { ModernReflect.callMethod(policy, "requestUpadate", "onextbox-165-idle") }
+        if (policy != null) runCatching { ModernReflect.callMethod(policy, "requestUpadate", "C优化-165-idle") }
     }
 
     private fun cancelLegacyTimeout(policy: Any, listener: Any) {

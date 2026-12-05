@@ -26,7 +26,7 @@ internal object HideScreenshotFloatingHooker {
             val pkg = info.getField("packageName")
             val method = utils.getDeclaredMethod(methodName, String::class.java, List::class.java)
             require(Modifier.isStatic(method.modifiers) && method.returnType == Array<SurfaceControl>::class.java)
-            ModernHookRegistry.installCompat("ONextBox-Capture:exclude-floating", method, object : ModernMethodHook() {
+            ModernHookRegistry.installCompat("C优化-Capture:exclude-floating", method, object : ModernMethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
                     if (!HideScreenshotFloatingSettings.enabledXposed() || param.throwable != null) return
                     val original = param.result as? Array<*> ?: return
@@ -47,7 +47,7 @@ internal object HideScreenshotFloatingHooker {
             ModernReflect.findClassIfExists(callerName, loader)?.declaredMethods?.filter { it.name == callerMethod }?.forEach {
                 runCatching { ModernHookRuntime.requireModule().deoptimize(it) }
             }
-            HookLog.i("ONextBox-Capture", "Floating-window layer exclusion installed")
-        }.onFailure { HookLog.w("ONextBox-Capture", "Floating-window exclusion unavailable; native screenshot retained", it) }
+            HookLog.i("C优化-Capture", "Floating-window layer exclusion installed")
+        }.onFailure { HookLog.w("C优化-Capture", "Floating-window exclusion unavailable; native screenshot retained", it) }
     }
 }
