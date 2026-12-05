@@ -28,10 +28,15 @@ import com.mi.onextbox.ui.settings.SettingsToggleRow
  * C优化整合页：LuckyTool + StatusC17 的条目，按 O 的卡片样式渲染。
  * category 与 core-onext 的 CoptExtraPages 分类顺序一致：
  * 0 状态栏/快捷开关，1 桌面/最近任务，2 系统界面/通知，3 系统设置/权限，4 锁屏/息屏，5 应用/游戏/相机
+ *
+ * inline = true 时以「追加到 O 详情页底部」的形式渲染：不显示搜索框，改为一个 C优化 分组标题。
  */
 @Composable
-fun CoptExtraPage(category: Int) {
+fun CoptExtraPage(category: Int, inline: Boolean = false) {
     if (category == 6) {
+        if (inline) {
+            SettingsSection("C优化 · 模块与自检")
+        }
         CoptModulePage()
         return
     }
@@ -54,15 +59,19 @@ fun CoptExtraPage(category: Int) {
     // 宿主页本身已经是可垂直滚动的 Column，这里必须用普通 Column，
     // 再套 LazyColumn 会因为无限高度约束直接抛 IllegalStateException。
     Column(modifier = Modifier.fillMaxWidth()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            singleLine = true,
-            label = { Text("搜索功能") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 4.dp),
-        )
+        if (inline) {
+            SettingsSection("C优化 · ${coptCategoryTitle(category)}")
+        } else {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                label = { Text("搜索功能") },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
         sections.forEach { (group, features) ->
             SettingsSection(coptGroupTitle(group))
             SettingsGroup {
@@ -75,7 +84,18 @@ fun CoptExtraPage(category: Int) {
                 }
             }
         }
+        CoptC17Section(category)
     }
+}
+
+private fun coptCategoryTitle(category: Int): String = when (category) {
+    0 -> "状态栏与快捷开关"
+    1 -> "桌面与最近任务"
+    2 -> "系统界面与通知"
+    3 -> "系统设置与权限"
+    4 -> "锁屏与息屏"
+    5 -> "应用、游戏与相机"
+    else -> "功能"
 }
 
 @Composable

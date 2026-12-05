@@ -13,6 +13,9 @@ import com.mi.onextbox.ui.settings.SettingsSection
 object CoptExtraPageHost {
     /** app 模块在 Application 启动时注入：参数为分类序号（见 [coptExtraCategoryIndex]）。 */
     var content: (@Composable (Int) -> Unit)? = null
+
+    /** 注入到 O 原生详情页底部的追加内容，参数为该页的 [FeaturePageMode]。 */
+    var inline: (@Composable (FeaturePageMode) -> Unit)? = null
 }
 
 internal val coptExtraModes: List<FeaturePageMode> = listOf(

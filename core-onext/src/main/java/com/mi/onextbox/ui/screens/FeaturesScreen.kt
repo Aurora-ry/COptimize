@@ -1113,21 +1113,6 @@ internal fun colorOs17FeatureMainPageModes(): List<FeaturePageMode> =
     colorOs17FeatureMainEntries().map { it.pageMode }
 
 private fun colorOs17FeatureMainEntries(): List<FeatureMainEntry> = buildList {
-        // C优化：LuckyTool / StatusC17 整合条目，分类方式与 O 一致
-        add(FeatureMainEntry(R.string.copt_ext_statusbar, emptyList(), FeaturePageMode.CoptExtStatusBar,
-            com.mi.onextbox.ui.common.AppIcons.WidgetsOutline))
-        add(FeatureMainEntry(R.string.copt_ext_launcher, emptyList(), FeaturePageMode.CoptExtLauncher,
-            com.mi.onextbox.ui.common.AppIcons.HomeOutline))
-        add(FeatureMainEntry(R.string.copt_ext_system, emptyList(), FeaturePageMode.CoptExtSystem,
-            com.mi.onextbox.ui.common.AppIcons.ToolsOutline))
-        add(FeatureMainEntry(R.string.copt_ext_settings, emptyList(), FeaturePageMode.CoptExtSettings,
-            com.mi.onextbox.ui.common.AppIcons.Tune))
-        add(FeatureMainEntry(R.string.copt_ext_lock, emptyList(), FeaturePageMode.CoptExtLock,
-            com.mi.onextbox.ui.common.AppIcons.LightMode))
-        add(FeatureMainEntry(R.string.copt_ext_apps, emptyList(), FeaturePageMode.CoptExtApps,
-            com.mi.onextbox.ui.common.AppIcons.Extension))
-        add(FeatureMainEntry(R.string.copt_ext_module, emptyList(), FeaturePageMode.CoptExtModule,
-            com.mi.onextbox.ui.common.AppIcons.ToolsFilled))
         add(
             FeatureMainEntry(
                 titleRes = R.string.section_system_desktop,
@@ -1922,6 +1907,8 @@ private fun FeatureSubPage(
         )
         FeaturePageMode.Main, FeaturePageMode.EnabledFeatures, FeaturePageMode.Updates -> Unit
     }
+    // C优化：把整合条目追加到 O 对应详情页的末尾，不再单开分类页。
+    CoptExtraPageHost.inline?.invoke(mode)
 }
 
 @Composable

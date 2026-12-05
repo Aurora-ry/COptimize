@@ -5,16 +5,18 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.net.Uri
 import com.copt.optimize.ui.CoptExtraPage
+import com.copt.optimize.ui.CoptInlineAppend
 import com.mi.onextbox.ui.screens.CoptExtraPageHost
 
 /**
- * 启动即执行：把整合层的功能页注册进 C优化 的界面路由（O 的功能页 → C优化 分类）。
+ * 启动即执行：把整合层的内容注入 O 的功能页（追加到详情页底部）。
  * 用 ContentProvider 是为了保证在任何一个 Activity 之前完成注入。
  */
 class CoptInitializer : ContentProvider() {
 
     override fun onCreate(): Boolean {
         CoptExtraPageHost.content = { category -> CoptExtraPage(category) }
+        CoptExtraPageHost.inline = { mode -> CoptInlineAppend(mode) }
         return true
     }
 
