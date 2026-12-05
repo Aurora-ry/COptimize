@@ -649,81 +649,93 @@ private fun BottomBar(tab: Int, onChange: (Int) -> Unit) {
 @Composable
 private fun ModulePage() {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var installed by remember { mutableStateOf(false) }
-    var version by remember { mutableStateOf("") }
-    var rootOk by remember { mutableStateOf(false) }
+    var snapshot by remember { mutableStateOf<dev.puitheme.RootPerformanceModule.Snapshot?>(null) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
 
-    fun refresh() {
-        scope.launch(Dispatchers.IO) {
-            val hasRoot = KsuModuleInstaller.isRootAvailable()
-            val isIn = if (hasRoot) KsuModuleInstaller.isInstalled() else false
-            val ver = if (isIn) KsuModuleInstaller.version() else ""
-            withContext(Dispatchers.Main) {
-                rootOk = hasRoot
-                installed = isIn
-                version = ver
-            }
+    fun run(action: dev.puitheme.RootPerformanceModule.Action) {
+        busy = true
+        dev.puitheme.RootPerformanceModule.submit(context, action) { result ->
+            busy = false
+            message = result.message
+            result.snapshot?.let { snapshot = it }
+            Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
         }
     }
 
-    LaunchedEffect(Unit) { refresh() }
+    LaunchedEffect(Unit) {
+        dev.puitheme.RootPerformanceModule.submit(
+            context,
+            dev.puitheme.RootPerformanceModule.Action.CHECK,
+        ) { result -> result.snapshot?.let { snapshot = it } }
+    }
+
+    val snap = snapshot
+    val rootOk = snap?.root ?: KsuModuleInstaller.isRootAvailable()
+    val installed = snap?.let { it.installed || it.pending } ?: false
+    val status = dev.puitheme.RootPerformanceModule.homeStatus(snap, busy, message.isNotBlank() && snap == null, null)
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
         item { AppHeader(0) }
-        item { SettingsSection("性能模块") }
+        item { SettingsSection("内置性能模块") }
         item {
             SettingsGroup {
                 SettingsCardRow(
-                    title = if (installed) "已安装 ${version.ifBlank { "" }}" else "未安装",
+                    title = "状态：$status",
                     summary = when {
-                        !rootOk -> "当前没有 root 授权，无法写入 /data/adb/modules"
+                        !rootOk -> "没有 root 授权，无法写入 /data/adb/modules"
                         busy -> "正在处理…"
                         message.isNotBlank() -> message
-                        else -> "随包内置，释放到 /data/adb/modules/copt_performance"
+                        snap != null -> buildString {
+                            append(snap.manager.ifBlank { "未知管理器" })
+                            if (snap.moduleVersion.isNotBlank()) append(" · 模块 v").append(snap.moduleVersion)
+                            append(" · 目标 /data/adb/modules/${KsuModuleInstaller.MODULE_ID}")
+                        }
+                        else -> "随包内置，安装时按需释放到 /data/adb/modules"
                     },
                     hasDividerBelow = true,
                 )
                 SettingsCardRow(
                     title = if (installed) "重新安装模块" else "安装模块",
-                    summary = "重启后生效",
+                    summary = "重启后生效，解包与权限由模块自己的脚本处理",
                     showArrow = true,
                     enabled = !busy,
-                    onClick = {
-                        busy = true
-                        scope.launch(Dispatchers.IO) {
-                            val result = KsuModuleInstaller.install(context)
-                            withContext(Dispatchers.Main) {
-                                busy = false
-                                message = result.message
-                                Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
-                            }
-                            refresh()
-                        }
-                    },
+                    hasDividerBelow = installed,
+                    onClick = { run(dev.puitheme.RootPerformanceModule.Action.INSTALL) },
                 )
                 if (installed) {
-                    SettingsDivider()
                     SettingsCardRow(
                         title = "移除模块",
-                        summary = "删除 /data/adb/modules/copt_performance",
+                        summary = "删除 /data/adb/modules/${KsuModuleInstaller.MODULE_ID}",
                         showArrow = true,
                         enabled = !busy,
-                        onClick = {
-                            busy = true
-                            scope.launch(Dispatchers.IO) {
-                                val result = KsuModuleInstaller.uninstall()
-                                withContext(Dispatchers.Main) {
-                                    busy = false
-                                    message = result.message
-                                    Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
-                                }
-                                refresh()
-                            }
-                        },
+                        hasDividerBelow = true,
+                        onClick = { run(dev.puitheme.RootPerformanceModule.Action.REMOVE) },
                     )
+                    SettingsCardRow(
+                        title = "立即优化一次",
+                        summary = "手动触发一次系统界面预编译，不等息屏与充电条件",
+                        showArrow = true,
+                        enabled = !busy,
+                        onClick = { run(dev.puitheme.RootPerformanceModule.Action.RUN) },
+                    )
+                }
+            }
+        }
+        if (snap != null && snap.installed) {
+            item { SettingsSection("模块运行情况") }
+            item {
+                SettingsGroup {
+                    SettingsCardRow(title = "本机状态", summary = snap.homeStatus(), hasDividerBelow = true)
+                    SettingsCardRow(title = "核对进度", summary = snap.verificationMessage(), hasDividerBelow = true)
+                    SettingsCardRow(
+                        title = "常驻缓存",
+                        summary = snap.cacheMessage(),
+                        hasDividerBelow = snap.errorMessage().isNotBlank(),
+                    )
+                    if (snap.errorMessage().isNotBlank()) {
+                        SettingsCardRow(title = "上次未完成的原因", summary = snap.errorMessage())
+                    }
                 }
             }
         }
@@ -750,14 +762,14 @@ private fun ModulePage() {
                     enabled = !busy,
                     onClick = {
                         busy = true
-                        scope.launch(Dispatchers.IO) {
+                        Thread {
                             val result = KsuModuleInstaller.restartSystemUi()
-                            withContext(Dispatchers.Main) {
+                            android.os.Handler(android.os.Looper.getMainLooper()).post {
                                 busy = false
                                 message = result.message
                                 Toast.makeText(context, result.message, Toast.LENGTH_SHORT).show()
                             }
-                        }
+                        }.start()
                     },
                 )
             }

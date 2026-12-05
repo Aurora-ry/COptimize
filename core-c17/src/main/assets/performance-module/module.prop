@@ -1,6 +1,6 @@
 id=c17_performance
-name=Status C17 附属模块
+name=C优化 性能模块
 version=2.3
 versionCode=14
-author=aiingjie
-description=待检查
+author=C优化
+description=随 C优化 一起安装：系统界面预编译、常驻缓存与一键重置

@@ -28,14 +28,14 @@ LuckyTool 与 ONextBox 的目录在构建前由 `docs/gen-catalog.ps1` 生成到
 
 ## 界面
 
-- 启动动画：渐变圆徽 + 「C优化」+ 一行说明这是三个模块的整合。
-- 主列表：搜索框、来源筛选、按「来源 · 作用范围」分组、每项显示中文标题与键名。
+- 启动动画：渐变圆徽 + 「C优化」+ 一行说明这是三个模块的整合；进首页后顶部是一张 ONextBox 风格的大色块主视觉卡。
+- 主列表：搜索框、来源筛选、按「来源 · 作用范围」分组；分组与行样式直接用 ONextBox 的 `SettingsSection` / `SettingsGroup` / `SettingsToggleRow` / `SettingsCardRow`，主题走它的 `COUITheme` + ColorOS 17 样式，分隔线用行内 `hasDividerBelow`。
 - 开关：写回对应模块偏好并 `commit()`，宿主进程下一次读取即生效。
-- 关于页：只留鸣谢（三个上游项目、作者、许可证）与本项目说明。
+- 关于页：整合说明、三条鸣谢（三个上游项目、作者、许可证）、许可与整合声明。
 
 ## 入口
 
-无 `LAUNCHER`。`CoptEntry` hook `com.android.settings.homepage.TopLevelSettings#onCreatePreferences`，在设置首页插入「C优化」条目进入本应用；同时拦截本进程内对 http / https / tg / mailto / market 等外部链接的跳转。
+桌面有图标可直接打开；同时也注册 LSPosed 的 `MODULE_SETTINGS` 类别，在 LSPosed 里点设置进同一个界面。`CoptEntry` hook `com.android.settings.homepage.TopLevelSettings#onCreatePreferences`，在设置首页插入「C优化」条目进入本应用；同时拦截本进程内对 http / https / tg / mailto / market 等外部链接的跳转。
 
 ## 重名功能怎么处理
 
@@ -45,7 +45,7 @@ LuckyTool 与 ONextBox 的目录在构建前由 `docs/gen-catalog.ps1` 生成到
 ## 交互与模块安装
 
 - 开关型条目直接切换；下拉型（Lucky `list` / C17 `options`）弹出单选项；数值型（Lucky `slider` / C17 `numeric`）弹出滑块；文本型弹出输入框。改动立刻写回对应模块的偏好。
-- 「模块」页把随包内置的 KernelSU / APatch 模块（`assets/performance-module`）释放到 `/data/adb/modules/copt_performance`：先解到应用缓存，再用 libsu 以 root 复制并 `chown 0:0`、`chmod 0755`，标记 `update`，重启后生效。页面上可安装、重装、移除，并显示是否已授权 root。
+- 「模块」页装的是 StatusC17 随包带的那个 KernelSU / APatch 附属模块（`core-c17` 的 `assets/performance-module`，模块 id `c17_performance`，显示名已改成「C优化 性能模块」）。安装、重装、移除、立即优化都调 `RootPerformanceModule.submit(...)`：它把资产打成 zip，用 root 解到 `/data/adb/modules/c17_performance`，顺手清掉旧的 `c17_resident_cache`，重启后由模块自己的 `service.sh` 接管。模块本体只有一份，不会出现「APK 里一份、模块目录里一份」版本对不上的情况。
 
 ## 构建
 
