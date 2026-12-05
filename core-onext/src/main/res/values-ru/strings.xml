@@ -2361,7 +2361,7 @@
     <string name="about_donation_fireworks">Фейерверк для вас</string>
     <string name="about_donation_responsible">Поддерживайте по средствам</string>
     <string name="about_donation_wechat_code">Код для пожертвований через WeChat</string>
-    <string name="about_donation_wechat_note">Отсканируйте код в WeChat. В примечании к платежу укажите имя или ник для списка участников.</string>
+    <string name="about_donation_wechat_note">Отсканируйте код в WeChat, чтобы поддержать C优化. Спасибо!</string>
     <string name="about_donation_instructions">Через Alipay (Китай) принимаются только красные конверты с кодовой фразой. Отправьте автору кодовую фразу и своё имя в личном сообщении.</string>
     <string name="about_donation_leaderboard">Список спонсоров</string>
     <string name="about_donation_leaderboard_loading">Загрузка списка спонсоров…</string>

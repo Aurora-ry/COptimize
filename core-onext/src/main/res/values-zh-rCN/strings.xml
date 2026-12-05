@@ -2405,7 +2405,7 @@
     <string name="about_donation_fireworks">送给你的烟花</string>
     <string name="about_donation_responsible">理性捐赠，量力而行</string>
     <string name="about_donation_wechat_code">微信赞赏码</string>
-    <string name="about_donation_wechat_note">请用微信扫码赞赏，并在备注中填写希望在捐赠榜上显示的名字或昵称</string>
+    <string name="about_donation_wechat_note">请用微信扫码赞赏，你的支持是持续更新的动力</string>
     <string name="about_donation_instructions">支付宝（中国）仅支持口令红包，请将口令和署名私信发给作者</string>
     <string name="about_donation_leaderboard">捐赠榜</string>
     <string name="about_donation_leaderboard_loading">正在读取捐赠榜…</string>

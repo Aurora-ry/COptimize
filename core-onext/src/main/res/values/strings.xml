@@ -2433,7 +2433,7 @@
     <string name="about_donation_fireworks">Fireworks for you</string>
     <string name="about_donation_responsible">Please give within your means</string>
     <string name="about_donation_wechat_code">WeChat appreciation code</string>
-    <string name="about_donation_wechat_note">Scan with WeChat. In the payment note, enter the name or nickname you would like on the supporters list.</string>
+    <string name="about_donation_wechat_note">Scan with WeChat to support C优化. Thank you!</string>
     <string name="about_donation_instructions">Alipay (China) only accepts passphrase red packets here. Send the passphrase and your name to the author in a private message.</string>
     <string name="about_donation_leaderboard">Supporters</string>
     <string name="about_donation_leaderboard_loading">Loading supporters…</string>

@@ -1,10 +1,8 @@
 package com.copt.optimize.ui
 
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -53,32 +51,27 @@ fun CoptExtraPage(category: Int) {
             .toList()
             .sortedWith(compareBy({ it.first }, { -it.second.size }))
     }
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 40.dp),
-    ) {
-        item(key = "search") {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                singleLine = true,
-                label = { Text("搜索功能") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-        }
+    // 宿主页本身已经是可垂直滚动的 Column，这里必须用普通 Column，
+    // 再套 LazyColumn 会因为无限高度约束直接抛 IllegalStateException。
+    Column(modifier = Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
+            label = { Text("搜索功能") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+        )
         sections.forEach { (group, features) ->
-            item(key = "title-$group") { SettingsSection(coptGroupTitle(group)) }
-            item(key = "rows-$group") {
-                SettingsGroup {
-                    features.forEachIndexed { index, feature ->
-                        CoptFeatureRow(
-                            feature = feature,
-                            hasDividerAbove = index > 0,
-                            hasDividerBelow = index < features.lastIndex,
-                        )
-                    }
+            SettingsSection(coptGroupTitle(group))
+            SettingsGroup {
+                features.forEachIndexed { index, feature ->
+                    CoptFeatureRow(
+                        feature = feature,
+                        hasDividerAbove = index > 0,
+                        hasDividerBelow = index < features.lastIndex,
+                    )
                 }
             }
         }

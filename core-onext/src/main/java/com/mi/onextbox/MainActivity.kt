@@ -76,6 +76,8 @@ import com.mi.onextbox.ui.onboarding.OnboardingPreferences
 import com.mi.onextbox.ui.onboarding.OnboardingAppearance
 import com.mi.onextbox.ui.onboarding.OnboardingScreen
 import com.mi.onextbox.ui.settings.AppUpdater
+import com.mi.onextbox.ui.settings.SponsorPromptDialog
+import com.mi.onextbox.ui.settings.SponsorPromptPrefs
 import com.mi.onextbox.ui.settings.UpdateNotificationScheduler
 
 private data class StartupRefreshState(
@@ -126,7 +128,9 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         handleLaunchIntent(intent)
         AppLogStore.i("App", "MainActivity onCreate")
+        val sponsorPromptDue = savedInstanceState == null && SponsorPromptPrefs.noteLaunch(this)
         setContent {
+            var sponsorPromptVisible by rememberSaveable { mutableStateOf(sponsorPromptDue) }
             val appearanceTransition = remember { AppAppearanceTransitionState() }
             val appearanceTransitionScope = rememberCoroutineScope()
             val onboardingAppearanceWriteLock = remember { kotlinx.coroutines.sync.Mutex() }
@@ -838,6 +842,14 @@ class MainActivity : ComponentActivity() {
                         )
                         }
                     }
+                    SponsorPromptDialog(
+                        show = sponsorPromptVisible && !onboardingVisible && onboardingCompleted,
+                        onDismiss = { sponsorPromptVisible = false },
+                        onDisable = {
+                            SponsorPromptPrefs.disable(this@MainActivity)
+                            sponsorPromptVisible = false
+                        },
+                    )
                 }
             }
         }

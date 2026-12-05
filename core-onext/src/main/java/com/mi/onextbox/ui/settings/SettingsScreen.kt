@@ -137,7 +137,6 @@ fun AboutSubRoute(
     }
     val showDownloadBar = pageMode == AboutPageMode.Update &&
         softwareUpdateState.availableUpdate != null
-    val donationLeaderboard = if (pageMode == AboutPageMode.Donation) rememberDonationLeaderboard() else null
     var downloadBarHeightPx by remember { mutableIntStateOf(0) }
     val downloadBarHeight = with(LocalDensity.current) { downloadBarHeightPx.toDp() }
 
@@ -162,12 +161,6 @@ fun AboutSubRoute(
                 if (pageMode == AboutPageMode.Update) {
                     SoftwareUpdateTopBarActions(
                         onOpenAutoUpdateSettings = onOpenUpdateSettings,
-                    )
-                }
-                if (donationLeaderboard != null) {
-                    ColorOsRefreshIconButton(
-                        contentDescription = stringResource(R.string.diagnostics_refresh),
-                        onClick = donationLeaderboard::refresh,
                     )
                 }
             },
@@ -222,9 +215,7 @@ fun AboutSubRoute(
                 AboutPageMode.UpdateReleaseNotes -> SoftwareUpdateReleaseNotesPage(softwareUpdateState, onOpenFeatureUpdates)
                 AboutPageMode.Contributors -> AboutContributorsPage()
                 AboutPageMode.References -> AboutReferencesPage()
-                AboutPageMode.Donation -> with(requireNotNull(donationLeaderboard)) {
-                    AboutDonationPage(records, refreshFailed)
-                }
+                AboutPageMode.Donation -> AboutDonationPage()
                 AboutPageMode.Logs -> Unit
                 AboutPageMode.Main -> Unit
             }

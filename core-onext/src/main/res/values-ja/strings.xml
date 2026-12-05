@@ -2356,7 +2356,7 @@
     <string name="about_donation_fireworks">あなたへの花火</string>
     <string name="about_donation_responsible">寄付は無理のない範囲で</string>
     <string name="about_donation_wechat_code">WeChat の寄付用コード</string>
-    <string name="about_donation_wechat_note">WeChat でコードを読み取り、支援者一覧に載せたい名前やニックネームを支払い時の備考欄に入力してください。</string>
+    <string name="about_donation_wechat_note">WeChat でコードを読み取って支援できます。ありがとうございます！</string>
     <string name="about_donation_instructions">Alipay（中国）での寄付は合言葉付きのお年玉のみ受け付けています。合言葉と掲載名を作者に個別メッセージでお送りください。</string>
     <string name="about_donation_leaderboard">寄付者一覧</string>
     <string name="about_donation_leaderboard_loading">寄付者一覧を読み込み中…</string>
