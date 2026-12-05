@@ -105,8 +105,36 @@ private val COPT_KEY_PAGE: Map<String, FeaturePageMode> = mapOf(
     "remove_power_menu_sos_button" to FeaturePageMode.SystemUiStatusBarPower,
 )
 
-fun coptPageOf(feature: Feature): FeaturePageMode =
-    COPT_KEY_PAGE[feature.key] ?: COPT_GROUP_PAGE[feature.group] ?: FeaturePageMode.SettingsApps
+fun coptPageOf(feature: Feature): FeaturePageMode {
+    COPT_KEY_PAGE[feature.key]?.let { return it }
+    return when (feature.group) {
+        // 安装/卸载相关的放安装器净化，其余应用详情项放设置·应用
+        "application" -> if (feature.title.hasAny("安装", "卸载", "APK", "ADB", "安装器", "安装包")) {
+            FeaturePageMode.AppInstaller
+        } else {
+            FeaturePageMode.SettingsApps
+        }
+        // 系统设置一大把，按内容拆到设置的四个详情页，避免一页堆 40 多条
+        "oplus_settings" -> when {
+            feature.title.hasAny("权限", "授权", "风险", "拦截", "隐私") ->
+                FeaturePageMode.SettingsPermissions
+            feature.title.hasAny("关于", "版本", "型号", "设备名称", "序列号", "参数") ->
+                FeaturePageMode.SettingsAboutDevice
+            feature.title.hasAny("区域", "国家", "谷歌", "Google", "海外", "国际", "本地化") ->
+                FeaturePageMode.SettingsRegion
+            else -> FeaturePageMode.SettingsAppearance
+        }
+        // 桌面：图标类进桌面·图标，布局类进桌面·布局
+        "launcher" -> if (feature.title.hasAny("图标", "网格", "名称", "大小", "角标", "抽屉", "文件夹")) {
+            FeaturePageMode.DesktopIcons
+        } else {
+            FeaturePageMode.DesktopLayout
+        }
+        else -> COPT_GROUP_PAGE[feature.group] ?: FeaturePageMode.SettingsApps
+    }
+}
+
+private fun String.hasAny(vararg words: String): Boolean = words.any { contains(it, true) }
 
 /** 注入到 O 详情页底部的追加内容。 */
 @Composable

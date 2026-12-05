@@ -71,7 +71,7 @@
     <string name="config_clear_success">配置已恢复为默认值</string>
     <string name="config_clear_partial_success">本地配置已清除，但部分系统状态未能重置</string>
     <string name="config_clear_failed">清除配置失败：%1$s</string>
-    <string name="about_author_info_title">C优化项目组</string>
+    <string name="about_author_info_title">Rane 和 Ai</string>
     <string name="about_author_info_summary">作者</string>
     <string name="about_github_title">GitHub 仓库</string>
     <string name="about_github_summary">查看源码、版本发布、问题反馈与开发进度</string>

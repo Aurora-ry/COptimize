@@ -1,4 +1,5 @@
 com.copt.optimize.lsp.CoptEntry
+com.mi.onextbox.lsp.OosLspModuleEntry
 dev.puitheme.StatusBarModule
 dev.puitheme.C17Module
-com.luckyzyx.luckytool.hook.Entry
+com.luckyzyx.luckytool.hook.MainHook

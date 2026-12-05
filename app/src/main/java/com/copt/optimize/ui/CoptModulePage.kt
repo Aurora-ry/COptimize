@@ -39,6 +39,14 @@ fun CoptModulePage() {
             }
         }.getOrDefault(0)
     }
+    // 真正决定“开关有没有效果”的是这条通道：模块与 LSPosed 框架的 service 没连上时，
+    // 写入只能落在本应用的本地配置里，宿主进程（系统界面/桌面等）读不到，表现就是点了没反应。
+    var serviceBound by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        serviceBound = runCatching {
+            com.luckyzyx.luckytool.ui.service.XposedServiceBridge.isAvailable
+        }.getOrDefault(false)
+    }
 
     // 宿主页已经是可滚动 Column，这里不再嵌套 LazyColumn / verticalScroll。
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -58,6 +66,16 @@ fun CoptModulePage() {
             SettingsCardRow(
                 title = "模块作用域",
                 summary = "已声明 $scopeCount 个应用，需在 LSPosed 中勾选后生效",
+                hasDividerAbove = true,
+                hasDividerBelow = true,
+            )
+            SettingsCardRow(
+                title = "配置同步通道",
+                summary = if (serviceBound) {
+                    "已连接 · 开关改动会直接推给宿主进程"
+                } else {
+                    "未连接 · 改动只写在本应用里，宿主读不到（在 LSPosed 启用「C优化」并勾选作用域后重启应用）"
+                },
                 hasDividerAbove = true,
             )
         }

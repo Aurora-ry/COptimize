@@ -188,5 +188,13 @@ private fun c17Write(context: Context, key: String, value: Any) {
         is String -> editor.putString(key, value)
         else -> return
     }
-    editor.apply()
+    editor.commit()
+    // C17 的宿主进程是靠 SettingsProvider 的变更通知刷新的：只写 prefs 不 notify，
+    // 开关看起来“存住了”但系统界面不会重新读。这里补一次通知，改动立刻生效。
+    runCatching {
+        context.contentResolver.notifyChange(
+            android.net.Uri.parse(StatusBarSettings.CONTENT_URI),
+            null,
+        )
+    }
 }

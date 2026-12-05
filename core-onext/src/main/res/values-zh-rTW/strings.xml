@@ -89,7 +89,7 @@
     <string name="config_clear_success">設定已恢復為預設值</string>
     <string name="config_clear_partial_success">本機設定已清除，但部分系統狀態未能重設</string>
     <string name="config_clear_failed">清除設定失敗：%1$s</string>
-    <string name="about_author_info_title">C优化项目组</string>
+    <string name="about_author_info_title">Rane 和 Ai</string>
     <string name="about_author_info_summary">作者</string>
     <string name="about_github_title">GitHub 儲存庫</string>
     <string name="about_github_summary">查看原始碼、版本發布、問題回饋與開發進度</string>

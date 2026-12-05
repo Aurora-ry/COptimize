@@ -108,7 +108,7 @@
     <string name="config_clear_success">Configuration restored to defaults</string>
     <string name="config_clear_partial_success">Local configuration cleared, but some system state could not be reset</string>
     <string name="config_clear_failed">Failed to clear configuration: %1$s</string>
-    <string name="about_author_info_title">C优化项目组</string>
+    <string name="about_author_info_title">Rane 和 Ai</string>
     <string name="about_author_info_summary">Author</string>
     <string name="about_github_title">GitHub repository</string>
     <string name="about_github_summary">View source code, releases, issues, and development progress</string>

@@ -32,28 +32,66 @@ import com.mi.onextbox.ui.settings.SettingsToggleRow
 fun CoptExtraPage(page: com.mi.onextbox.ui.screens.FeaturePageMode) {
     val context = LocalContext.current
     val all = remember { Catalog.load(context) }
-    val filtered = remember(all, page) { all.filter { coptPageOf(it) == page } }
+    // 只展示 LuckyTool 的条目：ONextBox 的 207 条本来就在 O 自己的页面里（同一套代码、同一套键名），
+    // 再复制一份只会出现重复开关，而且复制过来的键名和 O 实际读的键并不一致（点了没反应）。
+    val filtered = remember(all, page) {
+        all.filter { it.src == "L" && coptPageOf(it) == page }
+    }
     // 宿主页本身已经是可垂直滚动的 Column，这里必须用普通 Column，
     // 再套 LazyColumn 会因为无限高度约束直接抛 IllegalStateException。
     Column(modifier = Modifier.fillMaxWidth()) {
-        filtered.groupBy { it.group }.forEach { (group, features) ->
-            SettingsSection("C优化 · ${coptGroupTitle(group)}")
-            SettingsGroup {
-                features.forEachIndexed { index, feature ->
-                    CoptFeatureRow(
-                        feature = feature,
-                        hasDividerAbove = index > 0,
-                        hasDividerBelow = index < features.lastIndex,
-                    )
+        filtered.groupBy { coptSectionTitle(it) }
+            .toList()
+            .sortedBy { (title, _) -> COPT_SECTION_ORDER.indexOf(title).let { if (it < 0) 99 else it } }
+            .forEach { (title, features) ->
+                SettingsSection("C优化 · $title")
+                SettingsGroup {
+                    features.forEachIndexed { index, feature ->
+                        CoptFeatureRow(
+                            feature = feature,
+                            hasDividerAbove = index > 0,
+                            hasDividerBelow = index < features.lastIndex,
+                        )
+                    }
                 }
             }
-        }
         if (page == com.mi.onextbox.ui.screens.FeaturePageMode.Settings) {
             SettingsSection("C优化 · 模块与自检")
             CoptModulePage()
         }
     }
 }
+
+/** 页面以内的分段：条目多的分组再按内容拆开，避免一页糊成一大片开关。 */
+private fun coptSectionTitle(feature: Feature): String = when (feature.group) {
+    "oplus_settings" -> when {
+        feature.title.hasAny("状态栏", "通知", "锁屏") -> "系统设置 · 状态栏与通知"
+        feature.title.hasAny("动画", "过渡", "模糊") -> "系统设置 · 动画与模糊"
+        feature.title.hasAny("音量", "声音", "振动") -> "系统设置 · 声音"
+        feature.title.hasAny("显示", "亮度", "刷新率", "分辨率", "护眼") -> "系统设置 · 显示"
+        feature.title.hasAny("电源", "关机", "重启") -> "系统设置 · 电源"
+        feature.title.hasAny("WLAN", "WIFI", "WiFi", "蓝牙", "网络") -> "系统设置 · 网络"
+        else -> "系统设置 · 增强"
+    }
+    "application", "app" -> when {
+        feature.title.hasAny("分身", "多应用") -> "应用 · 应用分身"
+        feature.title.hasAny("自启动", "后台", "保活") -> "应用 · 后台与自启动"
+        feature.title.hasAny("语言") -> "应用 · 语言"
+        feature.title.hasAny("安装", "卸载", "APK", "ADB", "安装包") -> "应用 · 安装与卸载"
+        feature.title.hasAny("详情", "包名", "SDK", "版本", "复制") -> "应用 · 应用详情"
+        else -> "应用 · 增强"
+    }
+    else -> coptGroupTitle(feature.group)
+}
+
+private val COPT_SECTION_ORDER = listOf(
+    "系统设置 · 状态栏与通知", "系统设置 · 显示", "系统设置 · 动画与模糊", "系统设置 · 声音",
+    "系统设置 · 网络", "系统设置 · 电源", "系统设置 · 增强",
+    "应用 · 应用分身", "应用 · 后台与自启动", "应用 · 语言", "应用 · 安装与卸载",
+    "应用 · 应用详情", "应用 · 增强",
+)
+
+private fun String.hasAny(vararg words: String): Boolean = words.any { contains(it, true) }
 
 @Composable
 private fun CoptFeatureRow(feature: Feature, hasDividerAbove: Boolean, hasDividerBelow: Boolean) {
@@ -68,7 +106,7 @@ private fun CoptFeatureRow(feature: Feature, hasDividerAbove: Boolean, hasDivide
             checked = checked,
             onCheckedChange = { value ->
                 checked = value
-                PrefsBridge.writeBool(context, feature, value)
+                if (!PrefsBridge.writeBool(context, feature, value)) coptWarnNotApplied(context)
             },
             hasDividerAbove = hasDividerAbove,
             hasDividerBelow = hasDividerBelow,
@@ -89,7 +127,7 @@ private fun CoptFeatureRow(feature: Feature, hasDividerAbove: Boolean, hasDivide
         onClick = {
             if (feature.values.isNotEmpty()) {
                 val next = nextListValue(feature, current)
-                PrefsBridge.writeString(context, feature, next)
+                if (!PrefsBridge.writeString(context, feature, next)) coptWarnNotApplied(context)
                 current = next
             } else {
                 editing = true
@@ -105,17 +143,26 @@ private fun CoptFeatureRow(feature: Feature, hasDividerAbove: Boolean, hasDivide
                 if (feature.type == "number" || feature.type == "slider") {
                     val number = text.toFloatOrNull()
                     if (number != null) {
-                        PrefsBridge.writeNumber(context, feature, number)
+                        if (!PrefsBridge.writeNumber(context, feature, number)) coptWarnNotApplied(context)
                         current = formatNumber(number)
                     }
                 } else {
-                    PrefsBridge.writeString(context, feature, text)
+                    if (!PrefsBridge.writeString(context, feature, text)) coptWarnNotApplied(context)
                     current = text
                 }
                 editing = false
             },
         )
     }
+}
+
+/** 写入没送到宿主时明确提示，避免“看着打开了其实没生效”。 */
+private fun coptWarnNotApplied(context: android.content.Context) {
+    android.widget.Toast.makeText(
+        context,
+        "未激活：改动没送进宿主进程。请在 LSPosed 启用「C优化」并勾选作用域后重启应用",
+        android.widget.Toast.LENGTH_LONG,
+    ).show()
 }
 
 @Composable
