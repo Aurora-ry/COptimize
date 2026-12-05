@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 外圈：发光的 C -->
+    <path
+        android:pathData="M76,34.5 A26,26 0 1 0 76,73.5"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="46"
+                android:startY="32"
+                android:endX="80"
+                android:endY="76">
+                <item android:offset="0" android:color="#FFB388FF" />
+                <item android:offset="0.55" android:color="#FF7C9CFF" />
+                <item android:offset="1" android:color="#FF5ED6FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 内圈：细描边，来自三合一的「合」 -->
+    <path
+        android:pathData="M72,44 A12,12 0 1 0 72,64"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#66EDEFF5"
+        android:fillColor="#00000000" />
+</vector>

@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,12 +53,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.copt.optimize.BuildConfig
+import com.copt.optimize.R
 import com.copt.optimize.data.C17Catalog
 import com.copt.optimize.data.Catalog
 import com.copt.optimize.data.Feature
@@ -204,11 +207,15 @@ private fun SplashScreen() {
     Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
-                Modifier.size(96.dp).clip(CircleShape)
-                    .background(Brush.linearGradient(listOf(Accent, Accent2))),
+                Modifier.size(104.dp).clip(RoundedCornerShape(28.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFF10151F), Color(0xFF070910)))),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("C", fontSize = 44.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Image(
+                    painter = painterResource(R.drawable.ic_copt_fg),
+                    contentDescription = null,
+                    modifier = Modifier.size(104.dp),
+                )
             }
             Spacer(Modifier.height(22.dp))
             Text("C优化", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = TextMain, modifier = Modifier.alpha(scale))
