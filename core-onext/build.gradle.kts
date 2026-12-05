@@ -19,8 +19,8 @@ android {
         buildConfigField("long", "APP_BUILD_TIMESTAMP", "0L")
         buildConfigField("String", "LIBXPOSED_API_VERSION", "\"102.0.0\"")
         buildConfigField("String", "APPLICATION_ID", "\"com.copt.optimize\"")
-        buildConfigField("String", "VERSION_NAME", "\"1.0.7\"")
-        buildConfigField("int", "VERSION_CODE", "8")
+        buildConfigField("String", "VERSION_NAME", "\"1.0.8\"")
+        buildConfigField("int", "VERSION_CODE", "9")
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
