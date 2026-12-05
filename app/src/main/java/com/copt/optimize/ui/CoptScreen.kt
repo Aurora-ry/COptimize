@@ -355,7 +355,9 @@ private fun FeatureList(all: List<UiItem>) {
 
     editing?.let { item ->
         when (item.type) {
-            "list" -> OptionDialog(item) { editing = null }
+            // 上游有极少数下拉项在运行时才决定候选（例如目标浏览器按已安装应用生成），
+            // 这种在目录里没有固定选项，退回成直接填值，避免弹出空列表。
+            "list" -> if (item.values.isEmpty()) TextDialog(item) { editing = null } else OptionDialog(item) { editing = null }
             "number", "slider" -> NumberDialog(item) { editing = null }
             "text", "string" -> TextDialog(item) { editing = null }
             else -> editing = null

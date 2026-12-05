@@ -20,7 +20,7 @@
 
 | 来源 | 目录 | 数量 |
 | --- | --- | --- |
-| LuckyTool | 解析其 72 个页面 DSL（`switch` / `list` / `slider`），导出键、类型、默认值、作用包 | 507 |
+| LuckyTool | 解析其页面 DSL（`switch` / `list` / `slider`），导出键、类型、默认值、作用包；`key = KEY_X` 这种常量键按文件内的 `const val` 还原 | 484 |
 | ONextBox | 解析 `ColorOs16FeatureRegistry`，取 id、标题资源、作用包 | 207 |
 | StatusC17 | 运行时读取其 `SettingsCatalog.allItems()`（公开 API），标题、类型、取值范围都取上游定义 | 运行时 |
 

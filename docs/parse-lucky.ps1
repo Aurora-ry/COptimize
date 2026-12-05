@@ -44,10 +44,29 @@ foreach ($path in @("$root\res\values-zh-rCN\arrays.xml", "$root\res\values\arra
 $rows = New-Object System.Collections.Generic.List[string]
 $rows.Add("pageKey`tpackName`tprefsName`ttype`tkey`ttitleRes`tdefault`tvalues`tlabels`tmin`tmax")
 
+# 页面里大量 key 用的是常量（KEY_REDIRECT_ENABLED 之类），先把常量表收齐
+$consts = @{}
+foreach ($cf in Get-ChildItem "$root\java\com\luckyzyx\luckytool" -Recurse -Filter *.kt) {
+    foreach ($m in [regex]::Matches((Get-Content $cf.FullName -Raw -Encoding UTF8), 'const val ([A-Za-z0-9_]+)\s*=\s*"([^"]*)"')) {
+        $consts[$m.Groups[1].Value] = $m.Groups[2].Value
+    }
+}
+function Resolve-Key($raw) {
+    if ($script:fileConsts -and $script:fileConsts.ContainsKey($raw)) { return $script:fileConsts[$raw] }
+    if ($consts.ContainsKey($raw)) { return $consts[$raw] }
+    return ''
+}
+
 $files = Get-ChildItem "$root\java\com\luckyzyx\luckytool\ui\compose" -Recurse -Filter *.kt
 foreach ($f in $files) {
     $text = Get-Content $f.FullName -Raw -Encoding UTF8
     if ($text -notmatch 'PageSpec\(') { continue }
+
+    # 先收本文件的常量：同名常量在不同页面里指向不同键，必须以本文件为准
+    $script:fileConsts = @{}
+    foreach ($m in [regex]::Matches($text, 'const val ([A-Za-z0-9_]+)\s*=\s*"([^"]*)"')) {
+        $script:fileConsts[$m.Groups[1].Value] = $m.Groups[2].Value
+    }
 
     $pageKey = ''; $packName = ''; $prefsName = ''
     if ($text -match 'pageKey\s*=\s*"([^"]+)"') { $pageKey = $matches[1] }
@@ -70,6 +89,7 @@ foreach ($f in $files) {
 
         $key = ''
         if ($chunk -match 'key\s*=\s*"([^"]+)"') { $key = $matches[1] }
+        elseif ($chunk -match 'key\s*=\s*([A-Za-z_][A-Za-z0-9_]*)') { $key = Resolve-Key $matches[1] }
         elseif ($chunk -match '^\s+\w+\("([^"]+)"') { $key = $matches[1] }
         if (-not $key) { continue }
 
