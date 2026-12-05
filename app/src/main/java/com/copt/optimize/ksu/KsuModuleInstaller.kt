@@ -27,4 +27,10 @@ object KsuModuleInstaller {
 
     /** 模块发布名，安装/移除都交给 C17 自己的安装器，避免两套逻辑打架。 */
     const val MODULE_ID = "c17_performance"
+
+    /** 模块目录是否已经在 /data/adb/modules 下（有 root 才有意义）。 */
+    fun isModuleInstalled(): Boolean = runCatching {
+        Shell.cmd("test -d /data/adb/modules/$MODULE_ID && echo copt_yes").exec()
+            .out.any { it.trim() == "copt_yes" }
+    }.getOrDefault(false)
 }

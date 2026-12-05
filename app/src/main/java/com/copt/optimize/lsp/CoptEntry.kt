@@ -89,7 +89,9 @@ class CoptEntry : XposedModule() {
             prefCls.getMethod("setSummary", CharSequence::class.java)
                 .invoke(pref, "状态栏 · 控制中心 · 系统增强")
         }
-        runCatching { prefCls.getMethod("setOrder", Int::class.javaPrimitiveType).invoke(pref, 1) }
+        // 不要占图标位、不要把值写回偏好，否则一行普通的跳转项会被撑成奇形怪状
+        runCatching { prefCls.getMethod("setIconSpaceReserved", Boolean::class.javaPrimitiveType).invoke(pref, false) }
+        runCatching { prefCls.getMethod("setPersistent", Boolean::class.javaPrimitiveType).invoke(pref, false) }
 
         val intent = Intent(Intent.ACTION_MAIN).apply {
             setClassName(APP_PACKAGE, "com.copt.optimize.ui.MainActivity")
@@ -97,10 +99,59 @@ class CoptEntry : XposedModule() {
         }
         runCatching { prefCls.getMethod("setIntent", Intent::class.java).invoke(pref, intent) }
 
+        // 直接用 Preference 塞进一级页会和上面的「账户」卡片贴在一起（没有分类标题，也不带卡片间距）。
+        // 这里套一个 PreferenceCategory：标题自带小节间距，行落在自己的卡片里，和账户区彻底分开。
+        val catCls = runCatching { Class.forName("androidx.preference.PreferenceCategory", false, cl) }.getOrNull()
+        val category = catCls?.let {
+            runCatching {
+                it.getConstructor(android.content.Context::class.java).newInstance(context)
+            }.getOrNull()
+        }
+
+        if (category != null && catCls != null) {
+            runCatching { catCls.getMethod("setKey", String::class.java).invoke(category, KEY_CATEGORY) }
+            runCatching { catCls.getMethod("setTitle", CharSequence::class.java).invoke(category, APP_LABEL) }
+            runCatching {
+                catCls.getMethod("setOrder", Int::class.javaPrimitiveType)
+                    .invoke(category, nextOrder(screen, screenCls))
+            }
+            runCatching { prefCls.getMethod("setOrder", Int::class.javaPrimitiveType).invoke(pref, 0) }
+            val added = runCatching {
+                screenCls.getMethod("addPreference", prefCls).invoke(screen, category)
+            }.isSuccess
+            val inner = runCatching {
+                catCls.getMethod("addPreference", prefCls).invoke(category, pref)
+            }.isSuccess
+            Log.i(TAG, "设置入口注入（分类）: $added / $inner")
+            if (added && inner) return
+        }
+
+        // 老 ROM 没有 PreferenceCategory 时退回平铺，但仍然放到最后，避免压住账户卡片
+        runCatching {
+            prefCls.getMethod("setOrder", Int::class.javaPrimitiveType).invoke(pref, nextOrder(screen, screenCls))
+        }
         val added = runCatching {
             screenCls.getMethod("addPreference", prefCls).invoke(screen, pref)
         }.isSuccess
-        Log.i(TAG, "设置入口注入: $added")
+        Log.i(TAG, "设置入口注入（平铺）: $added")
+    }
+
+    /** 取现有条目里最大的 order，再往后排，保证我们的入口永远在最后、不和账户区挤在一起。 */
+    private fun nextOrder(screen: Any, screenCls: Class<*>): Int {
+        val count = runCatching {
+            screenCls.getMethod("getPreferenceCount").invoke(screen) as? Int
+        }.getOrNull() ?: 0
+        var max = 0
+        for (i in 0 until count) {
+            val item = runCatching {
+                screenCls.getMethod("getPreference", Int::class.javaPrimitiveType).invoke(screen, i)
+            }.getOrNull() ?: continue
+            val order = runCatching {
+                item.javaClass.getMethod("getOrder").invoke(item) as? Int
+            }.getOrNull() ?: continue
+            if (order > max) max = order
+        }
+        return max + 1
     }
 
     // ---------------- 外链拦截 ----------------
@@ -150,6 +201,7 @@ class CoptEntry : XposedModule() {
         const val SETTINGS_PACKAGE = "com.android.settings"
         const val APP_LABEL = "C优化"
         const val KEY_ENTRY = "copt_optimize_entry"
+        const val KEY_CATEGORY = "copt_optimize_category"
         val BLOCKED_SCHEMES = setOf(
             "http", "https", "tg", "telegram", "mailto", "market", "mqqapi", "weixin",
         )

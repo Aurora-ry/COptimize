@@ -44,15 +44,29 @@ foreach ($path in @("$root\res\values-zh-rCN\arrays.xml", "$root\res\values\arra
 $rows = New-Object System.Collections.Generic.List[string]
 $rows.Add("pageKey`tpackName`tprefsName`ttype`tkey`ttitleRes`tdefault`tvalues`tlabels`tmin`tmax")
 
-# 页面里大量 key 用的是常量（KEY_REDIRECT_ENABLED 之类），先把常量表收齐
+# 页面里大量 key 用的是常量（KEY_REDIRECT_ENABLED 之类），先把常量表收齐。
+# 两套表：全局表按键名收（不同文件可能同名不同值，仅作兜底），对象表按「Object.CONST」收
+# （LauncherBackupPrefs.KEY_ENABLED 这种跨文件引用必须靠它，否则整页功能都会漏）。
 $consts = @{}
+$objConsts = @{}
 foreach ($cf in Get-ChildItem "$root\java\com\luckyzyx\luckytool" -Recurse -Filter *.kt) {
-    foreach ($m in [regex]::Matches((Get-Content $cf.FullName -Raw -Encoding UTF8), 'const val ([A-Za-z0-9_]+)\s*=\s*"([^"]*)"')) {
+    $text = Get-Content $cf.FullName -Raw -Encoding UTF8
+    foreach ($m in [regex]::Matches($text, 'const val ([A-Za-z0-9_]+)\s*=\s*"([^"]*)"')) {
         $consts[$m.Groups[1].Value] = $m.Groups[2].Value
+    }
+    # 每个 const 归属于它前面最近的 object 声明（同一文件内的兄弟对象也能正确归属）
+    foreach ($obj in [regex]::Matches($text, '(?m)^\s*(?:private |internal |public )?object\s+([A-Za-z0-9_]+)')) {
+        $tail = $text.Substring($obj.Index)
+        $c = [regex]::Match($tail, 'const val ([A-Za-z0-9_]+)\s*=\s*"([^"]*)"')
+        if ($c.Success) { $objConsts["$($obj.Groups[1].Value).$($c.Groups[1].Value)"] = $c.Groups[2].Value }
     }
 }
 function Resolve-Key($raw) {
     if ($script:fileConsts -and $script:fileConsts.ContainsKey($raw)) { return $script:fileConsts[$raw] }
+    if ($raw.Contains('.')) {
+        if ($objConsts.ContainsKey($raw)) { return $objConsts[$raw] }
+        $raw = $raw.Substring($raw.LastIndexOf('.') + 1)
+    }
     if ($consts.ContainsKey($raw)) { return $consts[$raw] }
     return ''
 }
@@ -89,7 +103,7 @@ foreach ($f in $files) {
 
         $key = ''
         if ($chunk -match 'key\s*=\s*"([^"]+)"') { $key = $matches[1] }
-        elseif ($chunk -match 'key\s*=\s*([A-Za-z_][A-Za-z0-9_]*)') { $key = Resolve-Key $matches[1] }
+        elseif ($chunk -match 'key\s*=\s*([A-Za-z_][A-Za-z0-9_.]*)') { $key = Resolve-Key $matches[1] }
         elseif ($chunk -match '^\s+\w+\("([^"]+)"') { $key = $matches[1] }
         if (-not $key) { continue }
 

@@ -55,11 +55,13 @@ fun CoptSlider(
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float>,
     modifier: Modifier = Modifier,
+    onValueChangeFinished: (() -> Unit)? = null,
 ) {
     Slider(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier,
         valueRange = valueRange,
+        onValueChangeFinished = onValueChangeFinished,
     )
 }
