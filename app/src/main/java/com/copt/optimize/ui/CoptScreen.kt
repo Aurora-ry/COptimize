@@ -1,17 +1,22 @@
 package com.copt.optimize.ui
 
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,7 +28,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -42,6 +46,35 @@ import com.copt.optimize.data.FeatureSource
 private val Accent = Color(0xFF8B7CF6)
 private val CardBg = Color(0xFF1C1B1F)
 
+/** 已接入的模块入口：类名固定自各个上游库模块。 */
+private data class ModuleEntry(
+    val title: String,
+    val summary: String,
+    val source: FeatureSource,
+    val activityClass: String,
+)
+
+private val Modules = listOf(
+    ModuleEntry(
+        title = "状态栏与下拉",
+        summary = "液态玻璃、控制中心编辑、图标与字体",
+        source = FeatureSource.C17,
+        activityClass = "dev.puitheme.ModernMainActivity",
+    ),
+    ModuleEntry(
+        title = "系统工具箱",
+        summary = "COUI 界面与系统增强",
+        source = FeatureSource.ONEXT,
+        activityClass = "com.mi.onextbox.MainActivity",
+    ),
+    ModuleEntry(
+        title = "系统框架",
+        summary = "框架、桌面与应用增强",
+        source = FeatureSource.LUCKY,
+        activityClass = "com.luckyzyx.luckytool.ui.activity.MainActivity",
+    ),
+)
+
 @Composable
 fun CoptTheme(content: @Composable () -> Unit) {
     MaterialTheme(
@@ -52,6 +85,21 @@ fun CoptTheme(content: @Composable () -> Unit) {
         ),
         content = content,
     )
+}
+
+private fun openModule(context: Context, entry: ModuleEntry) {
+    val intent = Intent().apply {
+        setClassName(context.packageName, entry.activityClass)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    runCatching { context.startActivity(intent) }
+        .onFailure {
+            Toast.makeText(
+                context,
+                "${entry.source.fullName} 尚未接入",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
 }
 
 @Composable
@@ -73,9 +121,7 @@ fun CoptScreen() {
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 16.dp, end = 16.dp, top = 24.dp, bottom = 32.dp
-            ),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
@@ -94,6 +140,46 @@ fun CoptScreen() {
                     )
                 }
                 Spacer(Modifier.height(8.dp))
+            }
+
+            item {
+                Text(
+                    text = "模块入口",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = Accent.copy(alpha = 0.9f),
+                    modifier = Modifier.padding(start = 4.dp, bottom = 6.dp),
+                )
+            }
+
+            items(Modules) { entry ->
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = CardBg),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { openModule(context, entry) },
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(entry.title, fontSize = 15.sp, color = Color.White)
+                                Spacer(Modifier.width(8.dp))
+                                SourceBadge(entry.source)
+                            }
+                            Spacer(Modifier.height(3.dp))
+                            Text(
+                                text = entry.summary,
+                                fontSize = 12.sp,
+                                color = Color.White.copy(alpha = 0.45f),
+                            )
+                        }
+                        Text("›", fontSize = 20.sp, color = Color.White.copy(alpha = 0.3f))
+                    }
+                }
             }
 
             items(FeatureCatalog.groups) { group ->
@@ -132,7 +218,7 @@ private fun GroupSection(
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = Accent.copy(alpha = 0.9f),
-            modifier = Modifier.padding(start = 4.dp, bottom = 6.dp),
+            modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 6.dp),
         )
         Card(
             shape = RoundedCornerShape(18.dp),
@@ -175,11 +261,7 @@ private fun FeatureRow(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = feature.title,
-                    fontSize = 15.sp,
-                    color = Color.White,
-                )
+                Text(text = feature.title, fontSize = 15.sp, color = Color.White)
                 Spacer(Modifier.width(8.dp))
                 SourceBadge(feature.source)
             }
@@ -214,4 +296,3 @@ private fun SourceBadge(source: FeatureSource) {
         )
     }
 }
-

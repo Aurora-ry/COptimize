@@ -1,27 +1,157 @@
 package com.copt.optimize.lsp
 
+import android.content.Intent
+import android.os.Bundle
 import android.util.Log
+import io.github.libxposed.api.XposedInterface
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
+import java.lang.reflect.Executable
 
 /**
  * C优化 统一入口（libxposed API 102）。
  *
- * 整合版保留三套来源实现，各自挂在自己的入口类上，由 java_init.list 统一注册：
- *  - CoptEntry       本工程外壳 / 设置页注入
- *  - 后续接入：LuckyTool、ONextBox、Status C17 的入口
+ * 职责：
+ *  1. 在 ColorOS 设置首页注入「C优化」入口（无桌面图标方案）；
+ *  2. 拦截本应用内的外部跳转（网页 / Telegram / 邮件 / 应用市场），彻底屏蔽对外的链接出入口。
+ *
+ * 三个来源模块的 Hook 分别由 java_init.list 里的 StatusBarModule / C17Module / LuckyTool Entry 承担。
  */
 class CoptEntry : XposedModule() {
 
+    private var classLoader: ClassLoader? = null
+
     override fun onModuleLoaded(param: XposedModuleInterface.ModuleLoadedParam) {
-        Log.i(TAG, "C优化 已注入: ${param.processName}, api=$apiVersion")
+        Log.i(TAG, "C优化 已加载: ${param.processName}, api=$apiVersion")
     }
 
     override fun onPackageReady(param: XposedModuleInterface.PackageReadyParam) {
-        Log.d(TAG, "C优化 就绪: ${param.packageName}")
+        classLoader = param.classLoader
+        when (param.packageName) {
+            SETTINGS_PACKAGE -> installSettingsEntry(param.classLoader)
+            APP_PACKAGE -> installLinkGuard(param.classLoader)
+        }
+    }
+
+    // ---------------- 设置页入口 ----------------
+
+    private fun installSettingsEntry(cl: ClassLoader) {
+        // ColorOS / AOSP 一级设置页
+        val targets = listOf(
+            "com.android.settings.homepage.TopLevelSettings",
+            "com.android.settings.Settings\$TopLevelSettings",
+        )
+        var hooked = false
+        for (name in targets) {
+            val cls = runCatching { Class.forName(name, false, cl) }.getOrNull() ?: continue
+            val method = runCatching {
+                cls.getDeclaredMethod("onCreatePreferences", Bundle::class.java, String::class.java)
+            }.getOrNull() ?: continue
+            runCatching {
+                hookExecutable(method).intercept { chain ->
+                    val result = chain.proceed()
+                    runCatching { injectEntry(chain.getThisObject(), cl) }
+                        .onFailure { Log.w(TAG, "注入设置入口失败", it) }
+                    result
+                }
+            }.onSuccess {
+                hooked = true
+                Log.i(TAG, "已挂接设置入口: $name")
+            }
+        }
+        if (!hooked) Log.w(TAG, "未找到设置首页类，入口注入跳过")
+    }
+
+    private fun injectEntry(fragment: Any?, cl: ClassLoader) {
+        if (fragment == null) return
+        val context = runCatching {
+            fragment.javaClass.getMethod("requireContext").invoke(fragment)
+        }.getOrNull() as? android.content.Context ?: return
+
+        val screen = runCatching {
+            fragment.javaClass.getMethod("getPreferenceScreen").invoke(fragment)
+        }.getOrNull() ?: return
+        val screenCls = screen.javaClass
+
+        val exists = runCatching {
+            screenCls.getMethod("findPreference", CharSequence::class.java).invoke(screen, KEY_ENTRY) != null
+        }.getOrDefault(false)
+        if (exists) return
+
+        val prefCls = runCatching { Class.forName("androidx.preference.Preference", false, cl) }.getOrNull() ?: return
+        val pref = runCatching {
+            prefCls.getConstructor(android.content.Context::class.java).newInstance(context)
+        }.getOrNull() ?: return
+
+        runCatching { prefCls.getMethod("setKey", String::class.java).invoke(pref, KEY_ENTRY) }
+        runCatching { prefCls.getMethod("setTitle", CharSequence::class.java).invoke(pref, APP_LABEL) }
+        runCatching {
+            prefCls.getMethod("setSummary", CharSequence::class.java)
+                .invoke(pref, "状态栏 · 控制中心 · 系统增强")
+        }
+        runCatching { prefCls.getMethod("setOrder", Int::class.javaPrimitiveType).invoke(pref, 1) }
+
+        val intent = Intent(Intent.ACTION_MAIN).apply {
+            setClassName(APP_PACKAGE, "com.copt.optimize.ui.MainActivity")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { prefCls.getMethod("setIntent", Intent::class.java).invoke(pref, intent) }
+
+        val added = runCatching {
+            screenCls.getMethod("addPreference", prefCls).invoke(screen, pref)
+        }.isSuccess
+        Log.i(TAG, "设置入口注入: $added")
+    }
+
+    // ---------------- 外链拦截 ----------------
+
+    private fun installLinkGuard(cl: ClassLoader) {
+        val activityCls = runCatching { Class.forName("android.app.Activity", false, cl) }.getOrNull() ?: return
+        val signatures = listOf(
+            arrayOf<Class<*>>(Intent::class.java),
+            arrayOf<Class<*>>(Intent::class.java, Int::class.javaPrimitiveType!!),
+            arrayOf<Class<*>>(Intent::class.java, Bundle::class.java),
+        )
+        for (sig in signatures) {
+            val method = runCatching { activityCls.getDeclaredMethod("startActivity", *sig) }.getOrNull() ?: continue
+            runCatching {
+                hookExecutable(method).intercept { chain ->
+                    val intent = chain.args.firstOrNull() as? Intent
+                    if (intent != null && isBlocked(intent)) {
+                        Log.i(TAG, "已拦截外部跳转: ${intent.action} ${intent.dataString}")
+                        null
+                    } else {
+                        chain.proceed()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun isBlocked(intent: Intent): Boolean {
+        val scheme = intent.data?.scheme?.lowercase()
+        val action = intent.action
+        if (action == Intent.ACTION_VIEW && scheme in BLOCKED_SCHEMES) return true
+        if (action == Intent.ACTION_SENDTO) return true
+        if (scheme in BLOCKED_SCHEMES) return true
+        // 指向浏览器的隐式跳转一律拦截
+        val component = intent.component
+        if (component == null && action == Intent.ACTION_VIEW) return true
+        return false
+    }
+
+    private fun hookExecutable(method: Executable): XposedInterface.HookBuilder {
+        return hook(method).setExceptionMode(XposedInterface.ExceptionMode.PASSTHROUGH)
     }
 
     private companion object {
         const val TAG = "COptimize"
+        const val APP_PACKAGE = "com.copt.optimize"
+        const val SETTINGS_PACKAGE = "com.android.settings"
+        const val APP_LABEL = "C优化"
+        const val KEY_ENTRY = "copt_optimize_entry"
+        val BLOCKED_SCHEMES = setOf(
+            "http", "https", "tg", "telegram", "mailto", "market", "mqqapi", "weixin",
+        )
     }
 }

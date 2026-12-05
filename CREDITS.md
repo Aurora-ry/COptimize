@@ -1,48 +1,40 @@
-# CREDITS · 上游来源与许可
+# 来源与版权归属
 
-C优化（`com.copt.optimize`）是一个**整合工程**，代码来自以下三个以 GPL-3.0 发布的上游项目。
-按 GPL-3.0 第 5 条要求，此处保留全部上游版权声明与修改说明。
+C优化 是对以下三个 GPL-3.0 项目的整合发行。代码版权归各上游作者所有，本项目只做合并、界面统一与去外部跳转处理。
 
-## 上游项目
+## LuckyTool
 
-### 1. LuckyTool
-
-- 作者：luckyzyx 及贡献者
-- 仓库：https://github.com/luckyzyx/LuckyTool
+- 模块内标注：`L`
+- 作用域：系统框架、系统界面、桌面、应用增强
+- 代码位置：`core-lucky/`
 - 许可：GPL-3.0
-- 使用范围：系统框架、音量阶数、应用保活、核心破解等功能的 Hook 实现与设置项定义
-- 修改：包名沿用 `com.luckyzyx.luckytool`，作为 `:core-lucky` 模块接入；移除更新检查、Telegram 跳转与外部链接
+- 说明：Hook 由 YukiHookAPI + libxposed 运行时承载，入口类 `com.luckyzyx.luckytool.hook.Entry` 由 KSP 生成。其内嵌的 LSPosed CorePatch 保留在 `org.lsposed.corepatch` 包，供其自身「核心破解」开关使用。
+- 依赖的隐藏 API 桩：`hidden-api-stub/`（同源）
 
-### 2. ONextBox
+## ONextBox
 
-- 作者：MiToverG422 及贡献者
-- 仓库：https://github.com/MiToverG422/ONextBox
+- 模块内标注：`O`
+- 作用域：SystemUI、设置、桌面等
+- 代码位置：`core-onext/`
 - 许可：GPL-3.0
-- 使用范围：COUI 界面体系（`third_party/coui`）、浏览器净化、控制中心玻璃质感等
-- 修改：包名沿用 `com.mi.onextbox`，作为 `:core-onext` 模块接入；移除更新检查、Telegram、捐赠与作者个人页面跳转
+- 说明：界面采用其 COUI 风格。其内嵌 CorePatch 为独立实现，为与 LuckyTool 版本共存已迁至 `org.lsposed.corepatchx` 包。COUI 组件源码位于 `third_party/coui/`。
 
-### 3. Status C17
+## Status C17
 
-- 作者：aiingjie（GitHub: sanwu5）
-- 仓库：https://github.com/SANWU5/c17-statusbar
-- 许可：GPL-3.0-only（Copyright (C) 2026 aiingjie）
-- 使用范围：状态栏定制、控制中心编辑、液态玻璃（`dev/puitheme/liquid`）、
-  附属优化模块（`assets/performance-module`，模块 id `c17_performance`）
-- 修改：包名沿用 `dev.puitheme`，作为 `:core-c17` 模块接入；移除反馈、捐赠、作者联系方式与外部链接
+- 模块内标注：`C17`
+- 作用域：SystemUI、设置
+- 代码位置：`core-c17/`
+- 许可：GPL-3.0
+- 说明：状态栏、控制中心、液态玻璃（`dev/puitheme/liquid/`）、胶囊与字体等实现均来自此项目；入口类 `dev.puitheme.StatusBarModule`、`dev.puitheme.C17Module`。可选附属 KSU 模块 `c17_performance` 保留在 `core-c17/src/main/assets/performance-module`，并以 `c17_performance.zip` 单独发布。
 
 ## 第三方组件
 
-上游项目引用的第三方库（Jetpack Compose、Material 3、COUI、libxposed API、libsu、DexKit 等）
-保留各自原有许可，本文件不改变其授权条款。详见各上游仓库的 `THIRD_PARTY_NOTICES.md`。
+| 组件 | 许可 | 用途 |
+| --- | --- | --- |
+| COUI（`third_party/coui`） | 见各模块 LICENSE | ONextBox / C17 的界面组件 |
+| AndroidLiquidGlass（Kyant0） | Apache-2.0 | C17 液态玻璃着色器实现 |
+| libxposed API | Apache-2.0 | 模块加载接口 |
+| YukiHookAPI / KavaRef | Apache-2.0 | LuckyTool 的 Hook 框架 |
+| LSPosed CorePatch | GPL-2.0 | 安装校验绕过 |
 
-## 本工程的修改
-
-- 新增统一外壳 `:app`（包名 `com.copt.optimize`）：整合三套功能的设置入口，按来源标注（L / O / C17）
-- 取消桌面图标，改为注入 ColorOS 设置页的入口
-- 对外部跳转、更新检查、捐赠入口做移除
-- 其余功能实现改动记录在各模块的提交说明中
-
-## 许可
-
-本工程整体以 **GNU General Public License v3.0** 发布，完整条款见 [LICENSE](LICENSE)。
-分发二进制时须同时提供对应源代码。
+整合版的界面修改：删除/置空了上游的「关于作者」「捐赠」「Telegram / QQ / GitHub」入口与其跳转链接，作者署名统一显示为「C优化项目组」。按要求未删除仓库内的版权与许可声明。
