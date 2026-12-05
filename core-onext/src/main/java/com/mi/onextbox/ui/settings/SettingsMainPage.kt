@@ -179,7 +179,7 @@ private const val JUNIT_URL = "https://junit.org/junit4/"
 private const val ESPRESSO_URL = "https://developer.android.com/training/testing/espresso"
 
 @DrawableRes
-private fun fallbackAvatarRes(avatarUrl: String): Int = R.mipmap.ic_launcher
+private fun fallbackAvatarRes(avatarUrl: String): Int = R.drawable.ic_launcher_foreground
 
 private data class AboutLinkItem(
     @param:StringRes val titleRes: Int,
@@ -374,7 +374,7 @@ private fun AboutAppCard() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
-                painter = painterResource(R.mipmap.ic_launcher),
+                painter = painterResource(R.drawable.ic_launcher_foreground),
                 contentDescription = null,
                 modifier = Modifier
                     .size(62.dp)
