@@ -1,0 +1,4 @@
+-keep class com.copt.optimize.lsp.** { *; }
+-keepclassmembers class * implements io.github.libxposed.api.XposedModule { *; }
+-keep class io.github.libxposed.** { *; }
+-dontwarn io.github.libxposed.**
