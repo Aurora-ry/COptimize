@@ -94,7 +94,7 @@ class CoptEntry : XposedModule() {
         runCatching { prefCls.getMethod("setPersistent", Boolean::class.javaPrimitiveType).invoke(pref, false) }
 
         val intent = Intent(Intent.ACTION_MAIN).apply {
-            setClassName(APP_PACKAGE, "com.copt.optimize.ui.MainActivity")
+            setClassName(APP_PACKAGE, "com.mi.onextbox.MainActivity")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { prefCls.getMethod("setIntent", Intent::class.java).invoke(pref, intent) }

@@ -19,11 +19,14 @@
         android:theme="@style/Theme.COpt"
         tools:replace="android:name,android:icon,android:roundIcon,android:allowBackup,android:hasFragileUserData,android:label,android:description,android:theme">
 
-        <!-- 桌面图标可直接打开；LSPosed 也通过 MODULE_SETTINGS 类别进入本界面 -->
+        <!-- 主界面直接使用 ONextBox 的 MainActivity（引导页 + 功能/首页/关于），保证界面与其完全一致 -->
         <activity
-            android:name=".ui.MainActivity"
+            android:name="com.mi.onextbox.MainActivity"
             android:exported="true"
-            android:label="C优化">
+            android:label="C优化"
+            android:windowSoftInputMode="adjustResize"
+            tools:node="merge"
+            tools:replace="android:exported,android:label">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -33,6 +36,12 @@
                 <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
             </intent-filter>
         </activity>
+
+        <!-- 旧的整合版自写界面仅保留为内部入口，不再作为桌面图标 -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:label="C优化（旧）" />
 
         <!-- 上游三套模块自带的界面只在应用内部使用，禁止被外部应用直接拉起 -->
         <activity android:name="dev.puitheme.ModernMainActivity"
@@ -47,15 +56,17 @@
         <activity android:name="com.luckyzyx.luckytool.ui.activity.MainActivity"
             android:exported="false"
             tools:node="merge" tools:replace="android:exported" />
-        <activity android:name="com.mi.onextbox.MainActivity"
-            android:exported="false"
-            tools:node="merge" tools:replace="android:exported" />
         <activity android:name="com.simple.spiderman.CrashActivity"
             android:exported="false"
             tools:node="merge" tools:replace="android:exported" />
         <activity android:name="com.canhub.cropper.CropImageActivity"
             android:exported="false"
             tools:node="merge" tools:replace="android:exported" />
+
+        <provider
+            android:name="com.copt.optimize.CoptInitializer"
+            android:authorities="${applicationId}.coptinit"
+            android:exported="false" />
 
         <meta-data
             android:name="xposedmodule"

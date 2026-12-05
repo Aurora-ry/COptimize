@@ -7,7 +7,7 @@
     <string name="feature_search_results">Results (%1$d)</string>
     <string name="feature_search_empty">No matching features</string>
     <string name="feature_search_empty_summary">Try another keyword</string>
-    <string name="app_name">ONextBox</string>
+    <string name="app_name">C优化</string>
     <string name="xposed_description">A COUI-style customization toolbox for OPlus devices</string>
 
 <string name="tab_home">Home</string>
@@ -108,7 +108,7 @@
     <string name="config_clear_success">Configuration restored to defaults</string>
     <string name="config_clear_partial_success">Local configuration cleared, but some system state could not be reset</string>
     <string name="config_clear_failed">Failed to clear configuration: %1$s</string>
-    <string name="about_author_info_title">MiToverG</string>
+    <string name="about_author_info_title">C优化项目组</string>
     <string name="about_author_info_summary">Author</string>
     <string name="about_github_title">GitHub repository</string>
     <string name="about_github_summary">View source code, releases, issues, and development progress</string>
@@ -2635,6 +2635,15 @@
     <string name="np_allowed">Allowed</string>
     <string name="np_need_allow">Required</string>
     <string name="np_state_on">On</string>
+    <string name="copt_ext_statusbar">C优化 · 状态栏与快捷开关</string>
+    <string name="copt_ext_launcher">C优化 · 桌面与最近任务</string>
+    <string name="copt_ext_system">C优化 · 系统界面与通知</string>
+    <string name="copt_ext_settings">C优化 · 系统设置与权限</string>
+    <string name="copt_ext_lock">C优化 · 锁屏与息屏</string>
+    <string name="copt_ext_apps">C优化 · 应用 游戏 相机</string>
+    <string name="copt_ext_module">C优化 · 模块与自检</string>
     <string name="np_state_off">Off</string>
 </resources>
+
+
 

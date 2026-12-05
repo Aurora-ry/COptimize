@@ -121,6 +121,14 @@ enum class FeaturePageMode(val isNestedPage: Boolean = false) {
     SoftLightGlass(true),
     LiquidGlass(true),
     Tools(true),
+    // C优化：把 LuckyTool / StatusC17 的条目按 O 的分类方式并入功能页
+    CoptExtStatusBar(true),
+    CoptExtLauncher(true),
+    CoptExtSystem(true),
+    CoptExtSettings(true),
+    CoptExtLock(true),
+    CoptExtApps(true),
+    CoptExtModule(true),
     More(true),
     GlobalLocalization(true),
     GlobalNetwork(true),
@@ -710,9 +718,23 @@ internal fun featurePageTitle(mode: FeaturePageMode): String = when (mode) {
     FeaturePageMode.AppInstaller -> if (com.mi.onextbox.lsp.RegionalAppPackages.stdspInstaller(LocalContext.current)) "StdSP Core" else stringResource(R.string.installer_cleanup_title)
     FeaturePageMode.PackageInstaller -> stringResource(R.string.package_installer_title)
     FeaturePageMode.Assistant -> stringResource(R.string.feature_assistant_title)
+    FeaturePageMode.CoptExtStatusBar,
+    FeaturePageMode.CoptExtLauncher,
+    FeaturePageMode.CoptExtSystem,
+    FeaturePageMode.CoptExtSettings,
+    FeaturePageMode.CoptExtLock,
+    FeaturePageMode.CoptExtApps,
+    FeaturePageMode.CoptExtModule -> coptExtraPageTitleRes(mode)?.let { stringResource(it) } ?: ""
 }
 
 internal fun featureRestartPackages(mode: FeaturePageMode): List<String> = when (mode) {
+    FeaturePageMode.CoptExtStatusBar -> listOf("com.android.systemui")
+    FeaturePageMode.CoptExtLauncher -> listOf("com.android.launcher")
+    FeaturePageMode.CoptExtSystem,
+    FeaturePageMode.CoptExtSettings,
+    FeaturePageMode.CoptExtLock,
+    FeaturePageMode.CoptExtApps,
+    FeaturePageMode.CoptExtModule -> listOf("system", "com.android.systemui")
     FeaturePageMode.Camera, FeaturePageMode.Gallery, FeaturePageMode.CameraWatermarks, FeaturePageMode.GalleryWatermarks ->
         listOf(com.mi.onextbox.lsp.CameraGallerySettings.PACKAGE_NAME, com.mi.onextbox.lsp.GalleryAiRetouchSettings.PACKAGE_NAME)
     FeaturePageMode.Coui -> com.mi.onextbox.lsp.CouiDividerSettings.recommendedPackages.toList()
@@ -1091,6 +1113,21 @@ internal fun colorOs17FeatureMainPageModes(): List<FeaturePageMode> =
     colorOs17FeatureMainEntries().map { it.pageMode }
 
 private fun colorOs17FeatureMainEntries(): List<FeatureMainEntry> = buildList {
+        // C优化：LuckyTool / StatusC17 整合条目，分类方式与 O 一致
+        add(FeatureMainEntry(R.string.copt_ext_statusbar, emptyList(), FeaturePageMode.CoptExtStatusBar,
+            com.mi.onextbox.ui.common.AppIcons.WidgetsOutline))
+        add(FeatureMainEntry(R.string.copt_ext_launcher, emptyList(), FeaturePageMode.CoptExtLauncher,
+            com.mi.onextbox.ui.common.AppIcons.HomeOutline))
+        add(FeatureMainEntry(R.string.copt_ext_system, emptyList(), FeaturePageMode.CoptExtSystem,
+            com.mi.onextbox.ui.common.AppIcons.ToolsOutline))
+        add(FeatureMainEntry(R.string.copt_ext_settings, emptyList(), FeaturePageMode.CoptExtSettings,
+            com.mi.onextbox.ui.common.AppIcons.Tune))
+        add(FeatureMainEntry(R.string.copt_ext_lock, emptyList(), FeaturePageMode.CoptExtLock,
+            com.mi.onextbox.ui.common.AppIcons.LightMode))
+        add(FeatureMainEntry(R.string.copt_ext_apps, emptyList(), FeaturePageMode.CoptExtApps,
+            com.mi.onextbox.ui.common.AppIcons.Extension))
+        add(FeatureMainEntry(R.string.copt_ext_module, emptyList(), FeaturePageMode.CoptExtModule,
+            com.mi.onextbox.ui.common.AppIcons.ToolsFilled))
         add(
             FeatureMainEntry(
                 titleRes = R.string.section_system_desktop,
@@ -1673,12 +1710,23 @@ private fun FeatureSubPage(
     onOpenSubPage: (FeaturePageMode) -> Unit,
     pushMonitorRefresh: Int,
 ) {
+    if (coptExtraCategoryIndex(mode) != null) {
+        CoptExtraFeaturesPage(mode)
+        return
+    }
     if (rememberSystemAdaptationVersion() == SystemAdaptationVersion.ColorOs16 &&
         mode != FeaturePageMode.Coui && mode != FeaturePageMode.SoftLightGlass && mode != FeaturePageMode.LiquidGlass && mode != FeaturePageMode.Aod && mode != FeaturePageMode.SystemMessages) {
         ColorOs16Features(mode, onOpenSubPage)
         return
     }
     when (mode) {
+        FeaturePageMode.CoptExtStatusBar,
+        FeaturePageMode.CoptExtLauncher,
+        FeaturePageMode.CoptExtSystem,
+        FeaturePageMode.CoptExtSettings,
+        FeaturePageMode.CoptExtLock,
+        FeaturePageMode.CoptExtApps,
+        FeaturePageMode.CoptExtModule -> CoptExtraFeaturesPage(mode)
         FeaturePageMode.Coui -> CouiSystemMaterialSettingsGroup(onOpenSubPage)
         FeaturePageMode.SoftLightGlass -> SoftLightGlassPage(onOpenSubPage)
         FeaturePageMode.LiquidGlass -> LiquidGlassPage()
@@ -2150,3 +2198,4 @@ private fun Modifier.drawColoredShadow(
         canvas.restore()
     }
 }
+

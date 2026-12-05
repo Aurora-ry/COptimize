@@ -65,7 +65,7 @@ internal object ColorOs16FeaturePolicy {
         }
 
     fun isPageAvailable(page: FeaturePageMode): Boolean =
-        page in categories || page in featureTitles || page in setOf(FeaturePageMode.EnabledFeatures, FeaturePageMode.Updates)
+        coptExtraCategoryIndex(page) != null || page in categories || page in featureTitles || page in setOf(FeaturePageMode.EnabledFeatures, FeaturePageMode.Updates)
 
     val visibleCategories: Map<FeaturePageMode, List<FeaturePageMode>> by lazy {
         linkedMapOf(FeaturePageMode.Main to

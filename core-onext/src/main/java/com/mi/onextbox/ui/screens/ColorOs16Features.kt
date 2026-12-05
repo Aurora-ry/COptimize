@@ -47,6 +47,10 @@ internal fun ColorOs16Features(mode: FeaturePageMode, onOpen: (FeaturePageMode) 
 
 @Composable
 private fun ColorOs16SupportedFeatures(mode: FeaturePageMode, onOpen: (FeaturePageMode) -> Unit) {
+    if (coptExtraCategoryIndex(mode) != null) {
+        CoptExtraFeaturesPage(mode)
+        return
+    }
     when (mode) {
         FeaturePageMode.SystemUiIconOrder -> { StatusBarIconOrderPage(); return }
         FeaturePageMode.SystemUiCornerSettings -> { QsTileCornerSettingsPage(); return }
