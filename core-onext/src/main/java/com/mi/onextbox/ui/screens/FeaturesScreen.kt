@@ -121,14 +121,8 @@ enum class FeaturePageMode(val isNestedPage: Boolean = false) {
     SoftLightGlass(true),
     LiquidGlass(true),
     Tools(true),
-    // C优化：把 LuckyTool / StatusC17 的条目按 O 的分类方式并入功能页
-    CoptExtStatusBar(true),
-    CoptExtLauncher(true),
-    CoptExtSystem(true),
-    CoptExtSettings(true),
-    CoptExtLock(true),
-    CoptExtApps(true),
-    CoptExtModule(true),
+    // C优化：StatusC17 的独立入口页
+    CoptC17(true),
     More(true),
     GlobalLocalization(true),
     GlobalNetwork(true),
@@ -718,23 +712,11 @@ internal fun featurePageTitle(mode: FeaturePageMode): String = when (mode) {
     FeaturePageMode.AppInstaller -> if (com.mi.onextbox.lsp.RegionalAppPackages.stdspInstaller(LocalContext.current)) "StdSP Core" else stringResource(R.string.installer_cleanup_title)
     FeaturePageMode.PackageInstaller -> stringResource(R.string.package_installer_title)
     FeaturePageMode.Assistant -> stringResource(R.string.feature_assistant_title)
-    FeaturePageMode.CoptExtStatusBar,
-    FeaturePageMode.CoptExtLauncher,
-    FeaturePageMode.CoptExtSystem,
-    FeaturePageMode.CoptExtSettings,
-    FeaturePageMode.CoptExtLock,
-    FeaturePageMode.CoptExtApps,
-    FeaturePageMode.CoptExtModule -> coptExtraPageTitleRes(mode)?.let { stringResource(it) } ?: ""
+    FeaturePageMode.CoptC17 -> stringResource(R.string.copt_c17_title)
 }
 
 internal fun featureRestartPackages(mode: FeaturePageMode): List<String> = when (mode) {
-    FeaturePageMode.CoptExtStatusBar -> listOf("com.android.systemui")
-    FeaturePageMode.CoptExtLauncher -> listOf("com.android.launcher")
-    FeaturePageMode.CoptExtSystem,
-    FeaturePageMode.CoptExtSettings,
-    FeaturePageMode.CoptExtLock,
-    FeaturePageMode.CoptExtApps,
-    FeaturePageMode.CoptExtModule -> listOf("system", "com.android.systemui")
+    FeaturePageMode.CoptC17 -> listOf("system", "com.android.systemui")
     FeaturePageMode.Camera, FeaturePageMode.Gallery, FeaturePageMode.CameraWatermarks, FeaturePageMode.GalleryWatermarks ->
         listOf(com.mi.onextbox.lsp.CameraGallerySettings.PACKAGE_NAME, com.mi.onextbox.lsp.GalleryAiRetouchSettings.PACKAGE_NAME)
     FeaturePageMode.Coui -> com.mi.onextbox.lsp.CouiDividerSettings.recommendedPackages.toList()
@@ -1378,6 +1360,14 @@ private fun colorOs17FeatureMainEntries(): List<FeatureMainEntry> = buildList {
                 iconGlyph = Icons.Rounded.ViewSidebar,
             )
         )
+        add(
+            FeatureMainEntry(
+                titleRes = R.string.copt_c17_title,
+                iconPackages = emptyList(),
+                pageMode = FeaturePageMode.CoptC17,
+                iconGlyph = Icons.Rounded.ViewSidebar,
+            )
+        )
 }
 
 private fun colorOs17ToolsMainEntries(): List<FeatureMainEntry> = listOf(
@@ -1695,8 +1685,8 @@ private fun FeatureSubPage(
     onOpenSubPage: (FeaturePageMode) -> Unit,
     pushMonitorRefresh: Int,
 ) {
-    if (coptExtraCategoryIndex(mode) != null) {
-        CoptExtraFeaturesPage(mode)
+    if (mode == FeaturePageMode.CoptC17) {
+        CoptC17FeaturesPage()
         return
     }
     if (rememberSystemAdaptationVersion() == SystemAdaptationVersion.ColorOs16 &&
@@ -1705,13 +1695,7 @@ private fun FeatureSubPage(
         return
     }
     when (mode) {
-        FeaturePageMode.CoptExtStatusBar,
-        FeaturePageMode.CoptExtLauncher,
-        FeaturePageMode.CoptExtSystem,
-        FeaturePageMode.CoptExtSettings,
-        FeaturePageMode.CoptExtLock,
-        FeaturePageMode.CoptExtApps,
-        FeaturePageMode.CoptExtModule -> CoptExtraFeaturesPage(mode)
+        FeaturePageMode.CoptC17 -> Unit
         FeaturePageMode.Coui -> CouiSystemMaterialSettingsGroup(onOpenSubPage)
         FeaturePageMode.SoftLightGlass -> SoftLightGlassPage(onOpenSubPage)
         FeaturePageMode.LiquidGlass -> LiquidGlassPage()

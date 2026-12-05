@@ -1,6 +1,8 @@
 package com.copt.optimize.ui
 
 import android.content.Context
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -9,8 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import com.mi.onextbox.ui.settings.SettingsCardRow
 import com.mi.onextbox.ui.settings.SettingsGroup
 import com.mi.onextbox.ui.settings.SettingsSection
@@ -19,36 +24,37 @@ import dev.puitheme.SettingsCatalog
 import dev.puitheme.StatusBarSettings
 
 /**
- * StatusC17 的条目（原 StatusBar / 通知 / 控制中心 / 锁屏 / 其它），
- * 直接按 [SettingsCatalog] 的组分类并入整合页，读写走 [StatusBarSettings.preferences]。
+ * StatusC17（原 c17-statusbar）独立入口页。
+ *
+ * 条目直接取自 [SettingsCatalog] 的原始分组（状态栏 / 通知栏 / 控制中心 / 锁屏 / 其它），
+ * 读写走 [StatusBarSettings.preferences]，也就是 C17 模块自己用的那份 SharedPreferences，
+ * 所以这里改完 C17 那边立刻生效。
  */
-private val c17CategoryByGroup = mapOf(
-    "statusbar" to 0,
-    "notification" to 2,
-    "control_center" to 2,
-    "lockscreen" to 4,
-    "other" to 3,
-)
-
-private val c17GroupTitles = mapOf(
-    "statusbar" to "状态栏",
-    "notification" to "通知栏",
-    "control_center" to "控制中心",
-    "lockscreen" to "锁屏",
-    "other" to "其他增强",
-)
-
 @Composable
-fun CoptC17Section(category: Int) {
+fun CoptC17Page() {
     val context = LocalContext.current
-    val groups = remember(category) {
-        SettingsCatalog.allItems()
-            .filter { c17CategoryByGroup[it.groupId] == category }
-            .groupBy { it.groupId }
-    }
-    if (groups.isEmpty()) return
-    groups.forEach { (groupId, items) ->
-        SettingsSection("C17 · ${c17GroupTitles[groupId] ?: groupId}")
+    var query by rememberSaveable { mutableStateOf("") }
+    val groups = remember { SettingsCatalog.groups().filter { it.items.isNotEmpty() } }
+
+    OutlinedTextField(
+        value = query,
+        onValueChange = { query = it },
+        singleLine = true,
+        label = { Text("搜索 C17 功能") },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+    )
+
+    groups.forEach { group ->
+        val items = group.items.filter { item ->
+            query.isBlank() ||
+                item.title.orEmpty().contains(query, true) ||
+                item.key.contains(query, true) ||
+                item.section.orEmpty().contains(query, true)
+        }
+        if (items.isEmpty()) return@forEach
+        SettingsSection("C17 · " + group.title.orEmpty())
         SettingsGroup {
             items.forEachIndexed { index, item ->
                 C17Row(
@@ -66,17 +72,16 @@ private fun C17Row(item: SettingsCatalog.Item, hasDividerAbove: Boolean, hasDivi
     val context = LocalContext.current
     val prefs = remember { StatusBarSettings.preferences(context) }
     var reload by remember { mutableStateOf(0) }
-    val current = remember(item.key, reload) { prefs.all[item.key] }
 
     if (item.type == SettingsCatalog.BOOLEAN) {
-        var checked by remember(item.key, current) { mutableStateOf(current as? Boolean ?: false) }
+        val current = remember(item.key, reload) { prefs.all[item.key] as? Boolean ?: false }
         SettingsToggleRow(
             title = item.title.orEmpty(),
             summary = item.description.orEmpty(),
-            checked = checked,
+            checked = current,
             onCheckedChange = { value ->
-                checked = value
                 c17Write(context, item.key, value)
+                reload++
             },
             hasDividerAbove = hasDividerAbove,
             hasDividerBelow = hasDividerBelow,
@@ -84,39 +89,62 @@ private fun C17Row(item: SettingsCatalog.Item, hasDividerAbove: Boolean, hasDivi
         return
     }
 
-    var editing by remember { mutableStateOf(false) }
-    val text = when (val value = current) {
+    val value = remember(item.key, reload) { prefs.all[item.key] }
+    val text = when (val raw = value) {
         null -> ""
-        is Float -> if (value == value.toInt().toFloat()) value.toInt().toString() else value.toString()
-        else -> value.toString()
+        is Float -> if (raw == raw.toInt().toFloat()) raw.toInt().toString() else raw.toString()
+        else -> raw.toString()
     }
+    val editable = item.type != SettingsCatalog.COLOR &&
+        item.type != SettingsCatalog.FONT &&
+        item.type != SettingsCatalog.IMAGE
+    var editing by remember { mutableStateOf(false) }
+
     SettingsCardRow(
         title = item.title.orEmpty(),
         summary = buildString {
-            append(item.description.orEmpty())
+            if (!item.description.isNullOrEmpty()) append(item.description)
             if (text.isNotEmpty()) {
                 if (isNotEmpty()) append(" · ")
                 append("当前 ").append(text)
-                if (item.unit.orEmpty().isNotEmpty()) append(item.unit)
+                if (!item.unit.isNullOrEmpty()) append(item.unit)
             }
         },
-        showArrow = item.type != SettingsCatalog.COLOR && item.type != SettingsCatalog.FONT &&
-            item.type != SettingsCatalog.IMAGE,
+        showArrow = editable,
         hasDividerAbove = hasDividerAbove,
         hasDividerBelow = hasDividerBelow,
-        onClick = { if (item.type != SettingsCatalog.COLOR) editing = true },
+        onClick = {
+            if (!editable) return@SettingsCardRow
+            if (item.type == SettingsCatalog.OPTIONS && item.values.isNotEmpty()) {
+                val index = item.values.indexOf(text)
+                val next = item.values[(index + 1).mod(item.values.size)]
+                c17Write(context, item.key, next)
+                reload++
+            } else {
+                editing = true
+            }
+        },
     )
+
     if (editing) {
         var input by remember { mutableStateOf(text) }
         AlertDialog(
             onDismissRequest = { editing = false },
-            title = { Text(item.title) },
+            title = { Text(item.title.orEmpty()) },
             text = {
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it },
                     singleLine = true,
-                    label = { Text("取值") },
+                    label = {
+                        Text(
+                            if (item.type == SettingsCatalog.NUMERIC) {
+                                "数值 ${trimNumber(item.min)} ~ ${trimNumber(item.max)}"
+                            } else {
+                                "取值"
+                            },
+                        )
+                    },
                 )
             },
             confirmButton = {
@@ -126,7 +154,7 @@ private fun C17Row(item: SettingsCatalog.Item, hasDividerAbove: Boolean, hasDivi
                         item.type == SettingsCatalog.NUMERIC -> {
                             val number = trimmed.toFloatOrNull()
                             if (number != null) {
-                                if (current is Int && number == number.toInt().toFloat()) {
+                                if (value is Int && number == number.toInt().toFloat()) {
                                     c17Write(context, item.key, number.toInt())
                                 } else {
                                     c17Write(context, item.key, number)
@@ -146,6 +174,9 @@ private fun C17Row(item: SettingsCatalog.Item, hasDividerAbove: Boolean, hasDivi
         )
     }
 }
+
+private fun trimNumber(value: Float): String =
+    if (value == value.toInt().toFloat()) value.toInt().toString() else value.toString()
 
 private fun c17Write(context: Context, key: String, value: Any) {
     val editor = StatusBarSettings.preferences(context).edit()

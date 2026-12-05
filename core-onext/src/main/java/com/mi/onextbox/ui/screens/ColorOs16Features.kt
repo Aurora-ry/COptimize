@@ -47,8 +47,8 @@ internal fun ColorOs16Features(mode: FeaturePageMode, onOpen: (FeaturePageMode) 
 
 @Composable
 private fun ColorOs16SupportedFeatures(mode: FeaturePageMode, onOpen: (FeaturePageMode) -> Unit) {
-    if (coptExtraCategoryIndex(mode) != null) {
-        CoptExtraFeaturesPage(mode)
+    if (mode == FeaturePageMode.CoptC17) {
+        CoptC17FeaturesPage()
         return
     }
     when (mode) {

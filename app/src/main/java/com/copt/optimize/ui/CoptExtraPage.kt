@@ -25,55 +25,19 @@ import com.mi.onextbox.ui.settings.SettingsSection
 import com.mi.onextbox.ui.settings.SettingsToggleRow
 
 /**
- * C优化整合页：LuckyTool + StatusC17 的条目，按 O 的卡片样式渲染。
- * category 与 core-onext 的 CoptExtraPages 分类顺序一致：
- * 0 状态栏/快捷开关，1 桌面/最近任务，2 系统界面/通知，3 系统设置/权限，4 锁屏/息屏，5 应用/游戏/相机
- *
- * inline = true 时以「追加到 O 详情页底部」的形式渲染：不显示搜索框，改为一个 C优化 分组标题。
+ * C优化 整合内容：以「追加到 O 详情页底部」的形式渲染。
+ * 每个条目先按 [coptPageOf] 找到自己该去的页，再在页内按原始分组分段。
  */
 @Composable
-fun CoptExtraPage(category: Int, inline: Boolean = false) {
-    if (category == 6) {
-        if (inline) {
-            SettingsSection("C优化 · 模块与自检")
-        }
-        CoptModulePage()
-        return
-    }
+fun CoptExtraPage(page: com.mi.onextbox.ui.screens.FeaturePageMode) {
     val context = LocalContext.current
     val all = remember { Catalog.load(context) }
-    var query by rememberSaveable { mutableStateOf("") }
-    val filtered = remember(all, category, query) {
-        all.filter { feature ->
-            coptCategoryOf(feature) == category &&
-                (query.isBlank() ||
-                    feature.title.contains(query, true) ||
-                    feature.key.contains(query, true))
-        }
-    }
-    val sections = remember(filtered) {
-        filtered.groupBy { it.group }
-            .toList()
-            .sortedWith(compareBy({ it.first }, { -it.second.size }))
-    }
+    val filtered = remember(all, page) { all.filter { coptPageOf(it) == page } }
     // 宿主页本身已经是可垂直滚动的 Column，这里必须用普通 Column，
     // 再套 LazyColumn 会因为无限高度约束直接抛 IllegalStateException。
     Column(modifier = Modifier.fillMaxWidth()) {
-        if (inline) {
-            SettingsSection("C优化 · ${coptCategoryTitle(category)}")
-        } else {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                singleLine = true,
-                label = { Text("搜索功能") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-        }
-        sections.forEach { (group, features) ->
-            SettingsSection(coptGroupTitle(group))
+        filtered.groupBy { it.group }.forEach { (group, features) ->
+            SettingsSection("C优化 · ${coptGroupTitle(group)}")
             SettingsGroup {
                 features.forEachIndexed { index, feature ->
                     CoptFeatureRow(
@@ -84,18 +48,11 @@ fun CoptExtraPage(category: Int, inline: Boolean = false) {
                 }
             }
         }
-        CoptC17Section(category)
+        if (page == com.mi.onextbox.ui.screens.FeaturePageMode.Settings) {
+            SettingsSection("C优化 · 模块与自检")
+            CoptModulePage()
+        }
     }
-}
-
-private fun coptCategoryTitle(category: Int): String = when (category) {
-    0 -> "状态栏与快捷开关"
-    1 -> "桌面与最近任务"
-    2 -> "系统界面与通知"
-    3 -> "系统设置与权限"
-    4 -> "锁屏与息屏"
-    5 -> "应用、游戏与相机"
-    else -> "功能"
 }
 
 @Composable
@@ -213,22 +170,6 @@ private fun coptSourceLabel(feature: Feature): String = when (feature.src) {
     "L" -> "LuckyTool"
     "O" -> "ONextBox"
     else -> "StatusC17"
-}
-
-/** 与 CoptExtraPages 的顺序严格一致。 */
-private fun coptCategoryOf(feature: Feature): Int {
-    val group = feature.group
-    return when {
-        group.startsWith("statusbar") -> 0
-        group == "launcher" || group == "settings-launcher" ||
-            group == "floating_window" || group == "launcher_backup" -> 1
-        group == "systemui" || group == "framework" || group == "dialog_related" ||
-            group == "sound_related" || group == "core_patch" -> 2
-        group == "settings" || group == "oplus_settings" || group == "app" ||
-            group == "application" || group == "android_related" -> 3
-        group == "lock_screen" || group == "aod" || group == "finger_print_related" -> 4
-        else -> 5
-    }
 }
 
 private val COPT_GROUP_TITLES = mapOf(

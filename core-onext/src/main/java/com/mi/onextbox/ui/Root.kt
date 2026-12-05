@@ -478,9 +478,8 @@ private sealed interface RootRoute : NavKey {
     @Serializable
     data class AppErrorDetail(val id: Long) : RootRoute
 
-    /** C优化：LuckyTool / StatusC17 整合页，index 对应 CoptExtraPages 里的分类序号。 */
     @Serializable
-    data class FeatureCoptExtra(val index: Int) : RootRoute
+    data object FeatureCoptC17 : RootRoute
 
     @Serializable
     data object FeatureAthena : RootRoute
@@ -613,15 +612,7 @@ private sealed interface RootRoute : NavKey {
 }
 
 private fun FeaturePageMode.toRootRoute(): RootRoute? = when (this) {
-    FeaturePageMode.CoptExtStatusBar,
-    FeaturePageMode.CoptExtLauncher,
-    FeaturePageMode.CoptExtSystem,
-    FeaturePageMode.CoptExtSettings,
-    FeaturePageMode.CoptExtLock,
-    FeaturePageMode.CoptExtApps,
-    FeaturePageMode.CoptExtModule -> RootRoute.FeatureCoptExtra(
-        com.mi.onextbox.ui.screens.coptExtraCategoryIndex(this) ?: 0,
-    )
+    FeaturePageMode.CoptC17 -> RootRoute.FeatureCoptC17
     FeaturePageMode.EnabledFeatures -> RootRoute.FeatureEnabledFeatures
     FeaturePageMode.Updates -> RootRoute.FeatureUpdates
     FeaturePageMode.Coui -> RootRoute.FeatureCoui
@@ -1110,7 +1101,7 @@ fun Root(
             SerializersModule {
                 polymorphic(NavKey::class) {
                     subclass(RootRoute.Main::class)
-                    subclass(RootRoute.FeatureCoptExtra::class)
+                    subclass(RootRoute.FeatureCoptC17::class)
                     subclass(RootRoute.FeatureDesktop::class)
                     subclass(RootRoute.FeatureEnabledFeatures::class)
                     subclass(RootRoute.FeatureUpdates::class)
@@ -2403,9 +2394,8 @@ fun Root(
             entry<RootRoute.FeatureTools> {
                 featureEntryContent(FeaturePageMode.Tools)
             }
-            entry<RootRoute.FeatureCoptExtra> { route ->
-                val extraMode = com.mi.onextbox.ui.screens.coptExtraModes.getOrNull(route.index)
-                if (extraMode != null) featureEntryContent(extraMode)
+            entry<RootRoute.FeatureCoptC17> {
+                featureEntryContent(FeaturePageMode.CoptC17)
             }
             entry<RootRoute.FeatureGlobalNetwork> {
                 featureEntryContent(FeaturePageMode.GlobalNetwork)
