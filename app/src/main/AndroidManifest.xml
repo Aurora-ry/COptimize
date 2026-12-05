@@ -19,12 +19,15 @@
         android:theme="@style/Theme.COpt"
         tools:replace="android:name,android:icon,android:roundIcon,android:allowBackup,android:hasFragileUserData,android:label,android:description,android:theme">
 
-        <!-- 无 LAUNCHER 入口：桌面不出现图标。LSPosed 通过 MODULE_SETTINGS 类别打开本界面 -->
+        <!-- 桌面图标可直接打开；LSPosed 也通过 MODULE_SETTINGS 类别进入本界面 -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
-            android:excludeFromRecents="true"
             android:label="C优化">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />

@@ -17,8 +17,8 @@ android {
         applicationId = "com.copt.optimize"
         minSdk = 35
         targetSdk = 37
-        versionCode = 6
-        versionName = "1.4.1"
+        versionCode = 7
+        versionName = "1.5.0"
         ndk.abiFilters.addAll(arrayOf("arm64-v8a"))
     }
 
@@ -36,8 +36,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -63,6 +63,12 @@ android {
         buildConfig = true
     }
 
+    lint {
+        // Application 类在 core-lucky 里（继承 LuckyTool 的 App），lint 的类路径看不到，误报。
+        disable += "Instantiatable"
+        abortOnError = false
+    }
+
     packaging {
         dex {
             useLegacyPackaging = true
@@ -78,6 +84,12 @@ kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
     }
+}
+
+// coui 的 navigation3 既作为 project 的本地 dex 出现，又被外部 aar 带进来，
+// release 的 mergeExtDexRelease 会把 androidx.navigation3 合并两次直接报重复类。
+configurations.all {
+    exclude(group = "androidx.navigation3")
 }
 
 dependencies {

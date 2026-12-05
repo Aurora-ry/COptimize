@@ -25,20 +25,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,15 +40,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import com.copt.optimize.BuildConfig
 import com.copt.optimize.R
 import com.copt.optimize.data.C17Catalog
@@ -66,19 +57,20 @@ import com.copt.optimize.data.Catalog
 import com.copt.optimize.data.Feature
 import com.copt.optimize.data.PrefsBridge
 import com.copt.optimize.ksu.KsuModuleInstaller
+import com.mi.onextbox.ui.common.CoptCard
+import com.mi.onextbox.ui.common.CoptOTheme
+import com.mi.onextbox.ui.common.CoptSlider
+import com.mi.onextbox.ui.common.coptPalette
+import com.mi.onextbox.ui.settings.SettingsCardRow
+import com.mi.onextbox.ui.settings.SettingsDivider
+import com.mi.onextbox.ui.settings.SettingsGroup
+import com.mi.onextbox.ui.settings.SettingsSection
+import com.mi.onextbox.ui.settings.SettingsToggleRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
-
-private val Bg = Color(0xFF0B0D12)
-private val Card = Color(0xFF151922)
-private val CardAlt = Color(0xFF1B2130)
-private val Accent = Color(0xFF7C9CFF)
-private val Accent2 = Color(0xFFB388FF)
-private val Sub = Color(0xFF8E96A8)
-private val TextMain = Color(0xFFEDEFF5)
 
 /** 界面条目：三个模块的功能在这里是同一种东西。 */
 private data class UiItem(
@@ -99,20 +91,6 @@ private data class UiItem(
 ) {
     val all: List<UiItem> get() = listOf(this) + aliases
     val sourceText: String get() = all.map { it.src }.distinct().joinToString(" + ") { Catalog.sourceLabel(it) }
-}
-
-@Composable
-fun CoptTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = darkColorScheme(
-            primary = Accent,
-            background = Bg,
-            surface = Card,
-            onBackground = TextMain,
-            onSurface = TextMain,
-        ),
-        content = content,
-    )
 }
 
 /** 同名开关按标题归一化合并：一个功能只出现一行，写的时候两边一起写。 */
@@ -173,27 +151,28 @@ fun CoptScreen() {
     }
 
     LaunchedEffect(Unit) {
-        delay(1500)
+        delay(1400)
         showSplash = false
     }
 
-    Box(Modifier.fillMaxSize().background(Bg)) {
-        AnimatedVisibility(
-            visible = !showSplash,
-            enter = fadeIn(tween(400)) + slideInVertically(tween(400)) { it / 14 },
-        ) {
-            Column(Modifier.fillMaxSize().statusBarsPadding()) {
-                Header(count = items.size)
-                when (tab) {
-                    0 -> FeatureList(items)
-                    1 -> ModulePage()
-                    else -> AboutPage()
+    CoptOTheme {
+        Box(Modifier.fillMaxSize()) {
+            AnimatedVisibility(
+                visible = !showSplash,
+                enter = fadeIn(tween(360)) + slideInVertically(tween(360)) { it / 18 },
+            ) {
+                Column(Modifier.fillMaxSize()) {
+                    when (tab) {
+                        0 -> FeatureList(items)
+                        1 -> ModulePage()
+                        else -> AboutPage()
+                    }
+                    BottomBar(tab) { tab = it }
                 }
-                BottomBar(tab) { tab = it }
             }
-        }
-        AnimatedVisibility(visible = showSplash, exit = fadeOut(tween(360))) {
-            SplashScreen()
+            AnimatedVisibility(visible = showSplash, exit = fadeOut(tween(320))) {
+                SplashScreen()
+            }
         }
     }
 }
@@ -202,47 +181,113 @@ fun CoptScreen() {
 private fun SplashScreen() {
     var started by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { started = true }
-    val scale by animateFloatAsState(if (started) 1f else 0.72f, tween(900), label = "splash")
+    val appear by animateFloatAsState(if (started) 1f else 0.86f, tween(760), label = "splash")
+    val colors = coptPalette()
 
-    Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                Modifier.size(104.dp).clip(RoundedCornerShape(28.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFF10151F), Color(0xFF070910)))),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_copt_fg),
-                    contentDescription = null,
-                    modifier = Modifier.size(104.dp),
-                )
-            }
-            Spacer(Modifier.height(22.dp))
-            Text("C优化", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = TextMain, modifier = Modifier.alpha(scale))
-            Spacer(Modifier.height(10.dp))
-            Text("LuckyTool · ONextBox · StatusC17 三合一", fontSize = 13.sp, color = Sub)
-            Spacer(Modifier.height(6.dp))
-            Text("一套权限 · 一份功能列表 · 一个界面", fontSize = 12.sp, color = Sub.copy(alpha = 0.75f))
+            Image(
+                painter = painterResource(R.drawable.ic_copt_fg),
+                contentDescription = null,
+                modifier = Modifier.size(112.dp),
+            )
+            Spacer(Modifier.height(18.dp))
+            Text(
+                "C优化", fontSize = 30.sp, fontWeight = FontWeight.SemiBold,
+                color = colors.onBackground, modifier = Modifier.alpha(appear),
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "LuckyTool · ONextBox · StatusC17 三合一", fontSize = 13.sp,
+                color = colors.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "一套权限 · 一份功能列表 · 一个界面", fontSize = 12.sp,
+                color = colors.onSurfaceVariant,
+            )
         }
     }
 }
 
 @Composable
-private fun Header(count: Int) {
-    Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun AppHeader(count: Int) {
+    val colors = coptPalette()
+    Box(
+        Modifier.fillMaxWidth()
+            .statusBarsPadding()
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp)
+            .height(132.dp)
+            .clip(RoundedCornerShape(26.dp))
+            .background(
+                androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(colors.primary, colors.primary.copy(alpha = 0.68f)),
+                ),
+            )
+            .padding(horizontal = 20.dp, vertical = 18.dp),
     ) {
-        Box(
-            Modifier.size(34.dp).clip(CircleShape)
-                .background(Brush.linearGradient(listOf(Accent, Accent2))),
-            contentAlignment = Alignment.Center,
-        ) { Text("C", color = Color.White, fontWeight = FontWeight.Bold) }
-        Spacer(Modifier.width(10.dp))
-        Column {
-            Text("C优化", fontSize = 19.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
-            Text("$count 项功能 · 已合并三个模块", fontSize = 11.sp, color = Sub)
+        Column(Modifier.align(Alignment.BottomStart)) {
+            Text(
+                "C优化", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = Color.White,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                if (count > 0) "v${BuildConfig.VERSION_NAME} · $count 项功能" else "v${BuildConfig.VERSION_NAME} · 三个模块合一",
+                fontSize = 13.sp, color = Color.White.copy(alpha = 0.92f),
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                "LuckyTool · ONextBox · StatusC17", fontSize = 12.sp,
+                color = Color.White.copy(alpha = 0.72f),
+            )
         }
+        Image(
+            painter = painterResource(R.drawable.ic_copt_fg),
+            contentDescription = null,
+            modifier = Modifier.align(Alignment.TopEnd).size(40.dp),
+        )
+    }
+}
+
+@Composable
+private fun SearchField(value: String, onValueChange: (String) -> Unit) {
+    val colors = coptPalette()
+    CoptCard(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        cornerRadius = 20.dp,
+        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = TextStyle(color = colors.onSurface, fontSize = 15.sp),
+            cursorBrush = SolidColor(colors.primary),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            modifier = Modifier.fillMaxWidth(),
+            decorationBox = { inner ->
+                if (value.isEmpty()) {
+                    Text("搜索功能或键名", fontSize = 15.sp, color = colors.onSurfaceVariant)
+                }
+                inner()
+            },
+        )
+    }
+}
+
+@Composable
+private fun SourceChip(label: String, value: String, current: String, onClick: (String) -> Unit) {
+    val colors = coptPalette()
+    val selected = value == current
+    Box(
+        Modifier.clip(RoundedCornerShape(50))
+            .background(if (selected) colors.primary.copy(alpha = 0.16f) else colors.containerHigh)
+            .clickable { onClick(value) }
+            .padding(horizontal = 14.dp, vertical = 7.dp),
+    ) {
+        Text(
+            label, fontSize = 12.sp, color = if (selected) colors.primary else colors.onSurfaceVariant,
+        )
     }
 }
 
@@ -266,34 +311,29 @@ private fun FeatureList(all: List<UiItem>) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            singleLine = true,
-            placeholder = { Text("搜索功能或键名", color = Sub, fontSize = 14.sp) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-            shape = RoundedCornerShape(16.dp),
-        )
-        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        AppHeader(all.size)
+        SearchField(query, { query = it })
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             SourceChip("全部", "ALL", source) { source = it }
             SourceChip("LuckyTool", "L", source) { source = it }
             SourceChip("ONextBox", "O", source) { source = it }
             SourceChip("StatusC17", "C17", source) { source = it }
         }
-        Spacer(Modifier.height(6.dp))
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp)) {
             grouped.forEach { (group, groupItems) ->
                 item(key = "h-${group.first}-${group.second}") {
-                    Text(
-                        "${Catalog.sourceLabel(group.first)} · ${group.second}",
-                        fontSize = 12.sp,
-                        color = Sub,
-                        modifier = Modifier.padding(start = 22.dp, top = 14.dp, bottom = 6.dp),
-                    )
+                    SettingsSection("${Catalog.sourceLabel(group.first)} · ${group.second}")
                 }
-                items(groupItems, key = { it.src + "|" + it.prefs + "|" + it.key }) { item ->
-                    FeatureRow(item) { editing = item }
+                item(key = "g-${group.first}-${group.second}") {
+                    SettingsGroup(bottomPadding = 14.dp) {
+                        groupItems.forEachIndexed { index, item ->
+                            if (index > 0) SettingsDivider()
+                            FeatureRow(item) { editing = item }
+                        }
+                    }
                 }
             }
         }
@@ -310,22 +350,41 @@ private fun FeatureList(all: List<UiItem>) {
 }
 
 @Composable
-private fun SourceChip(label: String, value: String, current: String, onClick: (String) -> Unit) {
-    val selected = value == current
-    Box(
-        Modifier.clip(RoundedCornerShape(50))
-            .background(if (selected) Accent.copy(alpha = 0.22f) else Card)
-            .clickable { onClick(value) }
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-    ) {
-        Text(label, fontSize = 12.sp, color = if (selected) Accent else Sub)
+private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
+    val context = LocalContext.current
+    if (item.type == "switch") {
+        var enabled by remember(item.key) { mutableStateOf(readSwitch(context, item)) }
+        SettingsToggleRow(
+            title = item.title,
+            summary = item.sourceText,
+            checked = enabled,
+            onCheckedChange = {
+                enabled = it
+                if (!writeSwitch(context, item, it)) {
+                    Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
+                }
+            },
+        )
+    } else {
+        val tail = when (item.type) {
+            "list" -> currentOptionLabel(context, item)
+            "number", "slider" -> currentNumber(context, item)
+            else -> currentText(context, item)
+        }
+        SettingsCardRow(
+            title = item.title,
+            summary = item.sourceText,
+            trailing = tail,
+            showArrow = true,
+            onClick = onOpen,
+        )
     }
 }
 
 private fun readSwitch(context: android.content.Context, item: UiItem): Boolean = item.all.any { unit ->
-        if (unit.src == "C17") c17Read(context, unit.key, unit.default == "true")
-        else PrefsBridge.readBool(context, unit.toFeature())
-    }
+    if (unit.src == "C17") c17Read(context, unit.key, unit.default == "true")
+    else PrefsBridge.readBool(context, unit.toFeature())
+}
 
 private fun writeSwitch(context: android.content.Context, item: UiItem, value: Boolean): Boolean =
     item.all.map { unit ->
@@ -334,172 +393,209 @@ private fun writeSwitch(context: android.content.Context, item: UiItem, value: B
     }.all { it }
 
 @Composable
-private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
-    val context = LocalContext.current
-    var enabled by remember(item.key) {
-        mutableStateOf(if (item.type == "switch") readSwitch(context, item) else false)
-    }
-
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(16.dp)).background(Card)
-            .clickable { if (item.type != "switch") onOpen() }
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(item.title, fontSize = 14.sp, color = TextMain, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.height(3.dp))
-            val tail = when (item.type) {
-                "switch" -> item.key
-                "list" -> "${item.key} · ${currentOptionLabel(context, item)}"
-                "number", "slider" -> "${item.key} · ${currentNumber(context, item)}"
-                else -> "${item.key} · ${currentText(context, item)}"
-            }
-            Text(
-                "${item.sourceText} · $tail",
-                fontSize = 10.sp,
-                color = Sub,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        if (item.type == "switch") {
-            Switch(
-                checked = enabled,
-                onCheckedChange = {
-                    enabled = it
-                    if (!writeSwitch(context, item, it)) {
-                        Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
-                    }
-                },
-                colors = SwitchDefaults.colors(checkedTrackColor = Accent),
-            )
-        } else {
-            Text("›", fontSize = 18.sp, color = Sub)
-        }
-    }
-}
-
-@Composable
 private fun OptionDialog(item: UiItem, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val current = currentOptionValue(context, item)
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(item.title, fontSize = 16.sp) },
-        text = {
-            LazyColumn(Modifier.height(if (item.values.size > 6) 320.dp else 56.dp * item.values.size.coerceAtLeast(1))) {
-                items(item.values.indices.toList()) { index ->
-                    val value = item.values[index]
-                    val label = item.labels.getOrNull(index) ?: value
-                    Row(
-                        Modifier.fillMaxWidth().clickable {
-                            PrefsBridge.writeString(context, item.toFeature(), value)
-                            onDismiss()
-                        }.padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = value == current, onClick = {
-                            PrefsBridge.writeString(context, item.toFeature(), value)
-                            onDismiss()
-                        })
-                        Text(label, fontSize = 14.sp, color = TextMain)
-                    }
-                }
+    val palette = coptPalette()
+    var current by remember { mutableStateOf(currentText(context, item)) }
+    val labels = if (item.labels.size == item.values.size) item.labels else item.values
+    Dialog(onDismissRequest = onDismiss) {
+        CoptCard(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            cornerRadius = 26.dp,
+            insideMargin = PaddingValues(vertical = 16.dp, horizontal = 0.dp),
+        ) {
+            Text(
+                item.title,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.onSurface,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 10.dp),
+            )
+            item.values.forEachIndexed { index, value ->
+                if (index > 0) SettingsDivider()
+                SettingsCardRow(
+                    title = labels.getOrElse(index) { value },
+                    summary = "",
+                    trailing = if (value == current) "✓" else null,
+                    onClick = {
+                        current = value
+                        val ok = if (item.src == "C17") c17WriteString(context, item.key, value)
+                        else PrefsBridge.writeString(context, item.toFeature(), value)
+                        if (!ok) Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
+                        onDismiss()
+                    },
+                )
             }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭") } },
-    )
+        }
+    }
 }
 
 @Composable
 private fun NumberDialog(item: UiItem, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val upper = if (item.max > item.min) item.max else item.min + 100f
+    val palette = coptPalette()
     var value by remember { mutableStateOf(readNumberValue(context, item)) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(item.title, fontSize = 16.sp) },
-        text = {
-            Column {
-                Text(value.roundToInt().toString(), fontSize = 14.sp, color = Accent)
-                Slider(
-                    value = value.coerceIn(item.min, upper),
-                    onValueChange = { value = it.roundToInt().toFloat() },
-                    valueRange = item.min..upper,
+    val min = item.min
+    val max = if (item.max > item.min) item.max else item.min + 100f
+    Dialog(onDismissRequest = onDismiss) {
+        CoptCard(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            cornerRadius = 26.dp,
+            insideMargin = PaddingValues(20.dp),
+        ) {
+            Text(
+                item.title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+                color = palette.onSurface,
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                formatNumber(item, value), fontSize = 15.sp, color = palette.primary,
+            )
+            CoptSlider(
+                value = value.coerceIn(min, max),
+                onValueChange = {
+                    // C17 的数值项步长普遍是 0.01，界面上按 0.1 吸附，避免滑出一串小数
+                    value = if (item.src == "C17") (it * 10f).roundToInt() / 10f else it.roundToInt().toFloat()
+                },
+                valueRange = min..max,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Text(
+                    "保存",
+                    fontSize = 15.sp,
+                    color = palette.primary,
+                    modifier = Modifier.clickable {
+                        val ok = if (item.src == "C17") c17WriteFloat(context, item.key, value)
+                        else PrefsBridge.writeNumber(context, item.toFeature(), value)
+                        if (!ok) Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
+                        onDismiss()
+                    }.padding(8.dp),
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    "取消", fontSize = 15.sp, color = palette.onSurfaceVariant,
+                    modifier = Modifier.clickable { onDismiss() }.padding(8.dp),
                 )
             }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                PrefsBridge.writeNumber(context, item.toFeature(), value.roundToInt())
-                onDismiss()
-            }) { Text("保存") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
-    )
+        }
+    }
 }
 
 @Composable
 private fun TextDialog(item: UiItem, onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val palette = coptPalette()
     var value by remember { mutableStateOf(currentText(context, item)) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(item.title, fontSize = 16.sp) },
-        text = {
-            OutlinedTextField(value = value, onValueChange = { value = it }, singleLine = true)
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                PrefsBridge.writeString(context, item.toFeature(), value)
-                onDismiss()
-            }) { Text("保存") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
-    )
+    Dialog(onDismissRequest = onDismiss) {
+        CoptCard(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            cornerRadius = 26.dp,
+            insideMargin = PaddingValues(20.dp),
+        ) {
+            Text(
+                item.title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+                color = palette.onSurface,
+            )
+            Spacer(Modifier.height(12.dp))
+            Box(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                    .background(palette.containerHigh)
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+            ) {
+                BasicTextField(
+                    value = value,
+                    onValueChange = { value = it },
+                    textStyle = TextStyle(color = palette.onSurface, fontSize = 14.sp),
+                    cursorBrush = SolidColor(palette.primary),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Text(
+                    "保存", fontSize = 15.sp, color = palette.primary,
+                    modifier = Modifier.clickable {
+                        val ok = if (item.src == "C17") c17WriteString(context, item.key, value)
+                        else PrefsBridge.writeString(context, item.toFeature(), value)
+                        if (!ok) Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
+                        onDismiss()
+                    }.padding(8.dp),
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    "取消", fontSize = 15.sp, color = palette.onSurfaceVariant,
+                    modifier = Modifier.clickable { onDismiss() }.padding(8.dp),
+                )
+            }
+        }
+    }
 }
 
 private fun readNumberValue(context: android.content.Context, item: UiItem): Float {
-    val fallback = item.default.toFloatOrNull()?.roundToInt() ?: item.min.roundToInt()
-    return if (item.src == "C17") {
-        runCatching { dev.puitheme.StatusBarSettings.preferences(context)?.getInt(item.key, fallback) ?: fallback }
-            .getOrDefault(fallback).toFloat()
-    } else {
-        PrefsBridge.readNumber(context, item.toFeature(), fallback).toFloat()
+    val fallback = item.default.toFloatOrNull() ?: 0f
+    if (item.src == "C17") {
+        // C17 的数值项一律按 Float 存，读的时候兼容历史的 Int
+        return runCatching { c17ReadFloat(context, item.key, fallback) }.getOrDefault(fallback)
     }
+    return PrefsBridge.readNumber(context, item.toFeature(), fallback)
 }
 
-private fun currentOptionValue(context: android.content.Context, item: UiItem): String {
-    val stored = currentText(context, item)
-    return if (stored in item.values) stored else item.values.firstOrNull().orEmpty()
-}
+/** 小数步长的项（C17 的偏移、字距等）保留一位小数，整数项照旧显示整数。 */
+private fun formatNumber(item: UiItem, value: Float): String =
+    if (item.src == "C17" && value != value.roundToInt().toFloat()) {
+        String.format(java.util.Locale.US, "%.1f", value)
+    } else {
+        value.roundToInt().toString()
+    }
 
 private fun currentOptionLabel(context: android.content.Context, item: UiItem): String {
-    val value = currentOptionValue(context, item)
-    val index = item.values.indexOf(value)
-    return if (index >= 0) item.labels.getOrNull(index) ?: value else value
+    val stored = currentText(context, item)
+    val index = item.values.indexOf(stored)
+    return if (index >= 0) item.labels.getOrElse(index) { stored } else stored
 }
 
 private fun currentNumber(context: android.content.Context, item: UiItem): String =
-    readNumberValue(context, item).roundToInt().toString()
+    formatNumber(item, readNumberValue(context, item))
 
 private fun currentText(context: android.content.Context, item: UiItem): String =
-    if (item.src == "C17") {
-        runCatching {
-            dev.puitheme.StatusBarSettings.preferences(context)?.getString(item.key, item.default) ?: item.default
-        }.getOrDefault(item.default)
-    } else {
-        PrefsBridge.readString(context, item.toFeature())
-    }
+    if (item.src == "C17") c17ReadString(context, item.key, item.default)
+    else PrefsBridge.readString(context, item.toFeature())
 
 private fun c17Read(context: android.content.Context, key: String, fallback: Boolean): Boolean =
-    runCatching { dev.puitheme.StatusBarSettings.preferences(context)?.getBoolean(key, fallback) ?: fallback }
+    runCatching { dev.puitheme.StatusBarSettings.preferences(context).getBoolean(key, fallback) }
         .getOrDefault(fallback)
 
 private fun c17Write(context: android.content.Context, key: String, value: Boolean): Boolean = runCatching {
-    dev.puitheme.StatusBarSettings.preferences(context)?.edit()?.putBoolean(key, value)?.commit() ?: false
+    dev.puitheme.StatusBarSettings.preferences(context).edit().putBoolean(key, value).commit()
+}.getOrDefault(false)
+
+private fun c17ReadString(context: android.content.Context, key: String, fallback: String): String =
+    runCatching { dev.puitheme.StatusBarSettings.preferences(context).getString(key, fallback) }
+        .getOrDefault(fallback) ?: fallback
+
+private fun c17WriteString(context: android.content.Context, key: String, value: String): Boolean = runCatching {
+    dev.puitheme.StatusBarSettings.preferences(context).edit().putString(key, value).commit()
+}.getOrDefault(false)
+
+private fun c17ReadInt(context: android.content.Context, key: String, fallback: Int): Int =
+    runCatching { dev.puitheme.StatusBarSettings.preferences(context).getInt(key, fallback) }
+        .getOrDefault(fallback)
+
+private fun c17ReadFloat(context: android.content.Context, key: String, fallback: Float): Float {
+    val prefs = dev.puitheme.StatusBarSettings.preferences(context)
+    return runCatching { prefs.getFloat(key, fallback) }.getOrElse {
+        runCatching { prefs.getInt(key, fallback.toInt()).toFloat() }.getOrDefault(fallback)
+    }
+}
+
+private fun c17WriteInt(context: android.content.Context, key: String, value: Int): Boolean = runCatching {
+    dev.puitheme.StatusBarSettings.preferences(context).edit().putInt(key, value).commit()
+}.getOrDefault(false)
+
+private fun c17WriteFloat(context: android.content.Context, key: String, value: Float): Boolean = runCatching {
+    dev.puitheme.StatusBarSettings.preferences(context).edit().putFloat(key, value).commit()
 }.getOrDefault(false)
 
 private fun UiItem.toFeature() = Feature(
@@ -509,21 +605,26 @@ private fun UiItem.toFeature() = Feature(
 
 @Composable
 private fun BottomBar(tab: Int, onChange: (Int) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().navigationBarsPadding()
-            .padding(horizontal = 16.dp, vertical = 10.dp)
-            .clip(RoundedCornerShape(20.dp)).background(CardAlt).padding(6.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    val colors = coptPalette()
+    CoptCard(
+        modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+        cornerRadius = 26.dp,
+        insideMargin = PaddingValues(6.dp),
     ) {
-        listOf("功能", "模块", "关于").forEachIndexed { index, label ->
-            Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
-                    .background(if (tab == index) Accent.copy(alpha = 0.18f) else Color.Transparent)
-                    .clickable { onChange(index) }
-                    .padding(vertical = 11.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(label, fontSize = 13.sp, color = if (tab == index) Accent else Sub)
+        Row(Modifier.fillMaxWidth()) {
+            listOf("功能", "模块", "关于").forEachIndexed { index, label ->
+                Box(
+                    Modifier.weight(1f).clip(RoundedCornerShape(20.dp))
+                        .background(if (tab == index) colors.primary.copy(alpha = 0.14f) else Color.Transparent)
+                        .clickable { onChange(index) }
+                        .padding(vertical = 11.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        label, fontSize = 13.sp,
+                        color = if (tab == index) colors.primary else colors.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -554,115 +655,95 @@ private fun ModulePage() {
 
     LaunchedEffect(Unit) { refresh() }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item { AppHeader(0) }
+        item { SettingsSection("性能模块") }
         item {
-            Text("性能模块", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "随包内置的 KernelSU / APatch 模块，用于 SystemUI 渲染缓存。安装即释放到 /data/adb/modules/copt_performance，重启后生效。",
-                fontSize = 12.sp,
-                color = Sub,
-            )
-            Spacer(Modifier.height(16.dp))
-            Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(16.dp),
-            ) {
-                Text(if (installed) "已安装 ${version.ifBlank { "" }}" else "未安装", fontSize = 14.sp, color = TextMain)
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    when {
+            SettingsGroup {
+                SettingsCardRow(
+                    title = if (installed) "已安装 ${version.ifBlank { "" }}" else "未安装",
+                    summary = when {
                         !rootOk -> "当前没有 root 授权，无法写入 /data/adb/modules"
                         busy -> "正在处理…"
                         message.isNotBlank() -> message
-                        else -> "root 正常"
+                        else -> "随包内置，释放到 /data/adb/modules/copt_performance"
                     },
-                    fontSize = 11.sp,
-                    color = Sub,
                 )
-                Spacer(Modifier.height(14.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Box(
-                        Modifier.clip(RoundedCornerShape(14.dp))
-                            .background(Accent.copy(alpha = if (busy) 0.1f else 0.2f))
-                            .clickable(enabled = !busy) {
-                                busy = true
-                                scope.launch(Dispatchers.IO) {
-                                    val result = KsuModuleInstaller.install(context)
-                                    withContext(Dispatchers.Main) {
-                                        busy = false
-                                        message = result.message
-                                        Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
-                                    }
-                                    refresh()
-                                }
+                SettingsDivider()
+                SettingsCardRow(
+                    title = if (installed) "重新安装模块" else "安装模块",
+                    summary = "重启后生效",
+                    showArrow = true,
+                    enabled = !busy,
+                    onClick = {
+                        busy = true
+                        scope.launch(Dispatchers.IO) {
+                            val result = KsuModuleInstaller.install(context)
+                            withContext(Dispatchers.Main) {
+                                busy = false
+                                message = result.message
+                                Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
                             }
-                            .padding(horizontal = 18.dp, vertical = 10.dp),
-                    ) { Text(if (installed) "重新安装" else "安装模块", fontSize = 13.sp, color = Accent) }
-
-                    if (installed) {
-                        Box(
-                            Modifier.clip(RoundedCornerShape(14.dp)).background(CardAlt)
-                                .clickable(enabled = !busy) {
-                                    busy = true
-                                    scope.launch(Dispatchers.IO) {
-                                        val result = KsuModuleInstaller.uninstall()
-                                        withContext(Dispatchers.Main) {
-                                            busy = false
-                                            message = result.message
-                                            Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
-                                        }
-                                        refresh()
-                                    }
-                                }
-                                .padding(horizontal = 18.dp, vertical = 10.dp),
-                        ) { Text("移除", fontSize = 13.sp, color = Sub) }
-                    }
-                }
-            }
-        }
-
-        item {
-            Spacer(Modifier.height(22.dp))
-            Text("外观与生效", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "控制中心编辑、液态玻璃等重交互界面在同一个应用内打开；改完开关后可一键重启系统界面让设置立即生效。",
-                fontSize = 12.sp,
-                color = Sub,
-            )
-            Spacer(Modifier.height(12.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(16.dp)) {
-                Box(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CardAlt)
-                        .clickable {
-                            val intent = android.content.Intent()
-                                .setClassName(context.packageName, "dev.puitheme.ModernMainActivity")
-                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                            runCatching { context.startActivity(intent) }
-                                .onFailure { Toast.makeText(context, "无法打开外观编辑", Toast.LENGTH_SHORT).show() }
+                            refresh()
                         }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
-                ) {
-                    Text("控制中心与液态玻璃编辑", fontSize = 13.sp, color = TextMain)
-                }
-                Spacer(Modifier.height(10.dp))
-                Box(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CardAlt)
-                        .clickable(enabled = !busy) {
+                    },
+                )
+                if (installed) {
+                    SettingsDivider()
+                    SettingsCardRow(
+                        title = "移除模块",
+                        summary = "删除 /data/adb/modules/copt_performance",
+                        showArrow = true,
+                        enabled = !busy,
+                        onClick = {
                             busy = true
                             scope.launch(Dispatchers.IO) {
-                                val result = KsuModuleInstaller.restartSystemUi()
+                                val result = KsuModuleInstaller.uninstall()
                                 withContext(Dispatchers.Main) {
                                     busy = false
                                     message = result.message
-                                    Toast.makeText(context, result.message, Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, result.message, Toast.LENGTH_LONG).show()
                                 }
+                                refresh()
+                            }
+                        },
+                    )
+                }
+            }
+        }
+        item { SettingsSection("外观与生效") }
+        item {
+            SettingsGroup {
+                SettingsCardRow(
+                    title = "控制中心与液态玻璃编辑",
+                    summary = "在同一个应用内打开",
+                    showArrow = true,
+                    onClick = {
+                        val intent = android.content.Intent()
+                            .setClassName(context.packageName, "dev.puitheme.ModernMainActivity")
+                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        runCatching { context.startActivity(intent) }
+                            .onFailure { Toast.makeText(context, "无法打开外观编辑", Toast.LENGTH_SHORT).show() }
+                    },
+                )
+                SettingsDivider()
+                SettingsCardRow(
+                    title = "重启系统界面",
+                    summary = "让刚改的开关立刻生效",
+                    showArrow = true,
+                    enabled = !busy,
+                    onClick = {
+                        busy = true
+                        scope.launch(Dispatchers.IO) {
+                            val result = KsuModuleInstaller.restartSystemUi()
+                            withContext(Dispatchers.Main) {
+                                busy = false
+                                message = result.message
+                                Toast.makeText(context, result.message, Toast.LENGTH_SHORT).show()
                             }
                         }
-                        .padding(horizontal = 16.dp, vertical = 13.dp),
-                ) {
-                    Text("重启系统界面", fontSize = 13.sp, color = TextMain)
-                }
+                    },
+                )
             }
         }
     }
@@ -670,42 +751,34 @@ private fun ModulePage() {
 
 @Composable
 private fun AboutPage() {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item { AppHeader(0) }
+        item { SettingsSection("关于") }
         item {
-            Text("C优化 ${BuildConfig.VERSION_NAME}", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "三个 ColorOS 增强模块的功能合并为一个应用：一套权限、一份功能列表、一个界面。",
-                fontSize = 13.sp,
-                color = Sub,
-            )
-            Spacer(Modifier.height(22.dp))
-            Text("鸣谢", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
-            Spacer(Modifier.height(10.dp))
+            SettingsGroup {
+                SettingsCardRow(
+                    title = "C优化 ${BuildConfig.VERSION_NAME}",
+                    summary = "三个 ColorOS 增强模块的功能合并为一个应用：一套权限、一份功能列表、一个界面。",
+                )
+            }
         }
-        items(
-            listOf(
-                "LuckyTool" to "luckyzyx · GPL-3.0",
-                "ONextBox" to "MiToverG422 · GPL-3.0",
-                "StatusC17" to "SANWU5 · GPL-3.0",
-            )
-        ) { pair ->
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(14.dp)).background(Card)
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
-            ) {
-                Text(pair.first, fontSize = 14.sp, color = TextMain, modifier = Modifier.weight(1f))
-                Text(pair.second, fontSize = 11.sp, color = Sub)
+        item { SettingsSection("鸣谢") }
+        item {
+            SettingsGroup {
+                SettingsCardRow(title = "LuckyTool", summary = "luckyzyx · GPL-3.0")
+                SettingsDivider()
+                SettingsCardRow(title = "ONextBox", summary = "MiToverG422 · GPL-3.0")
+                SettingsDivider()
+                SettingsCardRow(title = "StatusC17", summary = "SANWU5 · GPL-3.0")
             }
         }
         item {
-            Spacer(Modifier.height(18.dp))
-            Text(
-                "功能实现来自以上三个开源项目，界面与整合由 C优化 项目组完成。按 GPL-3.0 分发，源码随包提供。",
-                fontSize = 12.sp,
-                color = Sub,
-            )
+            SettingsGroup {
+                SettingsCardRow(
+                    title = "功能实现来自以上开源项目",
+                    summary = "界面与整合由 C优化 项目组完成，按 GPL-3.0 分发，源码随包提供。",
+                )
+            }
         }
     }
 }

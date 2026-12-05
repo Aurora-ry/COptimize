@@ -8,6 +8,7 @@ import com.luckyzyx.luckytool.utils.putBoolean
 import com.luckyzyx.luckytool.utils.putInt
 import com.luckyzyx.luckytool.utils.putString
 import com.luckyzyx.luckytool.utils.getString as luckyGetString
+import kotlin.math.roundToInt
 
 /**
  * 统一配置读写：三个上游模块各自保留自己的偏好文件与键名（宿主 Hook 按原样读取），
@@ -38,14 +39,19 @@ object PrefsBridge {
         else -> c17Write(context) { it.putString(feature.key, value) }
     }
 
-    fun readNumber(context: Context, feature: Feature, fallback: Int): Int = when (feature.src) {
-        "L" -> context.getInt(feature.prefs, feature.key, fallback)
-        else -> c17Prefs(context)?.getInt(feature.key, fallback) ?: fallback
+    fun readNumber(context: Context, feature: Feature, fallback: Float): Float = when (feature.src) {
+        "L" -> context.getInt(feature.prefs, feature.key, fallback.toInt()).toFloat()
+        else -> c17Prefs(context)?.let { prefs ->
+            // C17 的数值项按 Float 存，历史版本也可能写成 Int，两种都要能读回来
+            runCatching { prefs.getFloat(feature.key, fallback) }
+                .getOrElse { runCatching { prefs.getInt(feature.key, fallback.toInt()).toFloat() }.getOrDefault(fallback) }
+        } ?: fallback
     }
 
-    fun writeNumber(context: Context, feature: Feature, value: Int): Boolean = when (feature.src) {
-        "L" -> context.putInt(feature.prefs, feature.key, value)
-        else -> c17Write(context) { it.putInt(feature.key, value) }
+    fun writeNumber(context: Context, feature: Feature, value: Float): Boolean = when (feature.src) {
+        "L" -> context.putInt(feature.prefs, feature.key, value.roundToInt())
+        // C17 宿主用 getFloat 读取，写 Int 会读不到（或直接类型转换失败）
+        else -> c17Write(context) { it.putFloat(feature.key, value) }
     }
 
     private fun c17Prefs(context: Context): android.content.SharedPreferences? =
