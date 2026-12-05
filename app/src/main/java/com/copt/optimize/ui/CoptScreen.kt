@@ -323,6 +323,21 @@ private fun FeatureList(all: List<UiItem>) {
             SourceChip("StatusC17", "C17", source) { source = it }
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp)) {
+            if (grouped.isEmpty()) {
+                item {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text("没有匹配的功能", fontSize = 15.sp, color = coptPalette().onSurface)
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "换个关键词，或把上方来源切回「全部」",
+                            fontSize = 12.sp, color = coptPalette().onSurfaceVariant,
+                        )
+                    }
+                }
+            }
             grouped.forEach { (group, groupItems) ->
                 item(key = "h-${group.first}-${group.second}") {
                     SettingsSection("${Catalog.sourceLabel(group.first)} · ${group.second}")
@@ -330,8 +345,7 @@ private fun FeatureList(all: List<UiItem>) {
                 item(key = "g-${group.first}-${group.second}") {
                     SettingsGroup(bottomPadding = 14.dp) {
                         groupItems.forEachIndexed { index, item ->
-                            if (index > 0) SettingsDivider()
-                            FeatureRow(item) { editing = item }
+                            FeatureRow(item, hasDividerBelow = index < groupItems.lastIndex) { editing = item }
                         }
                     }
                 }
@@ -350,7 +364,7 @@ private fun FeatureList(all: List<UiItem>) {
 }
 
 @Composable
-private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
+private fun FeatureRow(item: UiItem, hasDividerBelow: Boolean = false, onOpen: () -> Unit) {
     val context = LocalContext.current
     if (item.type == "switch") {
         var enabled by remember(item.key) { mutableStateOf(readSwitch(context, item)) }
@@ -358,6 +372,7 @@ private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
             title = item.title,
             summary = item.sourceText,
             checked = enabled,
+            hasDividerBelow = hasDividerBelow,
             onCheckedChange = {
                 enabled = it
                 if (!writeSwitch(context, item, it)) {
@@ -376,6 +391,7 @@ private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
             summary = item.sourceText,
             trailing = tail,
             showArrow = true,
+            hasDividerBelow = hasDividerBelow,
             onClick = onOpen,
         )
     }
@@ -668,8 +684,8 @@ private fun ModulePage() {
                         message.isNotBlank() -> message
                         else -> "随包内置，释放到 /data/adb/modules/copt_performance"
                     },
+                    hasDividerBelow = true,
                 )
-                SettingsDivider()
                 SettingsCardRow(
                     title = if (installed) "重新安装模块" else "安装模块",
                     summary = "重启后生效",
@@ -718,6 +734,7 @@ private fun ModulePage() {
                     title = "控制中心与液态玻璃编辑",
                     summary = "在同一个应用内打开",
                     showArrow = true,
+                    hasDividerBelow = true,
                     onClick = {
                         val intent = android.content.Intent()
                             .setClassName(context.packageName, "dev.puitheme.ModernMainActivity")
@@ -726,7 +743,6 @@ private fun ModulePage() {
                             .onFailure { Toast.makeText(context, "无法打开外观编辑", Toast.LENGTH_SHORT).show() }
                     },
                 )
-                SettingsDivider()
                 SettingsCardRow(
                     title = "重启系统界面",
                     summary = "让刚改的开关立刻生效",
@@ -758,25 +774,44 @@ private fun AboutPage() {
             SettingsGroup {
                 SettingsCardRow(
                     title = "C优化 ${BuildConfig.VERSION_NAME}",
-                    summary = "三个 ColorOS 增强模块的功能合并为一个应用：一套权限、一份功能列表、一个界面。",
+                    summary = "LuckyTool、ONextBox、StatusC17 三个模块的功能合并成一个应用：一套 LSPosed 激活、一套 root 授权、一份功能列表、一个界面。",
+                    hasDividerBelow = true,
+                )
+                SettingsCardRow(
+                    title = "配置写回各模块原本的键",
+                    summary = "三个模块的 Hook 一行没改，只把它们的配置项放到同一页，所以任意一边原本生效的功能，这里改完照样生效。",
+                    hasDividerBelow = true,
+                )
+                SettingsCardRow(
+                    title = "许可",
+                    summary = "GPL-3.0，源码与构建脚本随包提供。",
                 )
             }
         }
         item { SettingsSection("鸣谢") }
         item {
             SettingsGroup {
-                SettingsCardRow(title = "LuckyTool", summary = "luckyzyx · GPL-3.0")
-                SettingsDivider()
-                SettingsCardRow(title = "ONextBox", summary = "MiToverG422 · GPL-3.0")
-                SettingsDivider()
-                SettingsCardRow(title = "StatusC17", summary = "SANWU5 · GPL-3.0")
+                SettingsCardRow(
+                    title = "LuckyTool",
+                    summary = "luckyzyx · GPL-3.0 · 状态栏、控制中心、系统应用等大量 Hook",
+                    hasDividerBelow = true,
+                )
+                SettingsCardRow(
+                    title = "ONextBox",
+                    summary = "MiToverG422 · GPL-3.0 · 界面风格与 ColorOS 16/17 特性实现",
+                    hasDividerBelow = true,
+                )
+                SettingsCardRow(
+                    title = "StatusC17",
+                    summary = "SANWU5 · GPL-3.0 · 状态栏图标、布局与液态玻璃观感",
+                )
             }
         }
         item {
             SettingsGroup {
                 SettingsCardRow(
-                    title = "功能实现来自以上开源项目",
-                    summary = "界面与整合由 C优化 项目组完成，按 GPL-3.0 分发，源码随包提供。",
+                    title = "整合说明",
+                    summary = "功能实现全部来自上面三个开源项目，本应用只做整合与界面；原作者信息不在应用内展示，署名保留在关于页与仓库 CREDITS.md。",
                 )
             }
         }
