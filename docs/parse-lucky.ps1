@@ -1,36 +1,71 @@
-# 解析 LuckyTool 页面 DSL，导出 (pageKey, packName, prefsName, type, key, titleRes, default) 目录
+# 解析 LuckyTool 页面 DSL，导出功能项（含下拉选项、滑块范围）
 $ErrorActionPreference = 'Stop'
-$root = 'D:\AndroidDev\projects\COptimize\core-lucky\src\main\java\com\luckyzyx\luckytool\ui\compose'
+$root = 'D:\AndroidDev\projects\COptimize\core-lucky\src\main'
 $outFile = 'D:\AndroidDev\projects\COptimize\build\catalog\lucky_catalog.tsv'
+New-Item -ItemType Directory -Force -Path (Split-Path $outFile) | Out-Null
+
+function Load-Strings($path) {
+    $map = @{}
+    if (-not (Test-Path $path)) { return $map }
+    $xml = Get-Content -LiteralPath $path -Raw -Encoding UTF8
+    foreach ($m in [regex]::Matches($xml, '<string name="([^"]+)"[^>]*>(.*?)</string>', 'Singleline')) {
+        $map[$m.Groups[1].Value] = ($m.Groups[2].Value -replace '\\''', "'" -replace '&amp;', '&' -replace '<[^>]+>', '').Trim()
+    }
+    return $map
+}
+
+$zh = Load-Strings (Join-Path $root 'res\values-zh-rCN\strings.xml')
+$en = Load-Strings (Join-Path $root 'res\values\strings.xml')
+function Resolve-Ref($value) {
+    if ($value -match '^@string/(.+)$') {
+        $name = $matches[1]
+        if ($zh.ContainsKey($name)) { return $zh[$name] }
+        if ($en.ContainsKey($name)) { return $en[$name] }
+        return $name
+    }
+    return $value
+}
+
+$arrays = @{}
+foreach ($path in @("$root\res\values-zh-rCN\arrays.xml", "$root\res\values\arrays.xml")) {
+    if (-not (Test-Path $path)) { continue }
+    $xml = Get-Content -LiteralPath $path -Raw -Encoding UTF8
+    foreach ($m in [regex]::Matches($xml, '<string-array name="([^"]+)"[^>]*>(.*?)</string-array>', 'Singleline')) {
+        $name = $m.Groups[1].Value
+        if ($arrays.ContainsKey($name)) { continue }
+        $items = @()
+        foreach ($i in [regex]::Matches($m.Groups[2].Value, '<item>(.*?)</item>', 'Singleline')) {
+            $items += (Resolve-Ref ($i.Groups[1].Value.Trim()))
+        }
+        $arrays[$name] = $items
+    }
+}
 
 $rows = New-Object System.Collections.Generic.List[string]
-$rows.Add("pageKey`tpackName`tprefsName`ttype`tkey`ttitleRes`tdefault")
+$rows.Add("pageKey`tpackName`tprefsName`ttype`tkey`ttitleRes`tdefault`tvalues`tlabels`tmin`tmax")
 
-$files = Get-ChildItem $root -Recurse -Filter *.kt
+$files = Get-ChildItem "$root\java\com\luckyzyx\luckytool\ui\compose" -Recurse -Filter *.kt
 foreach ($f in $files) {
-    $text = Get-Content $f.FullName -Raw
+    $text = Get-Content $f.FullName -Raw -Encoding UTF8
     if ($text -notmatch 'PageSpec\(') { continue }
 
-    $pageKey = ''
+    $pageKey = ''; $packName = ''; $prefsName = ''
     if ($text -match 'pageKey\s*=\s*"([^"]+)"') { $pageKey = $matches[1] }
-    $packName = ''
     if ($text -match 'packName\s*=\s*"([^"]+)"') { $packName = $matches[1] }
-    $prefsName = ''
     if ($text -match 'prefsName\s*=\s*([A-Za-z0-9_.]+)') { $prefsName = $matches[1] }
 
-    # 逐行找 DSL 调用
     $lines = Get-Content $f.FullName
     for ($i = 0; $i -lt $lines.Count; $i++) {
-        $line = $lines[$i]
-        if ($line -notmatch '^\s+(switch|list|slider|custom|page|note|button)\s*\(') { continue }
+        if ($lines[$i] -notmatch '^\s+(switch|list|slider)\s*\(') { continue }
         $type = $matches[1]
 
-        # 收集这次调用的参数文本（最多 14 行，遇到 ) 结束）
         $chunk = ''
-        for ($j = $i; $j -lt [Math]::Min($i + 14, $lines.Count); $j++) {
+        $depth = 0
+        for ($j = $i; $j -lt [Math]::Min($i + 20, $lines.Count); $j++) {
             $chunk += $lines[$j] + "`n"
-            $t = $lines[$j].TrimEnd()
-            if ($t.EndsWith(')') -or $t.EndsWith('),')) { break }
+            $depth += ([regex]::Matches($lines[$j], '\(')).Count
+            $depth -= ([regex]::Matches($lines[$j], '\)')).Count
+            if ($depth -le 0) { break }
         }
 
         $key = ''
@@ -45,11 +80,28 @@ foreach ($f in $files) {
         if ($chunk -match 'default\s*=\s*"([^"]*)"') { $default = $matches[1] }
         elseif ($chunk -match 'default\s*=\s*(true|false)') { $default = $matches[1] }
 
-        $rows.Add(("{0}`t{1}`t{2}`t{3}`t{4}`t{5}`t{6}" -f $pageKey, $packName, $prefsName, $type, $key, $titleRes, $default))
+        $values = @(); $labels = @(); $min = ''; $max = ''
+        if ($type -eq 'list') {
+            if ($chunk -match 'entryValues\s*=\s*arrayOf\(([^)]*)\)') {
+                $values = [regex]::Matches($matches[1], '"([^"]*)"') | ForEach-Object { $_.Groups[1].Value }
+            }
+            if ($chunk -match 'entries\s*=\s*c\.resources\.getStringArray\(R\.array\.([A-Za-z0-9_]+)\)') {
+                $arrayName = $matches[1]
+                if ($arrays.ContainsKey($arrayName)) { $labels = $arrays[$arrayName] }
+            } elseif ($chunk -match 'entries\s*=\s*arrayOf\(([^)]*)\)') {
+                $labels = [regex]::Matches($matches[1], '"([^"]*)"') | ForEach-Object { $_.Groups[1].Value }
+            }
+        } elseif ($type -eq 'slider') {
+            if ($chunk -match 'valueRange\s*=\s*(-?\d+(?:\.\d+)?)\s*\.\.\s*(-?\d+(?:\.\d+)?)') {
+                $min = $matches[1]; $max = $matches[2]
+            }
+        }
+
+        $rows.Add(("{0}`t{1}`t{2}`t{3}`t{4}`t{5}`t{6}`t{7}`t{8}`t{9}`t{10}" -f `
+                    $pageKey, $packName, $prefsName, $type, $key, $titleRes, $default,
+            ($values -join '|'), ($labels -join '|'), $min, $max))
     }
 }
 
-New-Item -ItemType Directory -Force -Path (Split-Path $outFile) | Out-Null
-Set-Content $outFile $rows -Encoding utf8
-"导出 $($rows.Count - 1) 条功能项到 $outFile"
-$rows | Select-Object -Skip 1 -First 8
+Set-Content -LiteralPath $outFile -Value $rows -Encoding UTF8
+"导出 $($rows.Count - 1) 条功能项；数组定义 $($arrays.Count) 组"

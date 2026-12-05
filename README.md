@@ -37,6 +37,11 @@ LuckyTool 与 ONextBox 的目录在构建前由 `docs/gen-catalog.ps1` 生成到
 
 无 `LAUNCHER`。`CoptEntry` hook `com.android.settings.homepage.TopLevelSettings#onCreatePreferences`，在设置首页插入「C优化」条目进入本应用；同时拦截本进程内对 http / https / tg / mailto / market 等外部链接的跳转。
 
+## 交互与模块安装
+
+- 开关型条目直接切换；下拉型（Lucky `list` / C17 `options`）弹出单选项；数值型（Lucky `slider` / C17 `numeric`）弹出滑块；文本型弹出输入框。改动立刻写回对应模块的偏好。
+- 「模块」页把随包内置的 KernelSU / APatch 模块（`assets/performance-module`）释放到 `/data/adb/modules/copt_performance`：先解到应用缓存，再用 libsu 以 root 复制并 `chown 0:0`、`chmod 0755`，标记 `update`，重启后生效。页面上可安装、重装、移除，并显示是否已授权 root。
+
 ## 构建
 
 ```powershell

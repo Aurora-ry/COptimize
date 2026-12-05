@@ -13,6 +13,10 @@ data class Feature(
     val key: String,
     val title: String,
     val default: String,
+    val values: List<String> = emptyList(),
+    val labels: List<String> = emptyList(),
+    val min: Float = 0f,
+    val max: Float = 100f,
 )
 
 object Catalog {
@@ -39,6 +43,10 @@ object Catalog {
                         key = o.optString("k"),
                         title = o.optString("n").ifBlank { o.optString("k") },
                         default = o.optString("d"),
+                        values = splitList(o.optString("v")),
+                        labels = splitList(o.optString("l")),
+                        min = o.optString("mn").toFloatOrNull() ?: 0f,
+                        max = o.optString("mx").toFloatOrNull() ?: 100f,
                     )
                 }
             }
@@ -46,6 +54,9 @@ object Catalog {
         cache = list
         return list
     }
+
+    private fun splitList(raw: String): List<String> =
+        if (raw.isBlank()) emptyList() else raw.split('|')
 
     /** 作用包的中文名，用于分组标题。 */
     fun packageLabel(pkg: String): String = when (pkg.substringBefore(',')) {
