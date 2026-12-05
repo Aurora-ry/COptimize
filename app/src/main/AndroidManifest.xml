@@ -31,6 +31,29 @@
             </intent-filter>
         </activity>
 
+        <!-- 上游三套模块自带的界面只在应用内部使用，禁止被外部应用直接拉起 -->
+        <activity android:name="dev.puitheme.ModernMainActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+        <activity android:name="dev.puitheme.PerformanceControlActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+        <activity-alias android:name="dev.puitheme.PerformanceControlActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+        <activity android:name="com.luckyzyx.luckytool.ui.activity.MainActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+        <activity android:name="com.mi.onextbox.MainActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+        <activity android:name="com.simple.spiderman.CrashActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+        <activity android:name="com.canhub.cropper.CropImageActivity"
+            android:exported="false"
+            tools:node="merge" tools:replace="android:exported" />
+
         <meta-data
             android:name="xposedmodule"
             android:value="true" />

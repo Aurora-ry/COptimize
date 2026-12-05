@@ -37,6 +37,11 @@ LuckyTool 与 ONextBox 的目录在构建前由 `docs/gen-catalog.ps1` 生成到
 
 无 `LAUNCHER`。`CoptEntry` hook `com.android.settings.homepage.TopLevelSettings#onCreatePreferences`，在设置首页插入「C优化」条目进入本应用；同时拦截本进程内对 http / https / tg / mailto / market 等外部链接的跳转。
 
+## 重名功能怎么处理
+
+三套模块有 21 组功能是同一件事（例如「禁用 APK 签名验证」「移除充电完成通知」）。这类条目在列表里只出现一行，副标题标出来源（`LuckyTool + ONextBox`），开关状态取「任一来源已开启」，拨动时同时写进两边各自的偏好键，不需要再分辨该用哪一个模块。
+
+控制中心编辑、液态玻璃这类重交互界面不搬进列表，保留在应用内部（模块页 → 控制中心与液态玻璃编辑）；改完开关可在同一页一键重启系统界面。
 ## 交互与模块安装
 
 - 开关型条目直接切换；下拉型（Lucky `list` / C17 `options`）弹出单选项；数值型（Lucky `slider` / C17 `numeric`）弹出滑块；文本型弹出输入框。改动立刻写回对应模块的偏好。

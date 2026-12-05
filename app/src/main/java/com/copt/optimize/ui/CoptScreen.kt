@@ -91,7 +91,12 @@ private data class UiItem(
     val min: Float = 0f,
     val max: Float = 100f,
     val default: String = "",
-)
+    /** 同一个功能在别的模块里也有一份时，写在同一行、一起写下去。 */
+    val aliases: List<UiItem> = emptyList(),
+) {
+    val all: List<UiItem> get() = listOf(this) + aliases
+    val sourceText: String get() = all.map { it.src }.distinct().joinToString(" + ") { Catalog.sourceLabel(it) }
+}
 
 @Composable
 fun CoptTheme(content: @Composable () -> Unit) {
@@ -105,6 +110,32 @@ fun CoptTheme(content: @Composable () -> Unit) {
         ),
         content = content,
     )
+}
+
+/** 同名开关按标题归一化合并：一个功能只出现一行，写的时候两边一起写。 */
+private fun mergeSameFeature(list: List<UiItem>): List<UiItem> {
+    val merged = ArrayList<UiItem>(list.size)
+    val slot = HashMap<String, Int>()
+    for (item in list) {
+        if (item.type != "switch") {
+            merged.add(item)
+            continue
+        }
+        val norm = item.title.replace(Regex("[\\s　]"), "").lowercase()
+        val at = slot[norm]
+        if (at == null) {
+            slot[norm] = merged.size
+            merged.add(item)
+        } else {
+            val host = merged[at]
+            if (host.src == item.src) {
+                merged.add(item)
+            } else {
+                merged[at] = host.copy(aliases = host.aliases + item)
+            }
+        }
+    }
+    return merged
 }
 
 @Composable
@@ -135,7 +166,7 @@ fun CoptScreen() {
                 default = it.defaultValue,
             )
         }
-        fromCatalog + fromC17
+        mergeSameFeature(fromCatalog + fromC17)
     }
 
     LaunchedEffect(Unit) {
@@ -216,7 +247,7 @@ private fun FeatureList(all: List<UiItem>) {
 
     val filtered = remember(query, source, all) {
         all.filter { item ->
-            (source == "ALL" || item.src == source) &&
+            (source == "ALL" || item.all.any { it.src == source }) &&
                 (query.isBlank() ||
                     item.title.contains(query, true) ||
                     item.key.contains(query, true) ||
@@ -284,15 +315,22 @@ private fun SourceChip(label: String, value: String, current: String, onClick: (
     }
 }
 
+private fun readSwitch(context: android.content.Context, item: UiItem): Boolean = item.all.any { unit ->
+        if (unit.src == "C17") c17Read(context, unit.key, unit.default == "true")
+        else PrefsBridge.readBool(context, unit.toFeature())
+    }
+
+private fun writeSwitch(context: android.content.Context, item: UiItem, value: Boolean): Boolean =
+    item.all.map { unit ->
+        if (unit.src == "C17") c17Write(context, unit.key, value)
+        else PrefsBridge.writeBool(context, unit.toFeature(), value)
+    }.all { it }
+
 @Composable
 private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
     val context = LocalContext.current
     var enabled by remember(item.key) {
-        mutableStateOf(
-            if (item.type != "switch") false
-            else if (item.src == "C17") c17Read(context, item.key, item.default == "true")
-            else PrefsBridge.readBool(context, item.toFeature()),
-        )
+        mutableStateOf(if (item.type == "switch") readSwitch(context, item) else false)
     }
 
     Row(
@@ -312,7 +350,7 @@ private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
                 else -> "${item.key} · ${currentText(context, item)}"
             }
             Text(
-                "${Catalog.sourceLabel(item.src)} · $tail",
+                "${item.sourceText} · $tail",
                 fontSize = 10.sp,
                 color = Sub,
                 maxLines = 1,
@@ -324,9 +362,9 @@ private fun FeatureRow(item: UiItem, onOpen: () -> Unit) {
                 checked = enabled,
                 onCheckedChange = {
                     enabled = it
-                    val ok = if (item.src == "C17") c17Write(context, item.key, it)
-                    else PrefsBridge.writeBool(context, item.toFeature(), it)
-                    if (!ok) Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
+                    if (!writeSwitch(context, item, it)) {
+                        Toast.makeText(context, "写入失败", Toast.LENGTH_SHORT).show()
+                    }
                 },
                 colors = SwitchDefaults.colors(checkedTrackColor = Accent),
             )
@@ -572,6 +610,51 @@ private fun ModulePage() {
                                 .padding(horizontal = 18.dp, vertical = 10.dp),
                         ) { Text("移除", fontSize = 13.sp, color = Sub) }
                     }
+                }
+            }
+        }
+
+        item {
+            Spacer(Modifier.height(22.dp))
+            Text("外观与生效", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "控制中心编辑、液态玻璃等重交互界面在同一个应用内打开；改完开关后可一键重启系统界面让设置立即生效。",
+                fontSize = 12.sp,
+                color = Sub,
+            )
+            Spacer(Modifier.height(12.dp))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(16.dp)) {
+                Box(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CardAlt)
+                        .clickable {
+                            val intent = android.content.Intent()
+                                .setClassName(context.packageName, "dev.puitheme.ModernMainActivity")
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            runCatching { context.startActivity(intent) }
+                                .onFailure { Toast.makeText(context, "无法打开外观编辑", Toast.LENGTH_SHORT).show() }
+                        }
+                        .padding(horizontal = 16.dp, vertical = 13.dp),
+                ) {
+                    Text("控制中心与液态玻璃编辑", fontSize = 13.sp, color = TextMain)
+                }
+                Spacer(Modifier.height(10.dp))
+                Box(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CardAlt)
+                        .clickable(enabled = !busy) {
+                            busy = true
+                            scope.launch(Dispatchers.IO) {
+                                val result = KsuModuleInstaller.restartSystemUi()
+                                withContext(Dispatchers.Main) {
+                                    busy = false
+                                    message = result.message
+                                    Toast.makeText(context, result.message, Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                        .padding(horizontal = 16.dp, vertical = 13.dp),
+                ) {
+                    Text("重启系统界面", fontSize = 13.sp, color = TextMain)
                 }
             }
         }

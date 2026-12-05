@@ -53,6 +53,15 @@ object KsuModuleInstaller {
         }
     }
 
+    /** 重启 SystemUI，让写进偏好里的开关立刻生效。 */
+    fun restartSystemUi(): Result {
+        if (!isRootAvailable()) return Result(false, "没有拿到 root 授权")
+        val result = Shell.cmd(
+            "killall com.android.systemui 2>/dev/null || pkill -f com.android.systemui 2>/dev/null || pidof com.android.systemui | xargs -r kill"
+        ).exec()
+        return if (result.isSuccess) Result(true, "已重启系统界面") else Result(false, "重启失败")
+    }
+
     fun uninstall(): Result {
         if (!isRootAvailable()) return Result(false, "没有拿到 root 授权")
         val result = Shell.cmd("rm -rf $TARGET").exec()

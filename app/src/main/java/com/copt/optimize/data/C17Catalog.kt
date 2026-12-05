@@ -23,7 +23,9 @@ object C17Catalog {
     )
 
     fun all(): List<Entry> = runCatching {
-        SettingsCatalog.allItems().map { item ->
+        SettingsCatalog.allItems()
+            .filter { it.type !in setOf("color", "font", "image") }
+            .map { item ->
             Entry(
                 key = item.key,
                 title = item.title,
