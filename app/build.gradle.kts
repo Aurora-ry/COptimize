@@ -17,8 +17,8 @@ android {
         applicationId = "com.copt.optimize"
         minSdk = 35
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.0.6"
+        versionCode = 8
+        versionName = "1.0.7"
         ndk.abiFilters.addAll(arrayOf("arm64-v8a"))
     }
 
@@ -67,6 +67,9 @@ android {
         // Application 类在 core-lucky 里（继承 LuckyTool 的 App），lint 的类路径看不到，误报。
         disable += "Instantiatable"
         abortOnError = false
+        // lintVital 的 ASM 分析在 release 包里会抛 NegativeArraySizeException（ASM Frame.merge 的已知问题），
+        // 直接把构建打挂。它只做“致命问题”检查，这里关掉，改由人工校验产物的入口类与清单。
+        checkReleaseBuilds = false
     }
 
     packaging {

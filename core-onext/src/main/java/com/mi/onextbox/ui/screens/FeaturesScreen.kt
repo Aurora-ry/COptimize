@@ -1692,6 +1692,9 @@ private fun FeatureSubPage(
     if (rememberSystemAdaptationVersion() == SystemAdaptationVersion.ColorOs16 &&
         mode != FeaturePageMode.Coui && mode != FeaturePageMode.SoftLightGlass && mode != FeaturePageMode.LiquidGlass && mode != FeaturePageMode.Aod && mode != FeaturePageMode.SystemMessages) {
         ColorOs16Features(mode, onOpenSubPage)
+        // ColorOS 16 走的是另一套页面实现，注入必须在这里也补一次，
+        // 否则这批整合条目在 CO16 设备上会整片消失（看起来像“功能没有效果”）。
+        CoptExtraPageHost.inline?.invoke(mode)
         return
     }
     when (mode) {

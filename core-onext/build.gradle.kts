@@ -19,8 +19,8 @@ android {
         buildConfigField("long", "APP_BUILD_TIMESTAMP", "0L")
         buildConfigField("String", "LIBXPOSED_API_VERSION", "\"102.0.0\"")
         buildConfigField("String", "APPLICATION_ID", "\"com.copt.optimize\"")
-        buildConfigField("String", "VERSION_NAME", "\"1.0.6\"")
-        buildConfigField("int", "VERSION_CODE", "7")
+        buildConfigField("String", "VERSION_NAME", "\"1.0.7\"")
+        buildConfigField("int", "VERSION_CODE", "8")
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
@@ -43,6 +43,10 @@ android {
             excludes += "META-INF/LGPL2.1"
             excludes += "META-INF/LICENSE*"
             excludes += "META-INF/NOTICE*"
+            // 把 xposed 入口清单统一交给 :app，避免多个模块各带一份导致合并冲突
+            excludes += "META-INF/xposed/java_init.list"
+            excludes += "META-INF/xposed/module.prop"
+            excludes += "META-INF/xposed/scope.list"
         }
     }
 

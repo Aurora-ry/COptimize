@@ -33,6 +33,8 @@ android {
     packaging {
         resources {
             excludes += setOf("META-INF/AL2.0", "META-INF/LGPL2.1", "META-INF/LICENSE*", "META-INF/NOTICE*")
+            // 把 xposed 入口清单统一交给 :app，避免多个模块各带一份导致合并冲突
+            excludes += setOf("META-INF/xposed/java_init.list", "META-INF/xposed/module.prop", "META-INF/xposed/scope.list")
         }
     }
 }

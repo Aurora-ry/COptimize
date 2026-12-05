@@ -34,9 +34,11 @@ fun CoptModulePage() {
     }
     val scopeCount = remember {
         runCatching {
-            context.assets.open("META-INF/xposed/scope.list").bufferedReader().useLines { lines ->
-                lines.count { it.isNotBlank() }
-            }
+            // scope.list 打在 APK 根目录的 META-INF/xposed 下（java resources），不在 assets 里，
+            // 用 assets.open 永远读不到，这里走类加载器的资源流。
+            context.classLoader?.getResourceAsStream("META-INF/xposed/scope.list")
+                ?.bufferedReader()
+                ?.useLines { lines -> lines.count { it.isNotBlank() } } ?: 0
         }.getOrDefault(0)
     }
     // 真正决定“开关有没有效果”的是这条通道：模块与 LSPosed 框架的 service 没连上时，
