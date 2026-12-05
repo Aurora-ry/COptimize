@@ -17,8 +17,8 @@ android {
         applicationId = "com.copt.optimize"
         minSdk = 35
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         ndk.abiFilters.addAll(arrayOf("arm64-v8a"))
     }
 
@@ -86,10 +86,13 @@ kotlin {
     }
 }
 
-// coui 的 navigation3 既作为 project 的本地 dex 出现，又被外部 aar 带进来，
-// release 的 mergeExtDexRelease 会把 androidx.navigation3 合并两次直接报重复类。
+// coui 的 navigation3-ui 是以源码形式编进工程的本地产物，与官方 navigation3-ui aar
+// （navigation-compose 传递带入）类名完全重复（androidx.navigation3.ListUtilsKt）。
+// 只排掉重复的 ui 产物，runtime 必须保留 —— 排掉 runtime 会导致
+// NoClassDefFoundError: SaveableStateHolderNavEntryDecoratorKt。
 configurations.all {
-    exclude(group = "androidx.navigation3")
+    exclude(group = "androidx.navigation3", module = "navigation3-ui")
+    exclude(group = "androidx.navigation3", module = "navigation3-ui-android")
 }
 
 dependencies {
