@@ -2608,6 +2608,8 @@
     <string name="np_need_allow">需要允许</string>
     <string name="np_state_on">已开启</string>
     <string name="np_state_off">已关闭</string>
+    <string name="copt_updates_source">随安装包发布，按版本列出改动</string>
+    <string name="copt_updates_entry_count">共 %1$d 个版本记录</string>
 </resources>
 
 

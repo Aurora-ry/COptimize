@@ -10,6 +10,7 @@ import com.mi.onextbox.BuildConfig
 import com.mi.onextbox.ui.common.AppLogStore
 import com.mi.onextbox.ui.common.ShellLogger
 import com.mi.onextbox.ui.onboarding.ActivationGate
+import com.mi.onextbox.ui.screens.CoptUpdateNotes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -65,9 +66,9 @@ object AppUpdater {
             }
         }
 
-    internal suspend fun findReleaseNotes(versionName: String): String? =
+    internal suspend fun findReleaseNotes(context: Context, versionName: String): String? =
         withContext(Dispatchers.IO) {
-            ReleaseNotesLookup.find(versionName,
+            val remote = ReleaseNotesLookup.find(versionName,
                 byTag = { repository, tag ->
                     try {
                         releaseNotesEntry(JSONObject(getText("https://api.github.com/repos/$repository/releases/tags/$tag")))
@@ -83,7 +84,16 @@ object AppUpdater {
                     (0 until releases.length()).map { releaseNotesEntry(releases.getJSONObject(it)) }
                 },
             )?.body
+            // GitHub 接口不可达（国内网络常见）时不要给用户看「暂无更新说明」：
+            // 随包带着 C优化 自己的发布记录，先按版本找，找不到就用最新一条。
+            remote?.takeIf { it.isNotBlank() } ?: bundledReleaseNotes(context, versionName)
         }
+
+    private fun bundledReleaseNotes(context: Context, versionName: String): String? {
+        val snapshot = CoptUpdateNotes.load(context)
+        val entry = snapshot.entryOf(versionName) ?: snapshot.entries.firstOrNull()
+        return entry?.takeIf { it.items.isNotEmpty() }?.toPlainText()
+    }
 
     private fun releaseNotesEntry(json: JSONObject): ReleaseNotesEntry {
         val assets = json.optJSONArray("assets") ?: JSONArray()

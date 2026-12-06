@@ -32,13 +32,13 @@ android {
 
     defaultConfig {
         minSdk = 35
-        buildConfigField("String", "APP_VERSION_CODE_LABEL", "\"EX01\"")
+        buildConfigField("String", "APP_VERSION_CODE_LABEL", "\"17\"")
         buildConfigField("String", "APP_BUILD_TIME", "\"2026-12-05 12:00:00 UTC+8\"")
         buildConfigField("long", "APP_BUILD_TIMESTAMP", "0L")
         buildConfigField("String", "LIBXPOSED_API_VERSION", "\"102.0.0\"")
         buildConfigField("String", "APPLICATION_ID", "\"com.copt.optimize\"")
-        buildConfigField("String", "VERSION_NAME", "\"1.0.15\"")
-        buildConfigField("int", "VERSION_CODE", "16")
+        buildConfigField("String", "VERSION_NAME", "\"1.0.16\"")
+        buildConfigField("int", "VERSION_CODE", "17")
         ndk {
             abiFilters += listOf("arm64-v8a")
         }

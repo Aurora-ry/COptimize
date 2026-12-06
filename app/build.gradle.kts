@@ -44,8 +44,8 @@ android {
         applicationId = "com.copt.optimize"
         minSdk = 35
         targetSdk = 37
-        versionCode = 16
-        versionName = "1.0.15"
+        versionCode = 17
+        versionName = "1.0.16"
         ndk.abiFilters.addAll(arrayOf("arm64-v8a"))
     }
 

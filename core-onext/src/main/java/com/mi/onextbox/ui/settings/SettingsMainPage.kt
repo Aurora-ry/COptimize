@@ -1040,7 +1040,7 @@ fun SoftwareUpdateReleaseNotesPage(state: SoftwareUpdateUiState, onOpenFeatureUp
         notesLoading = value.isNullOrBlank()
         if (value.isNullOrBlank()) {
             value = try {
-                AppUpdater.findReleaseNotes(versionName)
+                AppUpdater.findReleaseNotes(context, versionName)
             } catch (cancel: CancellationException) {
                 throw cancel
             } catch (_: Exception) {

@@ -2644,6 +2644,8 @@
     <string name="copt_ext_module">C优化 · 模块与自检</string>
     <string name="copt_c17_title">状态栏增强（C17）</string>
     <string name="np_state_off">Off</string>
+    <string name="copt_updates_source">Bundled with this build; lists what changed in each version</string>
+    <string name="copt_updates_entry_count">%1$d versions recorded</string>
 </resources>
 
 
