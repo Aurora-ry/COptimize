@@ -6,6 +6,24 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// 与上游一致：用 smali 把 src/c16StackedSignal 汇编成 c16-stacked-signal.dex，
+// 由 :app 以 assets.srcDir 方式打包。缺了它，C16 堆叠信号绘制永远拿不到 donor dex。
+val c16Smali by configurations.creating
+dependencies { c16Smali("org.smali:smali:2.5.2") }
+val c16Assets = layout.buildDirectory.dir("generated/c16StackedSignal/assets")
+val assembleC16StackedSignal by tasks.registering(JavaExec::class) {
+    classpath = c16Smali
+    mainClass.set("org.jf.smali.Main")
+    inputs.dir("src/c16StackedSignal")
+    outputs.file(c16Assets.map { it.file("c16-stacked-signal.dex") })
+    doFirst {
+        val output = c16Assets.get().file("c16-stacked-signal.dex").asFile
+        output.parentFile.mkdirs()
+        args = listOf("assemble", file("src/c16StackedSignal").absolutePath, "-o", output.absolutePath)
+    }
+}
+tasks.named("preBuild").configure { dependsOn(assembleC16StackedSignal) }
+
 android {
     namespace = "com.mi.onextbox"
     compileSdk {
@@ -20,7 +38,7 @@ android {
         buildConfigField("String", "LIBXPOSED_API_VERSION", "\"102.0.0\"")
         buildConfigField("String", "APPLICATION_ID", "\"com.copt.optimize\"")
         buildConfigField("String", "VERSION_NAME", "\"1.0.10\"")
-        buildConfigField("int", "VERSION_CODE", "11")
+        buildConfigField("int", "VERSION_CODE", "12")
         ndk {
             abiFilters += listOf("arm64-v8a")
         }

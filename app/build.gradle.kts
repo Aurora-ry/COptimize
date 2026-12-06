@@ -1,8 +1,35 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// 与上游 ONextBox 一致的开源许可证资产（Sync 到 assets/third_party/...）
+val couiLicenseAssets = layout.buildDirectory.dir("generated/couiLicenses/assets")
+val prepareCouiLicenses by tasks.registering(Sync::class) {
+    from(rootProject.file("third_party/coui")) { include("LICENSE", "UPSTREAM.txt", "sources.json") }
+    into(couiLicenseAssets.map { it.dir("third_party/coui") })
+}
+val browserLicenseAssets = layout.buildDirectory.dir("generated/browserLicenses/assets")
+val prepareBrowserLicenses by tasks.registering(Sync::class) {
+    from(rootProject.file("third_party/oppo-browser-purify")) { include("LICENSE", "NOTICE") }
+    into(browserLicenseAssets.map { it.dir("third_party/oppo-browser-purify") })
+}
+val twemojiLicenseAssets = layout.buildDirectory.dir("generated/twemojiLicenses/assets")
+val prepareTwemojiLicenses by tasks.registering(Sync::class) {
+    from(rootProject.file("third_party/discord-twemoji")) { include("LICENSE-GRAPHICS", "NOTICE", "sources.json") }
+    into(twemojiLicenseAssets.map { it.dir("third_party/discord-twemoji") })
+}
+val androidLogoLicenseAssets = layout.buildDirectory.dir("generated/androidLogoLicenses/assets")
+val prepareAndroidLogoLicenses by tasks.registering(Sync::class) {
+    from(rootProject.file("third_party/aosp-version-logos")) { include("LICENSE", "NOTICE", "sources.json") }
+    into(androidLogoLicenseAssets.map { it.dir("third_party/aosp-version-logos") })
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(":core-onext:assembleC16StackedSignal")
+    dependsOn(prepareCouiLicenses, prepareBrowserLicenses, prepareTwemojiLicenses, prepareAndroidLogoLicenses)
 }
 
 android {
@@ -17,8 +44,8 @@ android {
         applicationId = "com.copt.optimize"
         minSdk = 35
         targetSdk = 37
-        versionCode = 11
-        versionName = "1.0.10"
+        versionCode = 12
+        versionName = "1.0.11"
         ndk.abiFilters.addAll(arrayOf("arm64-v8a"))
     }
 
@@ -62,6 +89,13 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // 打包 :core-onext 生成的 c16 堆叠信号 donor dex（上游是 app 模块自己生成并打包）
+    sourceSets.getByName("main").assets.srcDir(project(":core-onext").layout.buildDirectory.dir("generated/c16StackedSignal/assets"))
+    sourceSets.getByName("main").assets.srcDir(couiLicenseAssets.get().asFile)
+    sourceSets.getByName("main").assets.srcDir(browserLicenseAssets.get().asFile)
+    sourceSets.getByName("main").assets.srcDir(twemojiLicenseAssets.get().asFile)
+    sourceSets.getByName("main").assets.srcDir(androidLogoLicenseAssets.get().asFile)
 
     lint {
         // Application 类在 core-lucky 里（继承 LuckyTool 的 App），lint 的类路径看不到，误报。
