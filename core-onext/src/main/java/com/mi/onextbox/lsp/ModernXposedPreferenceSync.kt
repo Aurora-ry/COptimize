@@ -221,6 +221,9 @@ object ModernXposedPreferenceSync : XposedServiceHelper.OnServiceListener {
 
     override fun onServiceBind(service: XposedService) {
         LspFrameworkService.bind(service)
+        // 合并后的应用只保留这一个 libxposed 监听（XposedServiceHelper 只有一个静态槽位），
+        // C17 的 SettingsFrameworkMirror 靠这里拿服务，否则它的开关永远镜像不到宿主进程。
+        runCatching { C17FrameworkBridge.onServiceBind(service) }
         initializer.execute {
             if (!LspFrameworkService.isCurrent(service)) return@execute
             runCatching {
@@ -242,6 +245,7 @@ object ModernXposedPreferenceSync : XposedServiceHelper.OnServiceListener {
 
     override fun onServiceDied(service: XposedService) {
         val wasCurrent = LspFrameworkService.unbind(service)
+        runCatching { C17FrameworkBridge.onServiceDied(service) }
         clearRemoteBinding(service)
         if (!wasCurrent) return
         Log.w(TAG, "Xposed service disconnected")

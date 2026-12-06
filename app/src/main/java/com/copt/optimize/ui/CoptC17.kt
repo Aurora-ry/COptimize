@@ -179,22 +179,12 @@ private fun trimNumber(value: Float): String =
     if (value == value.toInt().toFloat()) value.toInt().toString() else value.toString()
 
 private fun c17Write(context: Context, key: String, value: Any) {
-    val editor = StatusBarSettings.preferences(context).edit()
     when (value) {
-        is Boolean -> editor.putBoolean(key, value)
-        is Int -> editor.putInt(key, value)
-        is Float -> editor.putFloat(key, value)
-        is Long -> editor.putLong(key, value)
-        is String -> editor.putString(key, value)
+        is Boolean, is Int, is Float, is Long, is String -> Unit
         else -> return
     }
-    editor.commit()
-    // C17 的宿主进程是靠 SettingsProvider 的变更通知刷新的：只写 prefs 不 notify，
-    // 开关看起来“存住了”但系统界面不会重新读。这里补一次通知，改动立刻生效。
-    runCatching {
-        context.contentResolver.notifyChange(
-            android.net.Uri.parse(StatusBarSettings.CONTENT_URI),
-            null,
-        )
-    }
+    // 走 StatusBarSettings.writeFromUi：commit 之后还要过 SettingsSnapshot 的保存屏障，
+    // 才会被 SettingsFrameworkMirror 镜像到框架 remote prefs（宿主进程真正读的那份）。
+    // 直接 prefs.edit().commit() 只改本地文件，宿主那边一直是旧值，表现出来就是「没效果」。
+    StatusBarSettings.writeFromUi(context, key, value)
 }

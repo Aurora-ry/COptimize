@@ -549,6 +549,32 @@ public final class StatusBarSettings {
         }
     }
 
+    /**
+     * 设置界面的唯一写入口。
+     *
+     * 直接 {@code prefs.edit().commit()} 只会改模块自己的本地 SP：宿主进程（SystemUI 等）
+     * 读的是框架 remote prefs，需要 SettingsSnapshot 的保存屏障把这份值镜像过去。
+     * 之前合并后的界面绕开了这道屏障，表现就是「C17 的开关拨了完全没反应」。
+     */
+    public static boolean writeFromUi(Context context, String key, Object value) {
+        if (context == null || key == null) return false;
+        try {
+            SharedPreferences preferences = preferences(context);
+            Map<String, Object> changes = new LinkedHashMap<>();
+            changes.put(key, value);
+            SharedPreferences.Editor editor = preferences.edit();
+            if (value == null) editor.remove(key); else copyPreference(editor, key, value);
+            if (!PreferenceWrites.commit(preferences, editor, changes, false)) return false;
+            SettingsSnapshot.scheduleSave(context, preferences, null);
+            try { context.getContentResolver().notifyChange(android.net.Uri.parse(CONTENT_URI), null); }
+            catch (RuntimeException unavailable) { /* Local value is already durable. */ }
+            return true;
+        } catch (RuntimeException unavailable) {
+            ModuleDiagnostics.error("settings", "Settings UI write failed: " + key, unavailable);
+            return false;
+        }
+    }
+
     private StatusBarSettings() {
     }
 }

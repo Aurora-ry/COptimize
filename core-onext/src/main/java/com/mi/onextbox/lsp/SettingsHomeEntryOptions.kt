@@ -14,9 +14,10 @@ internal data class SettingsHomeEntryOptions(val position: SettingsEntryPosition
     companion object {
         fun resolve(position: Int?, legacyEnabled: Boolean, iconStyle: Int?): SettingsHomeEntryOptions =
             SettingsHomeEntryOptions(
-                if (position == null) {
-                    if (legacyEnabled) SettingsEntryPosition.Top else SettingsEntryPosition.Disabled
-                } else SettingsEntryPosition.entries.firstOrNull { it.value == position } ?: SettingsEntryPosition.Disabled,
+                // 整合版默认就在设置首页放一个「C优化」入口：上游 O 的默认值是不显示，
+                // 用户装好模块后压根找不到进设置界面的路，所以这里把默认改成 Top。
+                if (position == null) SettingsEntryPosition.Top
+                else SettingsEntryPosition.entries.firstOrNull { it.value == position } ?: SettingsEntryPosition.Disabled,
                 SettingsEntryIconStyle.entries.firstOrNull { it.value == iconStyle } ?: SettingsEntryIconStyle.System,
             )
     }

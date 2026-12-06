@@ -398,7 +398,7 @@ object LsposedScopeRequester {
             } else emptySet()
             val evaluated = LspDetectionPolicy.evaluate(
                 configured.moduleState, framework, Process.myUid() / ANDROID_UID_PER_USER_RANGE,
-                configuredScopes = configured.scopes,
+                configuredScopes = framework?.scopes ?: configured.scopes,
                 requiredScopes = requiredScopes ?: setOf("system", "com.android.systemui"),
             )
             val requirementsUnavailable = requiredScopes == null && evaluated.status !in

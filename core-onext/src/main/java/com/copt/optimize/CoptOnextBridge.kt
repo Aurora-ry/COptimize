@@ -12,6 +12,8 @@ object CoptOnextBridge {
             com.mi.onextbox.diagnostics.DeveloperDiagnostics.install(app)
             com.mi.onextbox.ui.common.AppLogStore.initialize(app)
             com.mi.onextbox.lsp.ModernXposedPreferenceSync.initialize(app.applicationContext)
+            // C17 的镜像层要在启动时就挂上，否则它的开关只写本地、宿主读不到。
+            com.mi.onextbox.lsp.C17FrameworkBridge.attachMirror(app.applicationContext)
             com.mi.onextbox.boot.BootSyncReceiver.migrateDisplayDensity(app)
         }
     }

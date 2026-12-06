@@ -146,6 +146,24 @@ public final class AppFrameworkStatus {
         if(context!=null)SettingsSnapshot.frameworkConnected(context);
     }
 
+    /**
+     * 只把镜像层挂到当前 Context 上，不注册 libxposed 监听。
+     * XposedServiceHelper 只有一个静态监听槽，整合后的应用里由 ONextBox 的
+     * ModernXposedPreferenceSync 统一持有，C17 通过 [onExternalBind] 收服务。
+     */
+    public static void attachMirror(Context context) {
+        SettingsFrameworkMirror.attach(context);
+        if (context != null) SettingsSnapshot.frameworkConnected(context);
+    }
+
+    public static void onExternalBind(XposedService service) {
+        bind(service);
+    }
+
+    public static void onExternalDied(XposedService service) {
+        died(service);
+    }
+
     public static void start() {
         synchronized (LOCK) {
             if (started) return;

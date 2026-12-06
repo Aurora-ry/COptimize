@@ -25,6 +25,13 @@ internal object SettingsHomeEntryHooker {
     private const val STATE_KEY = "settings:home-entry"
     private const val ROW_CLASS = "com.oplus.settings.widget.preference.SettingsSimpleJumpPreference"
     private const val CATEGORY_CLASS = "com.oplus.settings.feature.homepage.HomepageTopCategory"
+    private const val AOSP_HOME_CLASS = "com.android.settings.homepage.TopLevelSettings"
+    private const val AOSP_HOME_LEGACY_CLASS = "com.android.settings.Settings\$TopLevelSettings"
+    private const val ENTRY_TITLE = "C优化"
+    private const val ENTRY_SUMMARY = "状态栏 · 控制中心 · 系统增强"
+    // 合并成单包后主界面仍然是 O 的 MainActivity；上游这里拼的是「包名.MainActivity」，
+    // 包名改成 com.copt.optimize 之后指向了一个不存在的组件，点入口没有任何反应。
+    private const val ENTRY_ACTIVITY = "com.mi.onextbox.MainActivity"
     private val fragments = WeakHashMap<Any, ClassLoader>()
 
     fun hook(loader: ClassLoader) {
@@ -75,6 +82,70 @@ internal object SettingsHomeEntryHooker {
         }.onFailure {
             ModernHookRegistry.unhookPrefix(prefix)
             HookLog.w(TAG, "Native Settings home unavailable; stock page retained", it)
+            installAospFallback(loader, prefix)
+        }
+    }
+
+    /**
+     * 原生 ColorOS 首页类不存在时的兜底：挂 AOSP 的一级设置页，塞一个普通的跳转项。
+     * 和原生入口用同一个 preference key，所以两条路径不会同时出现两个「C优化」。
+     */
+    private fun installAospFallback(loader: ClassLoader, prefix: String) {
+        for (name in listOf(AOSP_HOME_CLASS, AOSP_HOME_LEGACY_CLASS)) {
+            val home = runCatching { ModernReflect.findClass(name, loader) }.getOrNull() ?: continue
+            val method = runCatching {
+                home.getDeclaredMethod("onCreatePreferences", Bundle::class.java, String::class.java)
+            }.getOrNull() ?: continue
+            runCatching {
+                ModernHookRegistry.installFast(
+                    prefix + "aosp." + home.simpleName,
+                    method,
+                    XposedInterface.Hooker { chain ->
+                        val result = chain.proceed()
+                        runCatching { chain.thisObject?.let { injectAospEntry(it, loader) } }
+                            .onFailure { HookLog.w(TAG, "Could not inject AOSP Settings entry", it) }
+                        result
+                    },
+                )
+                HookLog.i(TAG, "Settings home entry hooks installed (AOSP fallback: $name)")
+                return
+            }.onFailure { HookLog.w(TAG, "AOSP Settings home hook failed: $name", it) }
+        }
+        HookLog.w(TAG, "No Settings home class found; entry skipped")
+    }
+
+    private fun injectAospEntry(fragment: Any, loader: ClassLoader) {
+        val screen = call(fragment, "getPreferenceScreen") ?: return
+        if (call(screen, "findPreference", GROUP_KEY) != null) return
+        val options = SettingsHomeEntrySettings.optionsXposed()
+        if (!options.enabled) return
+        val context = call(fragment, "getContext") as? Context ?: return
+        val rowClass = ModernReflect.findClass("androidx.preference.Preference", loader)
+        val row = runCatching { ModernReflect.newInstance(rowClass, context) }.getOrNull() ?: return
+        call(row, "setKey", GROUP_KEY)
+        call(row, "setPersistent", false)
+        call(row, "setTitle", ENTRY_TITLE)
+        call(row, "setSummary", ENTRY_SUMMARY)
+        call(row, "setIconSpaceReserved", false)
+        call(row, "setIntent", Intent.makeMainActivity(ComponentName(MODULE, ENTRY_ACTIVITY)))
+        val categoryClass = runCatching { ModernReflect.findClass("androidx.preference.PreferenceCategory", loader) }
+            .getOrNull()
+        if (categoryClass != null) {
+            val category = runCatching { ModernReflect.newInstance(categoryClass, context) }.getOrNull()
+            if (category != null) {
+                call(category, "setKey", GROUP_KEY + "_category")
+                call(category, "setTitle", ENTRY_TITLE)
+                call(category, "setPersistent", false)
+                call(category, "setOrder", 32_000)
+                if (call(category, "addPreference", row) == true && call(screen, "addPreference", category) == true) {
+                    HookLog.i(TAG, "Settings home entry attached (AOSP fallback)")
+                    return
+                }
+            }
+        }
+        call(row, "setOrder", 32_000)
+        if (call(screen, "addPreference", row) == true) {
+            HookLog.i(TAG, "Settings home entry attached (AOSP fallback, flat)")
         }
     }
 
@@ -130,11 +201,11 @@ internal object SettingsHomeEntryHooker {
         val row = SettingsHomeEntryAppearance.createRow(themed, ModernReflect.findClass(ROW_CLASS, loader), options.iconStyle)
         call(row, "setKey", ROW_KEY)
         call(row, "setPersistent", false)
-        call(row, "setTitle", "ONextBox")
+        call(row, "setTitle", ENTRY_TITLE)
         call(row, "setLayoutResource", layout)
         call(row, "setJumpImageVisible", true)
         // The host Preference launches this explicit intent; no module callback is retained.
-        call(row, "setIntent", Intent.makeMainActivity(ComponentName(MODULE, "$MODULE.MainActivity")))
+        call(row, "setIntent", Intent.makeMainActivity(ComponentName(MODULE, ENTRY_ACTIVITY)))
         val group = ModernReflect.newInstance(ModernReflect.findClass(CATEGORY_CLASS, loader), themed, null)
         call(group, "setKey", GROUP_KEY)
         call(group, "setPersistent", false)

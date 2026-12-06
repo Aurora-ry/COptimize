@@ -84,6 +84,18 @@ object LspFrameworkService {
             }
         }
 
+    /**
+     * 框架侧的 remote prefs：宿主进程 Hook 读的就是这一份。
+     * 合并后 LuckyTool 的 YukiHook 服务桥有可能被别的监听顶掉，写本地 SP 宿主读不到，
+     * 所以 LuckyTool 的开关也要能直接落到这里。
+     */
+    fun remotePreferences(group: String): android.content.SharedPreferences? {
+        val bound = synchronized(serviceLock) { service } ?: return null
+        return runCatching { bound.getRemotePreferences(group) }
+            .onFailure { Log.w(TAG, "Remote preferences unavailable: $group", it) }
+            .getOrNull()
+    }
+
     fun readSnapshot(): LspFrameworkSnapshot? {
         val bound = service ?: return null
         val api = try {
