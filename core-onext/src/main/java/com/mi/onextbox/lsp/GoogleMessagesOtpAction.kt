@@ -1,8 +1,10 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 /** Routing/validation for module-owned copy actions; never intercept native actions. */
 internal object GoogleMessagesOtpAction {
-    const val ACTION = "com.mi.onextbox.action.COPY_GOOGLE_MESSAGES_OTP"
+    val ACTION = ModuleIdentity.PACKAGE + ".action.COPY_GOOGLE_MESSAGES_OTP"
     const val RECEIVER = "com.google.android.apps.messaging.shared.receiver.CopyOtpReceiver"
     private const val LEGACY_ACTION = "com.google.android.apps.messaging.copy_otp"
 

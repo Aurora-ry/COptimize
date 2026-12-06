@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 internal object MultiAppRestrictionHooker {
     private const val TAG = "MultiAppRestrictions"
-    private val excluded = setOf("android", "com.mi.onextbox", "com.android.systemui",
+    private val excluded = setOf("android", ModuleIdentity.PACKAGE, "com.android.systemui",
         "com.android.launcher", "com.android.settings", SystemCustomizationSettings.MULTI_APP,
         "com.android.packageinstaller", "com.google.android.packageinstaller",
         "com.android.permissioncontroller", "com.google.android.permissioncontroller")

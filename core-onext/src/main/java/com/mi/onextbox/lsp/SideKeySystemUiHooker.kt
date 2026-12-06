@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
@@ -192,8 +194,8 @@ internal object SideKeySystemUiHooker {
 
         private fun message(ctx: Context, name: String) {
             val text = runCatching {
-                val module = ctx.createPackageContext("com.mi.onextbox", 0)
-                module.getString(module.resources.getIdentifier(name, "string", "com.mi.onextbox"))
+                val module = ctx.createPackageContext(ModuleIdentity.PACKAGE, 0)
+                module.getString(module.resources.getIdentifier(name, "string", ModuleIdentity.PACKAGE))
             }.getOrDefault("ONextBox: action unavailable")
             Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
         }

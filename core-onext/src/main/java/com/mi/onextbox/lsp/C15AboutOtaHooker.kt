@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -28,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap
 /** Restores the ColorOS 15 About device OTA card composition inside ColorOS 17 Settings. */
 object C15AboutOtaHooker {
     private const val SETTINGS_PACKAGE = "com.android.settings"
-    private const val MODULE_PACKAGE = "com.mi.onextbox"
+    private val MODULE_PACKAGE = ModuleIdentity.PACKAGE
     private const val PREFERENCE_CLASS =
         "com.oplus.settings.widget.preference.AboutDeviceOtaUpdatePreference"
     private const val DEVICE_INFO_UTILS = "com.oplus.settings.utils.OplusDeviceInfoUtils"

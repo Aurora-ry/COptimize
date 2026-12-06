@@ -59,7 +59,7 @@
 
         <provider
             android:name="dev.puitheme.SettingsProvider"
-            android:authorities="dev.puitheme.iosstatusbar.settings"
+            android:authorities="${applicationId}.settings"
             android:directBootAware="true"
             android:exported="true"
             android:grantUriPermissions="false">
@@ -68,12 +68,12 @@
         </provider>
         <provider
             android:name="dev.puitheme.DiagnosticFileProvider"
-            android:authorities="dev.puitheme.iosstatusbar.diagnostics"
+            android:authorities="${applicationId}.diagnostics"
             android:exported="false"
             android:grantUriPermissions="true" />
         <provider
             android:name="dev.puitheme.ConfigFileProvider"
-            android:authorities="dev.puitheme.iosstatusbar.config"
+            android:authorities="${applicationId}.config"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

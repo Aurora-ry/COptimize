@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
@@ -22,7 +24,7 @@ object LspConfig {
     private val syncCommandBatch = ThreadLocal<MutableList<String>?>()
     private val xposedPreferences get() = LspXposedReads.preferences
 
-    private const val MODULE_PACKAGE = "com.mi.onextbox"
+    private val MODULE_PACKAGE = ModuleIdentity.PACKAGE
     private const val PREFS_NAME = "lsp_features"
 
     private const val KEY_SYSTEM_ROOT_DETECTION = "system_root_detection_blocked"

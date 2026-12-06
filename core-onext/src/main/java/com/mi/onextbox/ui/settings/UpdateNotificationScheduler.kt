@@ -1,5 +1,7 @@
 package com.mi.onextbox.ui.settings
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -35,7 +37,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 object UpdateNotificationScheduler {
-    const val EXTRA_OPEN_SOFTWARE_UPDATE = "com.mi.onextbox.extra.OPEN_SOFTWARE_UPDATE"
+    val EXTRA_OPEN_SOFTWARE_UPDATE = ModuleIdentity.PACKAGE + ".extra.OPEN_SOFTWARE_UPDATE"
 
     private const val JOB_ID = 0x46425550
     private const val NOTIFICATION_ID = 0x46425550

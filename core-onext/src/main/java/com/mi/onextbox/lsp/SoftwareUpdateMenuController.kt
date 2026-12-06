@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ClipData
@@ -106,7 +108,7 @@ internal class SoftwareUpdateMenuController(resourceKey: String, private val att
 
     private fun show(activity: Activity) {
         if (dialogs[activity]?.isShowing == true) return
-        val module = activity.createPackageContext("com.mi.onextbox", Context.CONTEXT_IGNORE_SECURITY)
+        val module = activity.createPackageContext(ModuleIdentity.PACKAGE, Context.CONTEXT_IGNORE_SECURITY)
             .createConfigurationContext(activity.resources.configuration)
         val content = TextView(activity).apply {
             text = ModuleStrings.get(module, "ota_details_loading")

@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
@@ -100,7 +102,7 @@ internal object LargeNetworkArtworkHooker {
         if (failed.compareAndSet(false, true)) HookLog.w("C优化-LargeNetwork", "Artwork unavailable; using native renderer", t)
     }
     private fun drawable(context: Context, key: String): Drawable {
-        val module = context.createPackageContext("com.mi.onextbox", 0)
+        val module = context.createPackageContext(ModuleIdentity.PACKAGE, 0)
         return requireNotNull(module.getDrawable(icons.getValue(key))).mutate()
     }
     private fun modelLabel(model: Any?): String? {
@@ -141,7 +143,7 @@ internal object LargeNetworkArtworkHooker {
                 val key = label(name, LargeNetworkTypeSettings.usesLteXposed()) ?: return@runCatching null
                 val context = HostClassLookup.load("android.app.ActivityThread").getMethod("currentApplication").invoke(null) as? Context
                     ?: return@runCatching null
-                val module = context.createPackageContext("com.mi.onextbox", 0)
+                val module = context.createPackageContext(ModuleIdentity.PACKAGE, 0)
                 module.resources.getDrawableForDensity(icons.getValue(key), chain.getArg(1) as Int, module.theme)?.mutate()
             }.getOrElse { failure(it); null }
             replacement?.also { report() } ?: chain.proceed()

@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.pm.ApplicationInfo
 import android.content.Context
 import android.graphics.Canvas
@@ -21,7 +23,7 @@ internal object CouiDividerHooker {
     private const val COUI_RECYCLER = "androidx.recyclerview.widget.COUIRecyclerView"
 
     fun hook(packageName: String, loader: ClassLoader, apkPath: String, systemUi: Boolean) {
-        if (packageName == "android" || packageName == "system" || packageName == "com.mi.onextbox") return
+        if (packageName == "android" || packageName == "system" || packageName == ModuleIdentity.PACKAGE) return
         val installHooks = {
             RuntimeDiagnostics.measure("CouiDividerHooker.hook") { install(packageName, loader, apkPath) }
         }
@@ -148,7 +150,7 @@ internal object CouiDividerHooker {
 
     internal fun isSystemContext(context: Context): Boolean = runCatching {
         val app = context.applicationInfo
-        app.packageName != "com.mi.onextbox" &&
+        app.packageName != ModuleIdentity.PACKAGE &&
             app.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
     }.getOrDefault(false)
 }

@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import org.json.JSONObject
 import java.lang.reflect.Method
@@ -19,7 +21,7 @@ internal class PixelClockBridge(private val hostLoader: ClassLoader) {
 
     fun referenceResources(context: Context): android.content.res.Resources {
         layoutResources?.let { return it }
-        val module = context.createPackageContext("com.mi.onextbox", 0)
+        val module = context.createPackageContext(ModuleIdentity.PACKAGE, 0)
         val catalog = module.assets.open("pixel-clocks/catalog.json").bufferedReader().use { JSONObject(it.readText()) }
         val entry = catalog.getJSONObject("DEFAULT")
         val file = ClockAssetStore.materialize(context, entry.getString("asset"), entry.getString("sha256"))
@@ -49,7 +51,7 @@ internal class PixelClockBridge(private val hostLoader: ClassLoader) {
     }
 
     private fun load(context: Context, buffers: Any, id: String): Provider {
-        val module = context.createPackageContext("com.mi.onextbox", 0)
+        val module = context.createPackageContext(ModuleIdentity.PACKAGE, 0)
         val catalog = module.assets.open("pixel-clocks/catalog.json").bufferedReader().use { JSONObject(it.readText()) }
         val entry = catalog.getJSONObject(id)
         val file = ClockAssetStore.materialize(context, entry.getString("asset"), entry.getString("sha256"))

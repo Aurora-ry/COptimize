@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.app.Application
 import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
@@ -45,7 +47,7 @@ internal object SoftLightGlassHooker {
 
     fun hook(packageName: String, processName: String, loader: ClassLoader, sourceDir: String) {
         if (processName.substringBefore(':') != packageName || packageName == "android" ||
-            packageName == "com.mi.onextbox") return
+            packageName == ModuleIdentity.PACKAGE) return
         if (sourceDir.startsWith("/data/") && !isUpdatedSystemApp(packageName)) return
         if (packageName == SoftLightShelfPass.PACKAGE) {
             watchShelf(loader)

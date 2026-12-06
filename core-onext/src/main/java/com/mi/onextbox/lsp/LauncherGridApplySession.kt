@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
@@ -203,7 +205,7 @@ internal class LauncherGridApplySession(private val loader: ClassLoader, private
     private fun failed(host: Activity, message: String, error: Throwable? = null) {
         HookLog.w(TAG, message, error)
         runCatching {
-            val module = host.createPackageContext("com.mi.onextbox", 0)
+            val module = host.createPackageContext(ModuleIdentity.PACKAGE, 0)
             Toast.makeText(host, ModuleStrings.get(module, "launcher_custom_grid_apply_failed"), Toast.LENGTH_SHORT).show()
         }
     }

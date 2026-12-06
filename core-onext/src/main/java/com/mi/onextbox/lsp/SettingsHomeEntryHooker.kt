@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
@@ -14,7 +16,7 @@ import java.util.WeakHashMap
 /** Only the native Settings home owns this preference; no global resource replacement. */
 internal object SettingsHomeEntryHooker {
     private const val TAG = "C优化-SettingsEntry"
-    private const val MODULE = "com.mi.onextbox"
+    private val MODULE = ModuleIdentity.PACKAGE
     private const val GROUP_KEY = SettingsHomeGroupSpacing.ENTRY_KEY
     private const val ROW_KEY = "onextbox_home_entry"
     private const val ORDERS_KEY = "onextbox_home_entry_original_orders"

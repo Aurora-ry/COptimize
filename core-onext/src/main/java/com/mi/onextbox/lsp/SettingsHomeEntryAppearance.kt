@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.drawable.Drawable
@@ -10,7 +12,7 @@ import org.xmlpull.v1.XmlPullParser
 
 internal object SettingsHomeEntryAppearance {
     private const val SETTINGS = "com.android.settings"
-    private const val MODULE = "com.mi.onextbox"
+    private val MODULE = ModuleIdentity.PACKAGE
     private const val ANDROID = "http://schemas.android.com/apk/res/android"
 
     @SuppressLint("DiscouragedApi")

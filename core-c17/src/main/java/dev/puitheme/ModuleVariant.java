@@ -8,7 +8,7 @@ public final class ModuleVariant {
     public static final boolean DABING;
 
     static {
-        String packageName = "dev.puitheme.iosstatusbar";
+        String packageName = "com.copt.optimize";
         boolean customer = false;
         try {
             // Reflection keeps the Java-only desktop checks independent of Android's generated BuildConfig.

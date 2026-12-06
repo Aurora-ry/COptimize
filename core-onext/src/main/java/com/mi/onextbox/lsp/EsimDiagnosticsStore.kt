@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -122,7 +124,7 @@ internal data class EsimDiagnosticsSnapshot(
 }
 
 internal object EsimDiagnosticsStore {
-    const val ACTION_REFRESH = "com.mi.onextbox.action.REFRESH_ESIM_DIAGNOSTICS"
+    val ACTION_REFRESH = ModuleIdentity.PACKAGE + ".action.REFRESH_ESIM_DIAGNOSTICS"
     const val TARGET_PACKAGE = "com.oplus.euicc"
     const val SETTINGS_KEY_SNAPSHOT = "oost_esim_diagnostics_snapshot"
 

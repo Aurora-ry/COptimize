@@ -14,6 +14,7 @@ android {
     defaultConfig {
         minSdk = 30
         buildConfigField("boolean", "CUSTOMER_DABING", "false")
+        buildConfigField("String", "APPLICATION_ID", "\"com.copt.optimize\"")
     }
 
     buildFeatures {

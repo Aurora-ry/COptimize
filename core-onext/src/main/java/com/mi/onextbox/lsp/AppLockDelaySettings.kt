@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.provider.Settings
 import com.mi.onextbox.lsp.compat.HookConfigSnapshot
@@ -23,9 +25,9 @@ internal object AppLockDelaySettings {
     fun label(context: Context, delay: Long) = text(context, "app_lock_delay_after_minutes", "${delay / 60_000} min after leaving app", (delay / 60_000).toInt())
     fun saveError(context: Context) = text(context, "app_lock_delay_save_failed", "Could not save app lock timeout")
     private fun text(context: Context, name: String, fallback: String, vararg args: Any): String = runCatching {
-        val module = context.createPackageContext("com.mi.onextbox", Context.CONTEXT_IGNORE_SECURITY)
+        val module = context.createPackageContext(ModuleIdentity.PACKAGE, Context.CONTEXT_IGNORE_SECURITY)
             .createConfigurationContext(context.resources.configuration)
-        val id = module.resources.getIdentifier(name, "string", "com.mi.onextbox")
+        val id = module.resources.getIdentifier(name, "string", ModuleIdentity.PACKAGE)
         check(id != 0)
         module.getString(id, *args)
     }.getOrElse { fallback }

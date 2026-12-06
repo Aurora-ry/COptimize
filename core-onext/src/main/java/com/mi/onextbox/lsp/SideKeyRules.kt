@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 internal enum class SideKeyAction(val id: String) {
     Stock("stock"), None("none"), WeChatScan("wechat_scan"), WeChatPay("wechat_pay"),
     AlipayScan("alipay_scan"), AlipayPay("alipay_pay"), AlipayTransit("alipay_transit"),
@@ -42,7 +44,7 @@ internal object SideKeyRules {
     const val RAW_KEY = 780
     const val TAP_KEY = 781
     const val LONG_KEY = 782
-    const val BROADCAST = "com.mi.onextbox.action.SIDE_KEY_ACTION"
+    val BROADCAST = ModuleIdentity.PACKAGE + ".action.SIDE_KEY_ACTION"
     const val PERMISSION = "android.permission.STATUS_BAR_SERVICE"
     val longIntervals = listOf(350, 495, 650, 800, 1000)
     val doubleIntervals = listOf(200, 300, 400, 500)

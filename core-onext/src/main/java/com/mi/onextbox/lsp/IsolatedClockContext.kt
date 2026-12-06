@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.ApplicationInfo
@@ -62,7 +64,7 @@ internal object ClockAssetStore {
         if (file.isFile && digest(file) == expected) return file
         val temporary = File(directory, "${file.name}.tmp")
         if (temporary.exists()) check(temporary.delete())
-        val module = context.createPackageContext("com.mi.onextbox", 0)
+        val module = context.createPackageContext(ModuleIdentity.PACKAGE, 0)
         try {
             temporary.outputStream().use { output ->
                 check(temporary.setReadOnly()) { "Clock bytecode must be read only" }

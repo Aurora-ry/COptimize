@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -198,7 +200,7 @@ internal object C16StackedSignalHooker {
         private val context = HostClassLookup.load("android.app.ActivityThread").getMethod("currentApplication")
             .invoke(null) as Context
         private val donor = InMemoryDexClassLoader(ByteBuffer.wrap(
-            context.createPackageContext("com.mi.onextbox", 0).assets.open("c16-stacked-signal.dex").use { it.readBytes() }), loader)
+            context.createPackageContext(ModuleIdentity.PACKAGE, 0).assets.open("c16-stacked-signal.dex").use { it.readBytes() }), loader)
         private fun port(name: String) = HostClassLookup.load("com.mi.onextbox.port.c16.$name", true, donor)
         private val four = port("FourBarsDimensions").getField("INSTANCE").get(null)
         private val five = port("FiveBarsDimensions").getField("INSTANCE").get(null)

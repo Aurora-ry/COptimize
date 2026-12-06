@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.os.Bundle
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -28,9 +30,9 @@ internal data class NativeFiveGaSnapshot(
 )
 
 internal object NativeFiveGaProtocol {
-    const val AUTHORITY = "com.mi.onextbox.native5ga"
-    const val PACKAGE = "com.mi.onextbox"
-    const val DESCRIPTOR = "$AUTHORITY.v1"
+    val AUTHORITY = ModuleIdentity.PACKAGE + ".native5ga"
+    val PACKAGE = ModuleIdentity.PACKAGE
+    val DESCRIPTOR = "$AUTHORITY.v1"
     const val VERSION = 1
     const val READ = 1
     const val REGISTER = 2

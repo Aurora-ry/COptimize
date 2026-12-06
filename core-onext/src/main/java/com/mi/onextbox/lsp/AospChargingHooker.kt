@@ -1,5 +1,7 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.Context
 import android.media.AudioAttributes
 import android.net.Uri
@@ -111,10 +113,10 @@ internal object AospChargingHooker {
                 if (!AospChargingRules.replaceSound(AospUiSettings.enabledXposed(AospUiSettings.CHARGING_SOUND), param.args[0] as? Int)) return
                 val owner = param.thisObject ?: return
                 val context = ModernReflect.getObjectField(owner, "context") as Context
-                val module = context.createPackageContext("com.mi.onextbox", 0)
+                val module = context.createPackageContext(ModuleIdentity.PACKAGE, 0)
                 module.resources.openRawResourceFd(R.raw.aosp_charging_started).use { check(it.length > 0) }
                 val player = ModernReflect.getObjectField(owner, "notificationPlayer") ?: return
-                val uri = Uri.parse("android.resource://com.mi.onextbox/${R.raw.aosp_charging_started}")
+                val uri = Uri.parse("android.resource://" + ModuleIdentity.PACKAGE + "/${R.raw.aosp_charging_started}")
                 val attributes = AudioAttributes.Builder().setLegacyStreamType(android.media.AudioManager.STREAM_SYSTEM).build()
                 ModernReflect.callMethod(player, "play", context, uri, false, attributes, 1f)
                 HookLog.i("C优化-AospCharging", "Native charging sound queued")

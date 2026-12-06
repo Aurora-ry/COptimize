@@ -1,5 +1,7 @@
 package com.mi.onextbox.errors
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.database.Cursor
@@ -59,7 +61,7 @@ class AppErrorProvider : ContentProvider() {
     override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?): Int = throw SecurityException("Private error history")
 
     companion object {
-        val URI: Uri = Uri.parse("content://com.mi.onextbox.apperrors")
+        val URI: Uri = Uri.parse("content://" + ModuleIdentity.PACKAGE + ".apperrors")
     }
 }
 

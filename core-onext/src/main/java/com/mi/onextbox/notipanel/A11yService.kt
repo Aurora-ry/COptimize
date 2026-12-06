@@ -1,5 +1,7 @@
 package com.mi.onextbox.notipanel
 
+import com.mi.onextbox.ModuleIdentity
+
 import com.mi.onextbox.R
 
 import android.accessibilityservice.AccessibilityService
@@ -47,7 +49,7 @@ class A11yService : AccessibilityService() {
 
         fun reportFromRoot(pkg: String, homePkgs: Set<String>) {
             if (instance != null) return
-            if (pkg == "com.mi.onextbox" || pkg == "com.android.systemui") return
+            if (pkg == ModuleIdentity.PACKAGE || pkg == "com.android.systemui") return
             val changedPkg = pkg != rootLastPkg
             rootLastPkg = pkg
             if (changedPkg) pkgListener?.invoke()

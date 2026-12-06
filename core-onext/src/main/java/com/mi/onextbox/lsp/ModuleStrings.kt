@@ -1,11 +1,13 @@
 package com.mi.onextbox.lsp
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.annotation.SuppressLint
 import android.content.Context
 
 /** Resource IDs belong to an APK version, not to the lifetime of a hooked host process. */
 internal object ModuleStrings {
-    private const val PACKAGE = "com.mi.onextbox"
+    private val PACKAGE = ModuleIdentity.PACKAGE
 
     @SuppressLint("DiscouragedApi") // Resolve names against the same resource table used for reading.
     fun get(context: Context, name: String, vararg args: Any, fallback: String = "—"): String =

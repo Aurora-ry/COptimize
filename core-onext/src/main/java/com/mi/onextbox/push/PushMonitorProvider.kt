@@ -1,5 +1,7 @@
 package com.mi.onextbox.push
 
+import com.mi.onextbox.ModuleIdentity
+
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
@@ -63,9 +65,9 @@ class PushMonitorProvider : ContentProvider() {
     override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = 0
 
     companion object {
-        const val AUTHORITY = "com.mi.onextbox.pushmonitor"
-        const val ACTION = "com.mi.onextbox.REFRESH_PUSH_MONITOR"
-        const val PERMISSION = "com.mi.onextbox.permission.PUSH_MONITOR"
+        val AUTHORITY = ModuleIdentity.PACKAGE + ".pushmonitor"
+        val ACTION = ModuleIdentity.PACKAGE + ".REFRESH_PUSH_MONITOR"
+        val PERMISSION = ModuleIdentity.PACKAGE + ".permission.PUSH_MONITOR"
         const val PREFS_NAME = "push_monitor"
         val URI: Uri = Uri.parse("content://$AUTHORITY")
     }
