@@ -126,12 +126,16 @@ class ShortcutUtils(val context: Context) {
 
     /**
      * 获取模块图标状态
+     *
+     * 合并成 C优化 后，桌面图标由 :app 清单里的 com.copt.optimize.LauncherAlias 唯一承担，
+     * 上游那个 .Hide alias 已经不存在；继续指向它会让 setComponentEnabledSetting 抛
+     * IllegalArgumentException（组件不存在），图标开关一点就崩。
      * @receiver Context
      * @return Boolean
      */
     fun getAppIconStatus(): Boolean {
         return when (AppUtils(context).getComponentEnabled(
-            ComponentName(context.packageName, "${context.packageName}.Hide")
+            ComponentName(context.packageName, "${context.packageName}.LauncherAlias")
         )) {
             0 -> true
             1 -> true

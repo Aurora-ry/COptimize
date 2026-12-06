@@ -19,23 +19,63 @@
         android:theme="@style/Theme.COpt"
         tools:replace="android:name,android:icon,android:roundIcon,android:allowBackup,android:hasFragileUserData,android:label,android:description,android:theme">
 
-        <!-- 主界面直接使用 ONextBox 的 MainActivity（引导页 + 功能/首页/关于），保证界面与其完全一致 -->
+        <!-- 主界面直接使用 ONextBox 的 MainActivity（引导页 + 功能/首页/关于），保证界面与其完全一致。
+             与上游 ONextBox 一致：MainActivity 自身不带 LAUNCHER，桌面图标由下面的 LauncherAlias 提供，
+             这样三套模块的“隐藏桌面图标”开关才有真实的组件可以禁用。
+             用 tools:node="replace" 整体接管，避免上游的 intent-filter 合并回来造成多个桌面图标 /
+             多个 MODULE_SETTINGS 入口（LSPosed 打开模块设置时会弹选择框）。 -->
         <activity
             android:name="com.mi.onextbox.MainActivity"
             android:exported="true"
             android:label="C优化"
+            android:theme="@style/Theme.ONextBox"
             android:windowSoftInputMode="adjustResize"
-            tools:node="merge"
-            tools:replace="android:exported">
+            tools:node="replace" />
+
+        <!-- 桌面图标唯一入口。label / icon 显式写死，保证与改动前的桌面图标完全一致。 -->
+        <activity-alias
+            android:name=".LauncherAlias"
+            android:targetActivity="com.mi.onextbox.MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:label="C优化"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity-alias>
+
+        <!-- C17 的“恢复旧名称”入口：与 LauncherAlias 同时最多只有一个 enabled，
+             所以桌面永远只有一个图标，只是名字不同。 -->
+        <activity-alias
+            android:name=".LauncherAliasLegacy"
+            android:targetActivity="com.mi.onextbox.MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:label="更好的C17状态栏"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- 隐藏桌面图标后仍能从 LSPosed 的“模块设置”进入应用，C17 的 LauncherIcon 会先校验它可用。 -->
+        <activity-alias
+            android:name=".ModuleSettingsAlias"
+            android:targetActivity="com.mi.onextbox.MainActivity"
+            android:enabled="true"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+                <category android:name="android.intent.category.INFO" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!-- 旧的整合版自写界面仅保留为内部入口，不再作为桌面图标 -->
         <activity

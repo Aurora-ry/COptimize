@@ -267,10 +267,22 @@ fun SettingPage(activity: MainActivity, onOpenTheme: () -> Unit = {}) {
                         summary = hideModuleIconSummary,
                         leading = { PrefIcon(Icons.Rounded.VisibilityOff, painter = painterResource(LucideR.drawable.lucide_ic_eye_off)) },
                         onChange = { value ->
+                            // 合并成 C优化 后，桌面图标只由 :app 清单里的 com.copt.optimize.LauncherAlias 承担，
+                            // 上游的 .Hide alias 不存在；继续指向它 setComponentEnabledSetting 会抛
+                            // IllegalArgumentException（组件不存在），而这个 onChange 没有兜底，等于一点就崩。
+                            // C17 的“恢复旧名称”会启用 .LauncherAliasLegacy，这里统一把它关掉，
+                            // 保证隐藏时两个入口都关、显示时桌面只有一个图标。
                             AppUtils(context).setComponentDisabled(
                                 ComponentName(
                                     context.packageName,
-                                    "${context.packageName}.Hide",
+                                    "${context.packageName}.LauncherAliasLegacy",
+                                ),
+                                true,
+                            )
+                            AppUtils(context).setComponentDisabled(
+                                ComponentName(
+                                    context.packageName,
+                                    "${context.packageName}.LauncherAlias",
                                 ),
                                 value,
                             )

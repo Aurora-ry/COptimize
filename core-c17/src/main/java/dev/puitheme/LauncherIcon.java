@@ -8,17 +8,22 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 
 /** App entry visibility is PackageManager state, independent of runtime/exported settings. The launcher entry exists twice, under
- * the current name (Status C17) and the old one; at most one is enabled. Hidden means both are off; the chosen name is remembered
+ * the current name and the old one; at most one is enabled. Hidden means both are off; the chosen name is remembered
  * so that showing the icon again brings back the same name. The application's own label (system settings, LSPosed) cannot change at
- * run time and stays the current name. */
+ * run time and stays the current name.
+ *
+ * 合并成 C优化 后，桌面图标不再属于本模块：整个应用只有一个图标，由 :app 清单里的
+ * com.copt.optimize.LauncherAlias / .LauncherAliasLegacy 承担，两者都指向真正的入口
+ * com.mi.onextbox.MainActivity。这里的 alias 与 ACTIVITY 因此改成合并后的组件名，
+ * 否则 getActivityInfo 会抛 NameNotFound，本页所有图标开关只会一直提示“无法读取桌面图标状态”。 */
 public final class LauncherIcon {
-    public static final String LAUNCHER_ALIAS="dev.puitheme.MainActivity";
-    public static final String LEGACY_ALIAS="dev.puitheme.LegacyLauncher";
+    public static final String LAUNCHER_ALIAS="com.copt.optimize.LauncherAlias";
+    public static final String LEGACY_ALIAS="com.copt.optimize.LauncherAliasLegacy";
     public static final String LEGACY_NAME="更好的C17状态栏", NAME="Status C17";
     private static final String PREFS="launcher_name", LEGACY_KEY="legacy";
-    public static final String SETTINGS_ALIAS="dev.puitheme.SettingsActivity";
+    public static final String SETTINGS_ALIAS="com.copt.optimize.ModuleSettingsAlias";
     public static final String SETTINGS_CATEGORY="de.robv.android.xposed.category.MODULE_SETTINGS";
-    private static final String ACTIVITY="dev.puitheme.ModernMainActivity";
+    private static final String ACTIVITY="com.mi.onextbox.MainActivity";
     private LauncherIcon(){}
     public static final class Result {
         public final boolean success,hidden,legacyName;
