@@ -197,12 +197,13 @@ internal object SettingsHomeEntryHooker {
         // Preference context includes the host's home-page theme overlay.
         val themed = call(screen, "getContext") as? Context ?: context
         val layout = hostLayout(themed)
-        require(layout != 0) { "Native Settings home row layout unavailable" }
         val row = SettingsHomeEntryAppearance.createRow(themed, ModernReflect.findClass(ROW_CLASS, loader), options.iconStyle)
         call(row, "setKey", ROW_KEY)
         call(row, "setPersistent", false)
         call(row, "setTitle", ENTRY_TITLE)
-        call(row, "setLayoutResource", layout)
+        // 宿主换了行布局名时不要整条入口一起丢掉：拿不到就用行自己的默认布局，
+        // 标题和跳转照旧，只是少一个右侧箭头的定制样式。
+        if (layout != 0) call(row, "setLayoutResource", layout)
         call(row, "setJumpImageVisible", true)
         // The host Preference launches this explicit intent; no module callback is retained.
         call(row, "setIntent", Intent.makeMainActivity(ComponentName(MODULE, ENTRY_ACTIVITY)))

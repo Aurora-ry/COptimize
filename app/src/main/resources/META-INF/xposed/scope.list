@@ -68,6 +68,7 @@ com.oplus.gesture
 com.oplus.keyboard
 com.oplus.keyguard.clock.base
 com.oplus.keyguard.personality.clocks
+com.oplus.linker
 com.oplus.mediacontroller
 com.oplus.metis
 com.oplus.multiapp
