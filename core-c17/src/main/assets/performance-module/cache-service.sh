@@ -50,7 +50,7 @@ mkdir -p "$DATA" && chmod 0700 "$DATA" || exit 22
 # Pipe PackageManager output. Passing an adb_data_file stdout FD to Binder is rejected on some ROMs.
 temp=$(mktemp "$DATA/.clients.XXXXXX") || exit 22
 cmd package list packages -U 2>/dev/null | awk '
-  $1=="package:com.android.systemui" || $1=="package:com.android.launcher" || $1=="package:dev.puitheme.iosstatusbar" {
+  $1=="package:com.android.systemui" || $1=="package:com.android.launcher" || $1=="package:com.copt.optimize" {
     sub(/^package:/,"",$1); sub(/^uid:/,"",$2); if($2 ~ /^[0-9]+$/) print $2 " " $1
   }' > "$temp"
 if ! grep -Eq '^[0-9]+ com.android.systemui$' "$temp"; then rm -f "$temp"; exit 26; fi

@@ -88,5 +88,5 @@ done
 # imported assets and plugin library atomically for this user; the app then exits.
 resume_host
 stopped=
-pm clear --user "$user" dev.puitheme.iosstatusbar || { echo error=app_cleanup; exit 22; }
+pm clear --user "$user" com.copt.optimize || { echo error=app_cleanup; exit 22; }
 echo state=cleared

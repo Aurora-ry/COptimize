@@ -18,7 +18,7 @@ if command -v setsid >/dev/null 2>&1; then setsid sh "$MODDIR/common.sh" run </d
 else sh "$MODDIR/common.sh" run </dev/null >/dev/null 2>&1 & fi
 printf '已提交优化，请查看实际运行状态。\n'
 # A missing APK must not discard the accepted manual task, and this UI launch is bounded.
-if command -v timeout >/dev/null 2>&1 && timeout -k 1 12 am start --user 0 -n dev.puitheme.iosstatusbar/dev.puitheme.PerformanceControlActivity >/dev/null 2>&1; then
+if command -v timeout >/dev/null 2>&1 && timeout -k 1 12 am start --user 0 -n com.copt.optimize/dev.puitheme.PerformanceControlActivity >/dev/null 2>&1; then
   printf '已打开 C17 控制中心。\n'
 else
   printf '控制中心未能打开，请安装或打开最新版 C17 查看结果。\n'

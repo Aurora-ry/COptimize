@@ -21,6 +21,6 @@ if [ -f "$MODDIR/boot-rescue.sh" ] && [ ! -L "$MODDIR/boot-rescue.sh" ] &&
 fi
 # The fixed provider method only registers a one-shot system job; it accepts no root command.
 if command -v timeout >/dev/null 2>&1; then
-  timeout -k 1 8 content call --uri content://dev.puitheme.iosstatusbar.settings --method performance_schedule --arg boot >/dev/null 2>&1
+  timeout -k 1 8 content call --uri content://com.copt.optimize.settings --method performance_schedule --arg boot >/dev/null 2>&1
 fi
 exec sh "$MODDIR/common.sh" boot
